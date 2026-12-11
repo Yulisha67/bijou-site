@@ -190,7 +190,8 @@ img{display:block;max-width:none}
 .motion .music.in .music__bar i{transform:scaleX(.44)}
 .motion .music__bar b{opacity:0;transition:opacity .6s ease 2.2s}
 .motion .music.in .music__bar b{opacity:1}
-.motion .music__bar b{left:calc(44% - 6px)}
+.motion .music__bar b{left:0;transition:left 2.6s cubic-bezier(.45,0,.2,1) .5s,opacity .6s ease 2.2s}
+.motion .music.in .music__bar b{left:calc(44% - 6px)}
 .motion .music__play{transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
 .motion .music__play:hover{transform:scale(1.08)}
 .motion .music__play::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:1px solid #0c0c0c;opacity:0;pointer-events:none}
@@ -422,7 +423,12 @@ document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click
   qa('.opt').forEach(function(o,k){o.style.setProperty('--i',k)});
   qa('.music__bar b').forEach(function(b){});
   // reveal on view: observe whole blocks (a clipped or zero-width element never reports as visible), then wake their parts
-  var PARTS='.hero,.hero__bg,.hero__lo,.names,.date,.date__n,.date__s,.intro__row,.dear__who,.cap,.loc__title,.loc__block,.loc__block .row,.loc__photo,.loc__place,.btn--ghost,.music,.music__quote,.tm__title,.tm__item,.tm__line,.dress,.dress__d,.dress__label,.dress__body,.dress__sw,.dress__sw img,.gift__block,.rsvp__head,.rsvp__head .row,.rsvp__head .cap,.rsvp__form,.q,.chip,.opt,.field,.btn--send,.fin,.fin__meta,.fin__photo,.fin__say,.agency';
+  var PARTS='.hero,.hero__bg,.hero__lo,.names,.date,.date__n,.date__s,.intro__row,.dear__who,.cap,.loc__title,.loc__block,.loc__block .row,.loc__photo,.loc__place,.btn--ghost,.music,.music__quote,.tm__title,.tm__item,.tm__line,.dress,.dress__d,.dress__label,.dress__body,.dress__sw,.dress__sw img,.gift__block,.rsvp__head,.rsvp__head .row,.rsvp__head .cap,.rsvp__form,.q,.chip,.opt,.field,.btn--send,.fin,.fin__meta,.fin__photo,.fin__say,.agency,.rise';
+  qa('.pad p,.pad h2,.pad h3,.pad h4,.hero p,.loc p,.tm p,.dress p,.gift p,.rsvp p,.fin p,.music p,.agency-wrap p,.intro p').forEach(function(el){
+    if(el.closest('.hero__lo,.names,.loc__title,.tm__title,.fin__say,.date__n,.dg,.tm__what,.tm__time,.rsvp__form,.dress__d,.ch,.ln,.gift__block')) return;
+    if(el.matches(PARTS)) return;
+    el.classList.add('rise');
+  });
   function wake(block){
     if(block.classList.contains('in')) return;
     block.classList.add('in');
