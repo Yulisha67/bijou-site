@@ -1,0 +1,5 @@
+/* iPhone mockup frame: the frame is drawn over the screen so the island and bezel sit above the invitation */
+.phone[data-astro-cid-ykln7coe]{aspect-ratio:871/1804;background:none;box-shadow:none;border-radius:0;padding:0;overflow:visible;filter:drop-shadow(0 22px 26px rgba(72,34,45,.28))}
+.phone[data-astro-cid-ykln7coe]:before{display:none}
+.phone[data-astro-cid-ykln7coe]::after{content:"";position:absolute;inset:0;background:url(../img/phone-frame.webp) center/100% 100% no-repeat;pointer-events:none;z-index:3}
+.phone__screen[data-astro-cid-ykln7coe]{position:absolute;left:3.67%;right:3.9%;top:1.55%;bottom:1.61%;width:auto;height:auto;border-radius:11%/5%;padding-top:4.5%;z-index:1}
