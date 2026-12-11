@@ -431,13 +431,13 @@ document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click
   var io=new IntersectionObserver(function(entries){
     entries.forEach(function(e){ if(e.isIntersecting){ wake(e.target); io.unobserve(e.target); } });
   },{threshold:0, rootMargin:'0px 0px -4% 0px'});
-  ['.hero','.pad','.loc','.music','.tm','.dress','.gift','.rsvp','.fin'].forEach(function(s){ qa(s).forEach(function(b){ io.observe(b); }); });
+  ['.hero','.pad','.loc','.music','.tm','.dress','.gift','.rsvp','.fin','.agency-wrap'].forEach(function(s){ qa(s).forEach(function(b){ io.observe(b); }); });
   qa('.tm__item').forEach(function(it){ io.observe(it); });
   qa('.tm__item').forEach(function(it){ it.querySelectorAll('.tm__time,.tm__what').forEach(function(x){x.classList.add('in-pre')}); });
   qa('.tm__item').forEach(function(it){ var l=it.querySelector('.tm__line'); if(l) l.classList.add('draw'); });
   // Fallback for viewers that do not report intersections: wake a block once it is on screen, checked on scroll and on a timer.
   var pending=[];
-  ['.hero','.pad','.loc','.music','.tm','.dress','.gift','.rsvp','.fin','.tm__item'].forEach(function(s){ qa(s).forEach(function(b){ pending.push(b); }); });
+  ['.hero','.pad','.loc','.music','.tm','.dress','.gift','.rsvp','.fin','.agency-wrap','.tm__item'].forEach(function(s){ qa(s).forEach(function(b){ pending.push(b); }); });
   function check(){
     var vh=window.innerHeight||document.documentElement.clientHeight;
     pending=pending.filter(function(b){
