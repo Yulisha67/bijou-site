@@ -78,6 +78,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bijou-invitations.com/shablon/twentyfive/"/>
   </url>
   <url>
+    <loc>https://www.bijou-invitations.com/en/shablon/bordeaux/</loc>
+    <lastmod>2026-11-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.bijou-invitations.com/shablon/bordeaux/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bijou-invitations.com/en/shablon/bordeaux/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bijou-invitations.com/shablon/bordeaux/"/>
+  </url>
+  <url>
     <loc>https://www.bijou-invitations.com/en/shablon/vypusknyi/</loc>
     <lastmod>2026-11-16</lastmod>
     <xhtml:link rel="alternate" hreflang="uk" href="https://www.bijou-invitations.com/shablon/vypusknyi/"/>
@@ -188,6 +195,13 @@
     <xhtml:link rel="alternate" hreflang="uk" href="https://www.bijou-invitations.com/shablon/twentyfive/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.bijou-invitations.com/en/shablon/twentyfive/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bijou-invitations.com/shablon/twentyfive/"/>
+  </url>
+  <url>
+    <loc>https://www.bijou-invitations.com/shablon/bordeaux/</loc>
+    <lastmod>2026-11-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.bijou-invitations.com/shablon/bordeaux/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bijou-invitations.com/en/shablon/bordeaux/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bijou-invitations.com/shablon/bordeaux/"/>
   </url>
   <url>
     <loc>https://www.bijou-invitations.com/shablon/vypusknyi/</loc>
