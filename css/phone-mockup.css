@@ -5,3 +5,7 @@
 .phone__screen[data-astro-cid-ykln7coe]{position:absolute;left:3.67%;right:3.9%;top:1.55%;bottom:1.61%;width:auto;height:auto;border-radius:15%/6.9%;padding-top:4.5%;z-index:1}
 /* the screen is out of flow, so the card wrapper takes the width of its grid cell */
 .design__web{width:100%}
+/* the frame keeps the mockup's own proportions, so the screen box and the frame always line up */
+.phone[data-astro-cid-ykln7coe]{height:auto!important;aspect-ratio:871/1804!important}
+/* the screen sits exactly inside the frame's hole, whatever the page's own sizing says */
+.phone__screen[data-astro-cid-ykln7coe]{position:absolute!important;left:3.67%!important;right:3.9%!important;top:1.55%!important;bottom:1.61%!important;width:auto!important;height:auto!important}
