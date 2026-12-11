@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bijou · шаблон 11 · Roman &amp; Ivanna</title>
+<meta name="claude:search" content="Весільне запрошення Bijou, шаблон 11 для Roman та Ivanna, перенесений з Figma: збереження дати, календар, таймінг, карта локації, дрес-код, RSVP-анкета, подарунки і відлік. Мобільна сторінка 390 px у бордових і кремових тонах.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bona+Nova:wght@400;700&family=Cormorant+SC:wght@400;500;700&family=Tinos:wght@400;700&family=WindSong:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  html,body{margin:0;background:#e9e1d8;overflow-x:hidden}
+  body{-webkit-font-smoothing:antialiased}
+  .frame{width:390px;max-width:100%;margin:0 auto;background:#fff;position:relative;overflow:hidden}
+  .content-stretch{align-content:stretch}
+  .rise{opacity:0;transform:translateY(16px);transition:opacity .6s ease-out,transform .6s ease-out}
+  .rise.in{opacity:1;transform:none}
+  .rise{opacity:0!important}
+  .rise.in{opacity:1!important}
+  .rise.in.opacity-80{opacity:.8!important}
+  .hand{padding:.35em 0;margin:-.35em 0;white-space:nowrap}
+  .hand{-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent 100%);mask-image:linear-gradient(90deg,#000 92%,transparent 100%);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:0% 100%;mask-size:0% 100%;transition:mask-size 2.6s ease-in-out,-webkit-mask-size 2.6s ease-in-out}
+  .hand.in{-webkit-mask-size:115% 100%;mask-size:115% 100%}
+  [class*="WindSong"]:not(.absolute){position:relative!important;z-index:3!important}
+  [class*="Cormorant_SC"],[class*="Bona_Nova"]{position:relative;z-index:1}
+  @media (prefers-reduced-motion: reduce){.rise,.hand{transition:none;opacity:1;transform:none;-webkit-mask-size:115% 100%;mask-size:115% 100%}}
+  [aria-hidden]{isolation:isolate}
+  [aria-hidden] img{mix-blend-mode:soft-light;filter:grayscale(1) brightness(.5) contrast(7)}
+  [data-name="Орнамент"] img{display:none}
+  [data-name="Орнамент"]{width:52.8px!important;height:46px!important;margin-left:0!important;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 44'><path d='M26 43C12 32 1 24 1 13C1 6 6 1 13 1C19 1 23 4 26 9C29 4 33 1 39 1C46 1 51 6 51 13C51 24 40 32 26 43Z' fill='none' stroke='%238b0e29' stroke-width='1.3'/></svg>") no-repeat center/contain}
+  [data-name="Орнамент"]{background-image:url(roman-ivanna/heart.svg)!important;background-size:52.8px 46px!important;background-repeat:no-repeat!important;background-position:center!important}
+  .min-w-px{min-width:1px}
+  .col-1{grid-column:1}
+  .row-1{grid-row:1}
+  .rotate-15{transform:rotate(15deg)}
+  .-scale-y-100{transform:scaleY(-1)}
+  .seal{opacity:0}
+  .seal.in{animation:sealIn 1.1s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes sealIn{0%{opacity:0;transform:rotate(-28deg) scale(1.6)}55%{opacity:1;transform:rotate(5deg) scale(.94)}78%{transform:rotate(-2deg) scale(1.03)}100%{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){.seal{opacity:1}.seal.in{animation:none}}
+  .sealimg{opacity:0}
+  .sealimg.in{animation:sealIn 1.1s cubic-bezier(.2,.8,.2,1) both}
+  @media (prefers-reduced-motion: reduce){.sealimg{opacity:1}.sealimg.in{animation:none}}
+  .sample{position:absolute;top:6px;left:6px;font:10px/1 Arial,sans-serif;color:#0008;background:#fff9;padding:3px 6px;border-radius:4px;z-index:50}
+</style>
+<script>
+  tailwind.config = { corePlugins: { preflight: true } };
+</script>
+</head>
+<body>
+<div class="frame">
+<div class="bg-white content-stretch flex flex-col items-start justify-center relative size-full" data-name="11 / шаблон">
+  <div class="absolute bottom-0 h-[6552.994140625px] left-1/2 pointer-events-none top-0" data-name="texture-wrap">
+    <div class="-translate-x-1/2 h-[900px] pointer-events-auto sticky top-0 w-[600px]" data-name="Текстура акварельного паперу 1">
+      <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="roman-ivanna/8d53702d782b.webp">
+    </div>
+  </div>
+
+  <!-- Hero: save the date -->
+  <div class="content-stretch flex flex-col gap-[56px] h-[860px] items-center justify-center px-[24px] py-[96px] relative shrink-0 w-full">
+    <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="roman-ivanna/8d53702d782b.webp">
+    <div class="[word-break:break-word] flex flex-col font-['WindSong'] justify-center leading-[0] min-w-full not-italic relative shrink-0 text-[#4d403a] text-[24px] text-center w-[min-content]">
+      <p class="leading-[1.2]">save the date</p>
+    </div>
+    <div class="[word-break:break-word] content-stretch flex flex-col items-center not-italic relative shrink-0 text-center w-full">
+      <p class="font-['Cormorant_SC'] leading-[0] mb-[-2px] relative shrink-0 text-[#4d403a] text-[0px] uppercase w-full"><span class="font-['Bona_Nova'] leading-[45px] text-[41px] text-black">Roman </span><span class="font-['Bona_Nova'] leading-[35.7px] text-[41px] text-black">&amp;</span></p>
+      <p class="font-['WindSong'] leading-[45px] mt-[-20px] translate-x-[10px] relative shrink-0 text-[#8b0e29] text-[58px] w-full">Ivanna</p>
+    </div>
+    <div class="content-stretch flex flex-col items-start relative shrink-0 w-full">
+      <p class="[word-break:break-word] font-['WindSong'] leading-[45px] not-italic relative shrink-0 text-[24px] text-black text-center uppercase w-full">20 . 07 . 2027</p>
+    </div>
+    <div class="-translate-x-1/2 absolute bottom-[18px] h-[248px] left-[calc(50%-0.5px)] w-[349px]" data-name="Білий бароковий орнамент із завитками 1">
+      <img alt="" class="absolute inset-0 max-w-none object-bottom pointer-events-none size-full" src="roman-ivanna/cb50c0449c0e.webp">
+    </div>
+    <div class="-translate-x-1/2 absolute flex h-[248px] items-center justify-center left-[calc(50%-0.5px)] top-[17px] w-[349px]">
+      <div class="-scale-y-100 flex-none">
+        <div class="h-[248px] relative w-[349px]" data-name="Білий бароковий орнамент із завитками 2">
+          <img alt="" class="absolute inset-0 max-w-none object-bottom pointer-events-none size-full" src="roman-ivanna/cb50c0449c0e.webp">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Thread of destiny + calendar -->
+  <div class="content-stretch flex flex-col gap-[56px] items-center justify-center overflow-clip px-[36px] py-[96px] relative shrink-0 w-full">
+    <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="roman-ivanna/8d53702d782b.webp">
+    <div class="[word-break:break-word] content-stretch flex flex-col gap-[16px] items-start not-italic relative shrink-0 w-full">
+      <div class="content-stretch flex flex-col items-end px-[16px] relative shrink-0 text-right w-full">
+        <p class="font-['Bona_Nova'] leading-[37px] mb-[-9px] relative shrink-0 text-[28px] text-black tracking-[-1px] w-[272px]">A THREAD OF </p>
+        <div class="flex flex-col font-['WindSong'] justify-center leading-[0] relative shrink-0 text-[#8b0e29] text-[34px] w-[144px]"><p class="leading-[1.2]">destiny</p></div>
+      </div>
+      <p class="font-['Bona_Nova'] leading-[1.4] relative shrink-0 text-[#000000cc] text-[14px] w-full">An invisible thread connects two souls, guiding them through time and distance until their paths become one...</p>
+    </div>
+    <div class="grid-rows-[max-content] inline-grid leading-[0] place-items-start relative shrink-0 w-full">
+      <div class="col-1 h-[46px] ml-0 mt-[145.3px] relative row-1 w-[16.61%]" data-name="Орнамент"><img alt="" class="absolute block inset-0 max-w-none size-full" src="roman-ivanna/0ca71f6fdba1.svg"></div>
+      <p class="[word-break:break-word] col-1 font-['Bona_Nova'] leading-[19px] ml-[0.33%] mt-0 not-italic relative row-1 text-[12px] text-black text-center tracking-[1.4px] uppercase w-[15.95%]">пн</p>
+      <p class="[word-break:break-word] col-1 font-['Bona_Nova'] leading-[19px] ml-[14.29%] mt-0 not-italic relative row-1 text-[12px] text-black text-center tracking-[1.4px] uppercase w-[15.94%]">вт</p>
+      <p class="[word-break:break-word] col-1 font-['Bona_Nova'] leading-[19px] ml-[28.24%] mt-0 not-italic relative row-1 text-[12px] text-black text-center tracking-[1.4px] uppercase w-[15.95%]">ср</p>
+      <p class="[word-break:break-word] col-1 font-['Bona_Nova'] leading-[19px] ml-[42.19%] mt-0 not-italic relative row-1 text-[12px] text-black text-center tracking-[1.4px] uppercase w-[15.95%]">чт</p>
+      <p class="[word-break:break-word] col-1 font-['Bona_Nova'] leading-[19px] ml-[56.15%] mt-0 not-italic relative row-1 text-[12px] text-black text-center tracking-[1.4px] uppercase w-[15.94%]">пт</p>
+      <p class="[word-break:break-word] col-1 font-['Bona_Nova'] leading-[19px] ml-[70.1%] mt-0 not-italic relative row-1 text-[12px] text-black text-center tracking-[1.4px] uppercase w-[15.95%]">сб</p>
+      <p class="[word-break:break-word] col-1 font-['Bona_Nova'] leading-[19px] ml-[84.05%] mt-0 not-italic relative row-1 text-[12px] text-black text-center tracking-[1.4px] uppercase w-[15.95%]">нд</p>
+      <p class="[word-break:break-word] col-1 font-['Bona_Nova'] leading-[40px] ml-[28.24%] mt-[27.3px] not-italic relative row-1 text-[18px] text-black text-center w-[15.95%]">1</p>
+      <p class="[word-break:break-word] col-1 font-['Bona_Nova'] leading-[40px] ml-[42.19%] mt-[27.3px] not-italic relative row-1 text-[18px] text-black text-center w-[15.95%]">2</p>
+      <p class="[word-break:break-word] col-1 font-['Bona_Nova'] leading-[40px] ml-[56.15%] mt-[27.3px] not-italic relative row-1 text-[18px] text-black text-center w-[15.94%]">3</p>
+      <p class="[word-break:break-word] col-1 font-['Bona_Nova'] leading-[40px] ml-[70.1%] mt-[27.3px] not-italic relative row-1 text-[18px] text-black text-center w-[15.95%]">4</p>
+      <p class="[word-break:break-word] col-1 font-['Bona_Nova'] leading-[40px] ml-[84.05%] mt-[27.3px] not-italic relative row-1 text-[18px] text-black text-center w-[15.95%]">5</p>
+      <p class="[word-break:break-word] col-1 font-['Bona_Nova'] leading-[40px] ml-[0.33%] mt-[67.3px] not-italic relative row-1 text-[18px] text-black text-center w-[15.95%]">6</p>
+      <p class="[word-break:break-word] col-1 font-['Bona_Nova'] leading-[40px] ml-[14.29%] mt-[67.3px] not-italic relative row-1 text-[18px] text-black text-center w-[15.94%]">7</p>
+      <p class="[word-break:break-word] col-1 font-['Bona_Nova'] leading-[40px] ml-[28.24%] mt-[67.3px] not-italic relative row-1 text-[18px] text-black text-center w-[15.95%]">8</p>
+      <p class="[word-break:break-word] col-1 font-['Bona_Nova'] leading-[40px] ml-[42.19%] mt-[67.3px] not-italic relative row-1 text-[18px] text-black text-center w-[15.95%]">9</p>
+      <p class="[word-break:break-word] col-1 font-['Bona_Nova'] leading-[40px] ml-[56.15%] mt-[67.3px] not-italic relative row-1 text-[18px] text-black text-center w-[15.94%]">10</p>
+      <p class="[word-break:break-word] col-1 font-['Bona_Nova'] leading-[40px] ml-[70.1%] mt-[67.3px] not-italic relative row-1 text-[18px] text-black text-center w-[15.95%]">11</p>
+      <p class="[word-break:break-word] col-1 font-['Bona_Nova'] leading-[40px] ml-[84.05%] mt-[67.3px] not-italic relative row-1 text-[18px] text-black text-center w-[15.95%]">12</p>
+      <p class="[word-break:break-word] col-1 font-['Bona_Nova'] leading-[40px] ml-[0.33%] mt-[107.3px] not-italic relative row-1 text-[18px] text-black text-center w-[15.95%]">13</p>
+      <p class="[word-break:break-word] col-1 font-['Bona_Nova'] leading-[40px] ml-[14.29%] mt-[107.3px] not-italic relative row-1 text-[18px] text-black text-center w-[15.94%]">14</p>
+      <p class="[word-break:break-word] col-1 font-['Bona_Nova'] leading-[40px] ml-[28.24%] mt-[107.3px] not-italic relative row-1 text-[18px] text-black text-center w-[15.95%]">15</p>
+      <p class="[word-break:break-word] col-1 font-['Bona_Nova'] leading-[40px] ml-[42.19%] mt-[107.3px] not-italic relative row-1 text-[18px] text-black text-center w-[15.95%]">16</p>
+      <p class="[word-break:break-word] col-1 font-['Bona_Nova'] leading-[40px] ml-[56.15%] mt-[107.3px] not-italic relative row-1 text-[18px] text-black text-center w-[15.94%]">17</p>
+      <p class="[word-break:break-word] col-1 font-['Bona_Nova'] leading-[40px] ml-[70.1%] mt-[107.3px] not-italic relative row-1 text-[18px] text-black text-center w-[15.95%]">18</p>
+      <p class="[word-break:break-word] col-1 font-['Bona_Nova'] leading-[40px] ml-[84.05%] mt-[107.3px] not-italic relative row-1 text-[18px] text-black text-center w-[15.95%]">19</p>
+      <p class="[word-break:break-word] col-1 font-['WindSong'] leading-[40px] absolute left-[14.78px] mt-[143.3px] font-['WindSong'] leading-[40px] not-italic text-[#6e1423] text-[18px] text-center w-[23.24px] whitespace-nowrap">20</p>
+      <p class="[word-break:break-word] col-1 font-['Bona_Nova'] leading-[40px] ml-[14.29%] mt-[147.3px] not-italic relative row-1 text-[18px] text-black text-center w-[15.94%]">21</p>
+      <p class="[word-break:break-word] col-1 font-['Bona_Nova'] leading-[40px] ml-[28.24%] mt-[147.3px] not-italic relative row-1 text-[18px] text-black text-center w-[15.95%]">22</p>
+      <p class="[word-break:break-word] col-1 font-['Bona_Nova'] leading-[40px] ml-[42.19%] mt-[147.3px] not-italic relative row-1 text-[18px] text-black text-center w-[15.95%]">23</p>
+      <p class="[word-break:break-word] col-1 font-['Bona_Nova'] leading-[40px] ml-[56.15%] mt-[147.3px] not-italic relative row-1 text-[18px] text-black text-center w-[15.94%]">24</p>
+      <p class="[word-break:break-word] col-1 font-['Bona_Nova'] leading-[40px] ml-[70.1%] mt-[147.3px] not-italic relative row-1 text-[18px] text-black text-center w-[15.95%]">25</p>
+      <p class="[word-break:break-word] col-1 font-['Bona_Nova'] leading-[40px] ml-[84.05%] mt-[147.3px] not-italic relative row-1 text-[18px] text-black text-center w-[15.95%]">26</p>
+      <p class="[word-break:break-word] col-1 font-['Bona_Nova'] leading-[40px] ml-[0.33%] mt-[187.3px] not-italic relative row-1 text-[18px] text-black text-center w-[15.95%]">27</p>
+      <p class="[word-break:break-word] col-1 font-['Bona_Nova'] leading-[40px] ml-[14.29%] mt-[187.3px] not-italic relative row-1 text-[18px] text-black text-center w-[15.94%]">28</p>
+      <p class="[word-break:break-word] col-1 font-['Bona_Nova'] leading-[40px] ml-[28.24%] mt-[187.3px] not-italic relative row-1 text-[18px] text-black text-center w-[15.95%]">29</p>
+      <p class="[word-break:break-word] col-1 font-['Bona_Nova'] leading-[40px] ml-[42.19%] mt-[187.3px] not-italic relative row-1 text-[18px] text-black text-center w-[15.95%]">30</p>
+    </div>
+  </div>
+
+  <!-- Greeting -->
+  <div class="content-stretch flex flex-col gap-[16px] items-center justify-center overflow-clip px-[36px] py-[56px] relative shrink-0 w-full">
+    <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="roman-ivanna/8d53702d782b.webp">
+    <div class="flex h-[274px] items-center justify-center relative shrink-0 w-[318px]">
+      <div class="-rotate-90 flex-none">
+        <div class="h-[318px] relative w-[274px]" data-name="Бургундський аркуш із загнутим кутом-Photoroom 1">
+          <img alt="" class="absolute inset-0 max-w-none object-bottom pointer-events-none size-full" src="roman-ivanna/e4f477794b29.webp">
+        </div>
+      </div>
+    </div>
+    <div class="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute content-stretch flex flex-col font-['Bona_Nova'] gap-[16px] items-start left-1/2 not-italic text-white top-[calc(50%-0.5px)] w-[248px]">
+      <p class="leading-[45px] relative shrink-0 text-[28px] w-full">Олег та Анна,</p>
+      <p class="leading-[1.4] opacity-80 relative shrink-0 text-[14px] w-full">ми так довго чекали моменту, коли зможемо розділити з вами найважливіший і найщасливіший день нашого життя. Будемо раді бачити вас поруч!</p>
+    </div>
+    <div class="seal absolute flex h-[90.42px] items-center justify-center left-[183px] top-[273px] w-[92.44px] z-[4]">
+      <div class="flex-none rotate-15">
+        <div class="h-[73.223px] relative w-[76.081px]" data-name="Бургундська воскова печатка з трояндою-Photoroom 1">
+          <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="roman-ivanna/56b87b5a2e53.webp">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Location -->
+  <div class="content-stretch flex flex-col gap-[56px] items-center justify-center overflow-clip pb-[96px] pt-[56px] px-[36px] relative shrink-0 w-full">
+    <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="roman-ivanna/8d53702d782b.webp">
+    <div class="content-stretch flex flex-col gap-[56px] items-start relative shrink-0 w-full">
+      <div class="[word-break:break-word] content-stretch flex flex-col gap-[16px] items-start not-italic relative shrink-0 text-right w-full">
+        <div class="content-stretch flex flex-col items-start relative shrink-0 w-full">
+          <div class="flex flex-col font-['WindSong'] justify-center leading-[0] mb-[-16px] relative shrink-0 text-[#8b0e29] text-[34px] w-full"><p class="leading-[1.2]">location</p></div>
+          <p class="font-['Bona_Nova'] leading-[45px] relative shrink-0 text-[22px] text-black w-full">Kilinski Restaurant &amp; Bar</p>
+        </div>
+        <p class="font-['Bona_Nova'] leading-[1.4] opacity-80 relative shrink-0 text-[14px] text-black w-full">Серед зелені парку, подалі від міського шуму, ми зберемо найрідніших, щоб розділити з ними один із найважливіших днів нашого життя.</p>
+      </div>
+      <div class="content-stretch flex flex-col gap-[16px] items-start relative shrink-0 w-full">
+        <div class="aspect-[308/255] relative shrink-0 w-full" data-name="Тонколінійний фасад класичного маєтку 1">
+          <img alt="" class="absolute inset-0 max-w-none object-bottom pointer-events-none size-full" src="roman-ivanna/a9e01f3cde7a.webp">
+        </div>
+        <p class="[word-break:break-word] font-['Bona_Nova'] leading-[1.4] not-italic opacity-80 relative shrink-0 text-[12px] text-black text-center w-full">м. Львів, вул. Івана Франка, 100</p>
+      </div>
+    </div>
+    <a href="https://maps.google.com/?q=Kilinski+Restaurant+Bar+Lviv" target="_blank" rel="noopener" class="border border-[#6e1423] border-solid content-stretch flex items-center justify-center px-[42px] py-[12px] relative rounded-[9999px] shrink-0 w-[230px]">
+      <span class="[word-break:break-word] font-['Bona_Nova'] leading-[21px] not-italic relative shrink-0 text-[#262626] text-[14px] text-center tracking-[1px] uppercase whitespace-nowrap">Відкрити мапу</span>
+    </a>
+  </div>
+
+  <!-- Schedule -->
+  <div class="content-stretch flex flex-col gap-[56px] items-center justify-center overflow-clip px-[36px] py-[40px] relative shrink-0 w-full" style="background-image:linear-gradient(205.36306912423078deg, rgb(81, 5, 22) 0.52731%, rgb(65, 3, 17) 99.559%)">
+    <div class="content-stretch flex flex-col gap-[56px] items-center p-[36px] relative shrink-0 w-full">
+      <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="roman-ivanna/796d6ab447b1.webp">
+      <div class="[word-break:break-word] content-stretch flex flex-col gap-[5px] items-start not-italic relative shrink-0 w-full">
+        <div class="flex flex-col font-['WindSong'] justify-center leading-[0] relative shrink-0 text-[#8d1232] text-[58px] w-full"><p class="leading-[1.2]">15:00</p></div>
+        <div class="content-stretch flex flex-col font-['Bona_Nova'] gap-[4px] items-start leading-[1.4] relative shrink-0 text-black w-full">
+          <p class="relative shrink-0 text-[16px] uppercase w-full">Церемонія</p>
+          <p class="opacity-80 relative shrink-0 text-[14px] w-full">Обмін обітницями в саду палацу</p>
+        </div>
+      </div>
+      <div class="[word-break:break-word] content-stretch flex flex-col gap-[5px] items-start not-italic relative shrink-0 text-right w-full">
+        <div class="flex flex-col font-['WindSong'] justify-center leading-[0] relative shrink-0 text-[#8d1232] text-[58px] w-full"><p class="leading-[1.2]">16:00</p></div>
+        <div class="content-stretch flex flex-col font-['Bona_Nova'] gap-[4px] items-start leading-[1.4] relative shrink-0 w-full">
+          <p class="relative shrink-0 text-[#470413] text-[16px] uppercase w-full">фуршет</p>
+          <p class="opacity-80 relative shrink-0 text-[14px] text-black w-full">Шампанське, струнний квартет і фото</p>
+        </div>
+      </div>
+      <div class="[word-break:break-word] content-stretch flex flex-col gap-[5px] items-start not-italic relative shrink-0 w-full">
+        <div class="flex flex-col font-['WindSong'] justify-center leading-[0] relative shrink-0 text-[#8d1232] text-[58px] w-full"><p class="leading-[1.2]">17:30</p></div>
+        <div class="content-stretch flex flex-col font-['Bona_Nova'] gap-[4px] items-start leading-[1.4] relative shrink-0 text-black w-full">
+          <p class="relative shrink-0 text-[16px] uppercase w-full">бенкет</p>
+          <p class="opacity-80 relative shrink-0 text-[14px] w-full">Вечеря при свічках і перший танець</p>
+        </div>
+      </div>
+      <div class="[word-break:break-word] content-stretch flex flex-col gap-[5px] items-start not-italic relative shrink-0 text-right w-full">
+        <div class="flex flex-col font-['WindSong'] justify-center leading-[0] relative shrink-0 text-[#8d1232] text-[58px] w-full"><p class="leading-[1.2]">22:00</p></div>
+        <div class="content-stretch flex flex-col font-['Bona_Nova'] gap-[4px] items-start leading-[1.4] relative shrink-0 text-black w-full">
+          <p class="relative shrink-0 text-[16px] uppercase w-full">торт</p>
+          <p class="opacity-80 relative shrink-0 text-[14px] w-full">Солодкий фінал і танці до ночі</p>
+        </div>
+      </div>
+      <div class="-translate-x-1/2 absolute flex h-[248px] items-center justify-center left-1/2 top-[-27.5px] w-[349px]">
+        <div class="-scale-y-100 flex-none"><div class="h-[248px] relative w-[349px]" data-name="Білий бароковий орнамент із завитками 3"><img alt="" class="absolute inset-0 max-w-none object-bottom opacity-20 pointer-events-none size-full" src="roman-ivanna/229641d4438f.webp"></div></div>
+      </div>
+      <div class="-translate-x-1/2 absolute h-[248px] left-1/2 top-[506px] w-[349px]" data-name="Білий бароковий орнамент із завитками 4"><img alt="" class="absolute inset-0 max-w-none object-bottom opacity-20 pointer-events-none size-full" src="roman-ivanna/229641d4438f.webp"></div>
+    </div>
+  </div>
+
+  <!-- Dresscode -->
+  <div class="content-stretch flex flex-col gap-[36px] items-center justify-center overflow-clip pb-[56px] pt-[96px] px-[36px] relative shrink-0 w-full">
+    <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="roman-ivanna/8d53702d782b.webp">
+    <div class="[word-break:break-word] content-stretch flex flex-col gap-[16px] items-start not-italic relative shrink-0 w-full">
+      <div class="content-stretch flex flex-col items-start px-[16px] relative shrink-0 w-full">
+        <p class="font-['Bona_Nova'] leading-[37px] mb-[-9px] min-w-full relative shrink-0 text-[28px] text-black tracking-[-1px] uppercase w-[min-content]">All About</p>
+        <div class="flex flex-col font-['WindSong'] justify-center leading-[0] relative shrink-0 text-[#8b0e29] text-[34px] whitespace-nowrap"><p class="leading-[1.2]">dresscode</p></div>
+      </div>
+      <p class="font-['Bona_Nova'] leading-[1.4] opacity-80 relative shrink-0 text-[14px] text-black w-full">Просимо дотримуватись дрес-коду, обираючи вечірні образи, що відповідають загальній кольоровій гамі та стилю святкування.</p>
+    </div>
+    <div class="content-stretch flex flex-col gap-[36px] items-start relative shrink-0 w-full">
+      <div class="h-[401.694px] relative shrink-0 w-full">
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+          <img alt="" class="absolute h-[123.48%] left-[-12.05%] max-w-none top-[-1.87%] w-[123.95%]" src="roman-ivanna/a2f2dd16b371.webp">
+        </div>
+      </div>
+      <div class="absolute content-stretch flex gap-[4.949px] items-start left-0 top-[411.54px] w-[318px]">
+        <div class="flex-[1_0_0] h-[56.918px] min-w-px relative"><div aria-hidden class="absolute inset-0 pointer-events-none"><div class="absolute bg-[#530e1a] inset-0"></div><img alt="" class="absolute max-w-none object-cover size-full" src="roman-ivanna/d201e31d857f.webp"></div></div>
+        <div class="flex-[1_0_0] h-[56.918px] min-w-px relative"><div aria-hidden class="absolute inset-0 pointer-events-none"><div class="absolute bg-[#121212] inset-0"></div><img alt="" class="absolute max-w-none object-cover size-full" src="roman-ivanna/d201e31d857f.webp"></div></div>
+        <div class="flex-[1_0_0] h-[56.918px] min-w-px relative"><div aria-hidden class="absolute inset-0 pointer-events-none"><div class="absolute bg-[#737373] inset-0"></div><div class="absolute inset-0 overflow-hidden"><img alt="" class="absolute inset-0 max-w-none object-cover size-full" src="roman-ivanna/d201e31d857f.webp"></div></div></div>
+        <div class="h-[56.918px] relative shrink-0 w-[75.788px]"><div aria-hidden class="absolute inset-0 pointer-events-none"><div class="absolute bg-[#c4c4c4] inset-0"></div><img alt="" class="absolute max-w-none object-cover size-full" src="roman-ivanna/d201e31d857f.webp"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RSVP -->
+  <form id="rsvp" onsubmit="return false" class="content-stretch flex flex-col gap-[56px] items-center overflow-clip px-[36px] py-[96px] relative shrink-0 w-full">
+    <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="roman-ivanna/8d53702d782b.webp">
+    <div class="[word-break:break-word] content-stretch flex flex-col gap-[16px] items-end not-italic relative shrink-0 w-full">
+      <div class="content-stretch flex flex-col items-end px-[16px] relative shrink-0 w-full">
+        <p class="font-['Bona_Nova'] leading-[37px] mb-[-9px] relative shrink-0 text-[28px] text-black tracking-[-1px] uppercase whitespace-nowrap">A Few </p>
+        <div class="flex flex-col font-['WindSong'] justify-center leading-[0] relative shrink-0 text-[#8b0e29] text-[34px] text-right w-[144px]"><p class="leading-[1.2]">questions</p></div>
+      </div>
+      <p class="font-['Bona_Nova'] leading-[1.4] opacity-80 relative shrink-0 text-[14px] text-black text-right w-full">Будемо вдячні, якщо ви приділите кілька хвилин та відповісте на наші запитання.</p>
+    </div>
+    <div class="content-stretch flex flex-col items-end relative shrink-0 w-[318px]">
+      <div class="content-stretch flex flex-col gap-[36px] items-start relative shrink-0 w-full">
+        <div class="content-stretch flex flex-col gap-[12px] items-start relative shrink-0 w-full">
+          <p class="[word-break:break-word] font-['Bona_Nova'] leading-[27px] min-w-full not-italic relative shrink-0 text-[12px] text-black w-[min-content]">Чи зможете ви прийти?</p>
+          <div class="content-stretch flex flex-col gap-[8px] items-start relative shrink-0 w-[165px]">
+            <label class="content-stretch flex gap-[12px] items-center relative shrink-0 w-full cursor-pointer">
+              <input type="radio" name="come" class="sr-only" checked>
+              <span class="border border-[#410311] border-solid relative rounded-[9px] shrink-0 size-[18px]"><span class="absolute bg-[#410311] left-[3px] rounded-[5px] size-[10px] top-[3px]"></span></span>
+              <span class="[word-break:break-word] font-['Bona_Nova'] leading-[29px] not-italic relative shrink-0 text-[14px] text-black whitespace-nowrap">Із радістю прийду</span>
+            </label>
+            <label class="content-stretch flex gap-[12px] items-center relative shrink-0 w-full cursor-pointer">
+              <input type="radio" name="come" class="sr-only">
+              <span class="border border-[#410311] border-solid relative rounded-[9px] shrink-0 size-[18px]"></span>
+              <span class="[word-break:break-word] font-['Bona_Nova'] leading-[29px] not-italic relative shrink-0 text-[14px] text-black whitespace-nowrap">На жаль, не зможу</span>
+            </label>
+          </div>
+        </div>
+        <div class="content-stretch flex flex-col gap-[12px] items-start relative shrink-0 w-full">
+          <p class="[word-break:break-word] font-['Bona_Nova'] leading-[27px] not-italic relative shrink-0 text-[12px] text-black w-full">Що будете пити?</p>
+          <div class="content-start flex flex-wrap gap-[8px] items-start relative shrink-0 w-full" id="drinks">
+            <button type="button" aria-pressed="true" class="drink bg-[#410311] border border-[#410311] border-solid content-stretch flex items-center justify-center px-[14px] py-[6px] relative shrink-0"><span class="font-['Bona_Nova'] leading-[25.6px] not-italic relative shrink-0 text-[14px] text-white whitespace-nowrap">Вино</span></button>
+            <button type="button" aria-pressed="false" class="drink border border-[#410311] border-solid content-stretch flex items-center justify-center px-[14px] py-[6px] relative shrink-0"><span class="font-['Bona_Nova'] leading-[25.6px] not-italic relative shrink-0 text-[14px] text-[#410311] whitespace-nowrap">Шампанське</span></button>
+            <button type="button" aria-pressed="false" class="drink border border-[#410311] border-solid content-stretch flex items-center justify-center px-[14px] py-[6px] relative shrink-0"><span class="font-['Bona_Nova'] leading-[25.6px] not-italic relative shrink-0 text-[14px] text-[#410311] whitespace-nowrap">Текіла</span></button>
+            <button type="button" aria-pressed="false" class="drink border border-[#410311] border-solid content-stretch flex items-center justify-center px-[14px] py-[6px] relative shrink-0"><span class="font-['Bona_Nova'] leading-[25.6px] not-italic relative shrink-0 text-[14px] text-[#410311] whitespace-nowrap">Горілка</span></button>
+            <button type="button" aria-pressed="true" class="drink bg-[#410311] border border-[#410311] border-solid content-stretch flex items-center justify-center px-[14px] py-[6px] relative shrink-0"><span class="font-['Bona_Nova'] leading-[25.6px] not-italic relative shrink-0 text-[14px] text-white whitespace-nowrap">Віскі</span></button>
+            <button type="button" aria-pressed="false" class="drink border border-[#410311] border-solid content-stretch flex items-center justify-center px-[14px] py-[6px] relative shrink-0"><span class="font-['Bona_Nova'] leading-[25.6px] not-italic relative shrink-0 text-[14px] text-[#410311] whitespace-nowrap">Безалкогольне</span></button>
+          </div>
+        </div>
+        <div class="content-stretch flex flex-col gap-[8px] items-start relative shrink-0 w-full">
+          <p class="[word-break:break-word] font-['Bona_Nova'] leading-[27px] not-italic relative shrink-0 text-[12px] text-black w-full">Алергії або побажання до меню</p>
+          <div class="border-[#410311] border-b border-solid content-stretch flex h-[66px] items-center px-[16px] py-[6px] relative shrink-0 w-full">
+            <input name="notes" placeholder="Напишіть тут…" class="font-['Bona_Nova'] leading-[29px] text-[14px] text-black bg-transparent outline-none w-full">
+          </div>
+        </div>
+      </div>
+    </div>
+    <button type="submit" class="bg-[#410311] border border-[#410311] border-solid content-stretch flex items-center justify-center px-[42px] py-[12px] relative rounded-[999px] shrink-0 w-[230px]"><span class="[word-break:break-word] font-['Bona_Nova'] leading-[21px] not-italic relative shrink-0 text-[14px] text-center text-white tracking-[1px] uppercase whitespace-nowrap">надіслати</span></button>
+    <p id="note" class="relative text-[12px] text-center opacity-70 min-h-[16px]"></p>
+  </form>
+
+  <!-- Gift / flowers / children -->
+  <div class="content-stretch flex flex-col gap-[56px] h-[590px] items-center justify-center overflow-clip px-[36px] py-[96px] relative shrink-0 w-full">
+    <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="roman-ivanna/8d53702d782b.webp">
+    <div class="-translate-x-1/2 absolute flex h-[264px] items-center justify-center left-[calc(50%+0.5px)] top-0 w-[371px]">
+      <div class="-scale-y-100 flex-none"><div class="h-[264px] relative w-[371px]" data-name="Білий бароковий орнамент із завитками 2"><img alt="" class="absolute inset-0 max-w-none object-bottom pointer-events-none size-full" src="roman-ivanna/3962d19c9a65.webp"></div></div>
+    </div>
+    <div class="-translate-x-1/2 absolute bottom-0 h-[264px] left-[calc(50%+0.5px)] w-[371px]" data-name="Білий бароковий орнамент із завитками 3"><img alt="" class="absolute inset-0 max-w-none object-bottom pointer-events-none size-full" src="roman-ivanna/3962d19c9a65.webp"></div>
+    <div class="[word-break:break-word] content-stretch flex flex-col gap-[56px] items-start not-italic relative shrink-0 text-center w-[224px]">
+      <div class="content-stretch flex flex-col gap-[8px] items-center relative shrink-0 w-full">
+        <div class="flex flex-col font-['WindSong'] justify-center leading-[0] relative shrink-0 text-[#8b0e29] text-[30px] whitespace-nowrap"><p class="leading-[1.2]">gift</p></div>
+        <p class="font-['Bona_Nova'] leading-[1.4] min-w-full relative shrink-0 text-[14px] text-black w-[min-content]">Ваша присутність – найцінніший подарунок. Якщо захочете більше, конверт допоможе здійснити нашу мрію про подорож до Провансу.</p>
+      </div>
+      <div class="content-stretch flex flex-col gap-[8px] items-center relative shrink-0 w-full">
+        <div class="flex flex-col font-['WindSong'] justify-center leading-[0] relative shrink-0 text-[#8b0e29] text-[30px] whitespace-nowrap"><p class="leading-[1.2]">flowers</p></div>
+        <p class="font-['Bona_Nova'] leading-[1.4] min-w-full relative shrink-0 text-[14px] text-black w-[min-content]">Будь ласка, не даруйте букетів: після свята ми одразу вирушаємо в подорож.</p>
+      </div>
+      <div class="content-stretch flex flex-col gap-[8px] items-center relative shrink-0 w-full">
+        <div class="flex flex-col font-['WindSong'] justify-center leading-[0] relative shrink-0 text-[#8b0e29] text-[30px] whitespace-nowrap"><p class="leading-[1.2]">children</p></div>
+        <p class="font-['Bona_Nova'] leading-[1.4] min-w-full relative shrink-0 text-[14px] text-black w-[min-content]">Ми дуже любимо ваших малюків, але цей вечір плануємо як свято для дорослих.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Photo + countdown -->
+  <div class="content-stretch flex flex-col gap-[56px] items-center justify-center overflow-clip px-[36px] py-[96px] relative shrink-0 w-full">
+    <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="roman-ivanna/8d53702d782b.webp">
+    <div class="grid-cols-[max-content] grid-rows-[max-content] inline-grid leading-[0] place-items-start relative shrink-0">
+      <div class="col-1 h-[414px] ml-0 mt-0 relative row-1 w-[318px]" data-name="IMG_0116-Photoroom 1"><div class="absolute inset-0 overflow-hidden pointer-events-none"><img alt="" class="absolute h-[107.06%] left-[-11.19%] max-w-none top-[-1.84%] w-[123.97%]" src="roman-ivanna/6e058df2df10.webp"></div></div>
+      <p class="[word-break:break-word] col-1 font-['Bona_Nova'] leading-[1.4] ml-[50px] mt-[92px] not-italic opacity-80 relative row-1 text-[14px] text-black w-[218px]">Найважливіші миті набувають особливого сенсу, коли поруч ті, хто дорогий серцю.</p>
+      <div class="[word-break:break-word] col-1 content-stretch flex flex-col items-center ml-[132px] mt-[170px] not-italic relative row-1 text-center w-[139.909px]">
+        <p class="font-['Cormorant_SC'] leading-[0] mb-[-0.818px] relative shrink-0 text-[#4d403a] text-[0px] uppercase w-full"><span class="font-['Bona_Nova'] leading-[18.409px] text-[19.636px] text-black">Roman </span><span class="font-['Bona_Nova'] leading-[14.605px] text-[19.636px] text-black">&amp;</span></p>
+        <p class="font-['WindSong'] leading-[18.409px] relative shrink-0 text-[#8b0e29] text-[27.818px] w-full">Ivanna</p>
+      </div>
+    </div>
+    <div class="[word-break:break-word] content-stretch flex flex-col gap-[16px] h-[107px] items-start not-italic relative shrink-0 text-center w-[342px]">
+      <p class="font-['Bona_Nova'] leading-[26.4px] relative shrink-0 text-[16px] text-black w-[340px]">до свята залишилось</p>
+      <div class="content-stretch flex items-center justify-between px-[24px] relative shrink-0 w-full">
+        <div class="content-stretch flex flex-[1_0_0] flex-col gap-[4px] items-start min-w-px relative"><p id="cd-d" class="font-['WindSong'] leading-[34px] relative shrink-0 text-[#8d1232] text-[28px] w-full">65</p><p class="font-['Bona_Nova'] leading-[17.6px] relative shrink-0 text-[10px] text-black uppercase w-full">днів</p></div>
+        <div class="content-stretch flex flex-[1_0_0] flex-col gap-[4px] items-start min-w-px relative"><p id="cd-h" class="font-['WindSong'] leading-[34px] relative shrink-0 text-[#8d1232] text-[28px] w-full">05</p><p class="font-['Bona_Nova'] leading-[17.6px] relative shrink-0 text-[10px] text-black uppercase w-full">годин</p></div>
+        <div class="content-stretch flex flex-[1_0_0] flex-col gap-[4px] items-start min-w-px relative"><p id="cd-m" class="font-['WindSong'] leading-[34px] relative shrink-0 text-[#8d1232] text-[28px] w-full">29</p><p class="font-['Bona_Nova'] leading-[17.6px] relative shrink-0 text-[10px] text-black uppercase w-full">хвилин</p></div>
+        <div class="content-stretch flex flex-[1_0_0] flex-col gap-[4px] items-center min-w-px relative"><p id="cd-s" class="font-['WindSong'] leading-[34px] min-w-full relative shrink-0 text-[#8d1232] text-[28px] w-[min-content]">41</p><p class="font-['Bona_Nova'] leading-[17.6px] relative shrink-0 text-[10px] text-black uppercase whitespace-nowrap">секунд</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Agency footer -->
+  <div class="content-stretch flex flex-col items-start overflow-clip px-[24px] py-[12px] relative shrink-0 w-full">
+    <div aria-hidden class="absolute inset-0 pointer-events-none"><div class="absolute bg-white inset-0"></div><img alt="" class="absolute max-w-none object-cover size-full" src="roman-ivanna/796d6ab447b1.webp"></div>
+    <p class="[word-break:break-word] font-['Tinos'] leading-[17.6px] not-italic relative shrink-0 text-[#434343] text-[13px] text-center tracking-[2px] uppercase w-[340px]">Bijou · invitation agency</p>
+  </div>
+</div>
+</div>
+
+<script>
+// RSVP interactions (the frame is static; these only make the form respond)
+document.querySelectorAll('#drinks .drink').forEach(function(b){
+  b.addEventListener('click', function(){
+    var on = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', on);
+    b.className = b.className.replace(/bg-\[#410311\]/g,'');
+    b.className = on ? 'drink bg-[#410311] border border-[#410311] border-solid content-stretch flex items-center justify-center px-[14px] py-[6px] relative shrink-0' : 'drink border border-[#410311] border-solid content-stretch flex items-center justify-center px-[14px] py-[6px] relative shrink-0';
+    b.querySelector('span').className = 'font-[\'Bona_Nova\'] leading-[25.6px] not-italic relative shrink-0 text-[14px] whitespace-nowrap ' + (on ? 'text-white' : 'text-[#410311]');
+  });
+});
+document.getElementById('rsvp').addEventListener('submit', function(){
+  document.getElementById('note').textContent = 'Зразок: у готовому запрошенні відповідь надійде вам у Telegram або на email.';
+});
+
+// countdown to the sample wedding day (live)
+(function(){
+  var target = new Date('2027-07-20T15:00:00+03:00').getTime();
+  function pad(n){ return String(n).padStart(2,'0'); }
+  function tick(){
+    var diff = Math.max(0, target - Date.now());
+    document.getElementById('cd-d').textContent = Math.floor(diff/86400000);
+    document.getElementById('cd-h').textContent = pad(Math.floor(diff/3600000)%24);
+    document.getElementById('cd-m').textContent = pad(Math.floor(diff/60000)%60);
+    document.getElementById('cd-s').textContent = pad(Math.floor(diff/1000)%60);
+  }
+  tick(); setInterval(tick, 1000);
+})();
+
+// entrance animations: sections rise in, handwritten (WindSong) text is revealed left to right
+(function(){
+  var root = document.querySelector('.frame > div');
+  var secs = Array.from(root.children).filter(function(c){ return !c.classList.contains('absolute'); });
+  var units = [];
+  secs.forEach(function(s){
+    Array.from(s.querySelectorAll('p')).forEach(function(c, i){
+      c.classList.add('rise');
+      c.style.transitionDelay = '0s';
+      units.push(c);
+    });
+  });
+  var hands = Array.from(document.querySelectorAll('[class*="WindSong"]'));
+  hands.forEach(function(h){ h.classList.add('hand'); });
+  var all = units.concat(hands);
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    all.forEach(function(e){ e.classList.add('in'); }); return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting || en.boundingClientRect.top < 0) { en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.15 });
+  all.forEach(function(e){ io.observe(e); });
+})();
+
+// body text: each letter appears one after another, quickly
+(function(){
+  var css = document.createElement('style');
+  css.textContent = '.lt{opacity:0;transition:opacity .3s ease}.in .lt{opacity:1}';
+  document.head.appendChild(css);
+  document.querySelectorAll('.frame p').forEach(function(p){
+    if (p.textContent.indexOf('Найважливіші миті') !== 0) return;
+    p.classList.remove('rise');
+    var walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT, null);
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    var i = 0;
+    nodes.forEach(function(n){
+      var frag = document.createDocumentFragment();
+      Array.from(n.textContent).forEach(function(ch){
+        var s = document.createElement('span');
+        s.className = 'lt';
+        s.style.transitionDelay = (i * 0.012) + 's';
+        s.textContent = ch;
+        frag.appendChild(s);
+        i++;
+      });
+      n.parentNode.replaceChild(frag, n);
+    });
+  });
+})();
+</script>
+<script>
+(function(){
+  var s=document.querySelector('.seal'); if(!s) return;
+  if(!('IntersectionObserver' in window)){ s.classList.add('in'); return; }
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting || e.boundingClientRect.top<0){ s.classList.add('in'); io.disconnect(); }
+    });
+  },{threshold:.5});
+  io.observe(s);
+})();
+(function(){
+  var seed=document.querySelector('.seal img'); if(!seed) return;
+  var key=(seed.getAttribute('src')||'').slice(0,200); if(!key) return;
+  var imgs=[].slice.call(document.querySelectorAll('img')).filter(function(i){
+    return !i.closest('.seal') && (i.getAttribute('src')||'').slice(0,200)===key;
+  });
+  imgs.forEach(function(img){
+    img.classList.add('sealimg');
+    if(!('IntersectionObserver' in window)){ img.classList.add('in'); return; }
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting || e.boundingClientRect.top<0){ img.classList.add('in'); io.disconnect(); }
+      });
+    },{threshold:.5});
+    io.observe(img);
+  });
+})();
+</script>
+</body>
+</html>
