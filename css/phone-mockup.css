@@ -3,3 +3,5 @@
 .phone[data-astro-cid-ykln7coe]:before{display:none}
 .phone[data-astro-cid-ykln7coe]::after{content:"";position:absolute;inset:0;background:url(../img/phone-frame.webp) center/100% 100% no-repeat;pointer-events:none;z-index:3}
 .phone__screen[data-astro-cid-ykln7coe]{position:absolute;left:3.67%;right:3.9%;top:1.55%;bottom:1.61%;width:auto;height:auto;border-radius:15%/6.9%;padding-top:4.5%;z-index:1}
+/* the screen is out of flow, so the card wrapper takes the width of its grid cell */
+.design__web{width:100%}
