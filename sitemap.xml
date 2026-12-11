@@ -85,6 +85,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bijou-invitations.com/shablon/bordeaux/"/>
   </url>
   <url>
+    <loc>https://www.bijou-invitations.com/en/shablon/riviera/</loc>
+    <lastmod>2026-11-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.bijou-invitations.com/shablon/riviera/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bijou-invitations.com/en/shablon/riviera/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bijou-invitations.com/shablon/riviera/"/>
+  </url>
+  <url>
     <loc>https://www.bijou-invitations.com/en/shablon/vypusknyi/</loc>
     <lastmod>2026-11-16</lastmod>
     <xhtml:link rel="alternate" hreflang="uk" href="https://www.bijou-invitations.com/shablon/vypusknyi/"/>
@@ -202,6 +209,13 @@
     <xhtml:link rel="alternate" hreflang="uk" href="https://www.bijou-invitations.com/shablon/bordeaux/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.bijou-invitations.com/en/shablon/bordeaux/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bijou-invitations.com/shablon/bordeaux/"/>
+  </url>
+  <url>
+    <loc>https://www.bijou-invitations.com/shablon/riviera/</loc>
+    <lastmod>2026-11-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.bijou-invitations.com/shablon/riviera/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bijou-invitations.com/en/shablon/riviera/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bijou-invitations.com/shablon/riviera/"/>
   </url>
   <url>
     <loc>https://www.bijou-invitations.com/shablon/vypusknyi/</loc>

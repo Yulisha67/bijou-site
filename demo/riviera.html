@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bijou · template 12</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  @font-face{font-family:"Dream Avenue";src:url(riviera/fonts/Dream-Avenue.ttf) format("truetype");font-display:swap}
+  :root{
+    --cream:#faf2ea; --sand:#faf3ea; --blush:#f4e8da; --wine:#57090c;
+    --mist:#bdccdf; --navy:#142234; --taupe:#867765; --ivory:#faf2ea;
+    --script:"Dream Avenue",Georgia,serif;
+    --sans:"Mulish",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--cream)}
+  body{font-family:var(--sans);color:var(--wine);-webkit-font-smoothing:antialiased;line-height:1.35}
+  .page{max-width:390px;margin:0 auto;background:var(--cream);overflow:hidden}
+  .sec{position:relative;width:100%}
+  .txt-j{text-align:justify}
+  .script{font-family:var(--script);font-weight:400;font-style:normal;letter-spacing:3px}
+
+  /* Hero */
+  .hero{height:800px;position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:24px 79px 128px;overflow:hidden;background:#fff}
+  .hero__bg{position:absolute;inset:0;pointer-events:none}
+  .hero__bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:bottom}
+  .hero__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(250,242,234,0) 59%,var(--cream) 100%)}
+  .hero__inner{position:relative;display:flex;flex-direction:column;align-items:center;gap:24px;letter-spacing:3px}
+  .hero__kicker{font-family:var(--sans);font-weight:300;font-size:16px;line-height:1.4;color:var(--mist)}
+  .names{font-family:var(--script);font-size:48px;line-height:.96;color:var(--ivory);text-align:center;white-space:nowrap;display:flex;flex-direction:column;align-items:center;gap:4px}
+  .names > span{display:block}
+  .names .amp{color:#bbcbd8;margin-right:.12em}
+
+  /* Intro */
+  .intro{background:var(--sand);padding:36px 79px 56px;display:flex;flex-direction:column;gap:56px;align-items:center}
+  .intro p.body{font-size:14px;line-height:1.35;color:var(--wine);text-align:justify;width:100%}
+  .date{font-family:var(--script);font-size:46px;line-height:1.4;color:var(--mist);text-align:center;letter-spacing:3px;width:100%}
+
+  /* Dear */
+  .dear{background:var(--wine);padding:96px 79px;border-top-right-radius:300px;display:flex;flex-direction:column;align-items:center;gap:36px}
+  .dear__head{display:flex;flex-direction:column;gap:3px;width:100%}
+  .dear__label{font-family:var(--script);font-size:24px;line-height:1.4;color:var(--mist);text-align:left;letter-spacing:3px}
+  .dear__names{font-size:24px;line-height:1.35;color:var(--ivory);text-align:left}
+  .dear__body{display:flex;flex-direction:column;gap:12px;width:100%}
+  .dear__body p{font-size:14px;line-height:1.35;color:var(--ivory);text-align:justify}
+
+  /* Dots (replaces the 5px ellipse ornaments) */
+  .orn{display:flex;justify-content:space-between;width:100%}
+  .orn i,.orn-dot{display:block;width:5px;height:5px;border-radius:50%;background:var(--mist);flex-shrink:0}
+
+  /* Location */
+  .loc{position:relative;height:968px;display:flex;align-items:stretch;overflow:hidden}
+  .loc__photo{position:absolute;left:0;top:337px;width:390px;height:631px;overflow:hidden}
+  .loc__inner{position:absolute;left:0;top:-24px;width:100%;height:calc(100% + 48px)}
+  .loc__photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .loc__photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--cream) 4.5%,rgba(250,242,234,0) 36.7%,rgba(250,242,234,0) 69.7%,var(--cream) 100%)}
+  .loc__panel{position:relative;z-index:1;width:100%;height:588px;background:var(--blush);border-bottom-left-radius:300px;padding:96px 79px;display:flex;flex-direction:column;align-items:center;gap:36px}
+  .loc__top{display:flex;flex-direction:column;gap:16px;width:100%}
+  .loc__top .loc__head{font-family:var(--script);font-size:49px;line-height:1.4;color:var(--mist);text-align:center;letter-spacing:3px}
+  .loc__top p{font-size:14px;line-height:1.35;color:#867765;text-align:justify}
+  .loc__place{display:flex;flex-direction:column;gap:8px;width:100%;text-align:center}
+  .loc__place b{font-family:var(--script);font-weight:400;font-size:20px;line-height:1.4;color:var(--wine);letter-spacing:3px}
+  .loc__place span{font-size:14px;line-height:1.35;color:#867765}
+
+  /* Buttons */
+  .btn{text-decoration:none;display:flex;align-items:center;justify-content:center;width:100%;padding:14px 12px;border:1px solid var(--mist);background:transparent;color:var(--wine);font-family:var(--sans);font-weight:300;font-size:14px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+  .btn--loc{border-bottom-left-radius:200px}
+  .btn--contact{border-bottom-right-radius:200px}
+
+  /* Timing */
+  .timing{background:var(--sand);padding:96px 79px;display:flex;flex-direction:column;gap:56px;align-items:center}
+  .timing__head{font-family:var(--script);font-size:49px;line-height:1.4;color:var(--mist);text-align:center;letter-spacing:3px;width:100%}
+  .timing__list{display:flex;flex-direction:column;gap:56px;width:100%}
+  .tl{display:flex;flex-direction:column;gap:6px;width:100%}
+  .tl__time{display:flex;align-items:center;justify-content:space-between;color:var(--wine)}
+  .tl__time b{flex:1;text-align:center;font-weight:600;font-size:14px;letter-spacing:2px;line-height:1.35}
+  .tl__what{display:flex;flex-direction:column;gap:4px;text-align:center;line-height:1.35}
+  .tl__what strong{font-weight:400;font-size:14px;color:var(--wine)}
+  .tl__what span{font-weight:300;font-size:12px;color:#867765}
+
+  /* Dress code */
+  .dress{background:var(--sand);padding:96px 79px;display:flex;flex-direction:column;gap:56px;align-items:center}
+  .dress__head{display:flex;flex-direction:column;gap:8px;width:100%}
+  .dress__title{font-family:var(--script);font-size:49px;line-height:.98;color:var(--mist);letter-spacing:3px;white-space:pre}
+  .dress__sub{font-size:14px;line-height:1.35;color:var(--wine);text-align:center;letter-spacing:2px}
+  .swatches{display:flex;gap:6px;width:100%}
+  .swatches i{flex:1;aspect-ratio:1/1;display:block;opacity:0;transform:translateY(22px) rotate(-7deg) scale(.72);transform-origin:50% 100%;transition:opacity 1.6s var(--ease-film),transform 2s var(--ease-film),box-shadow 1.2s ease;will-change:transform,opacity}
+  .swatches i:nth-child(1){transition-delay:.15s,.15s,0s}
+  .swatches i:nth-child(2){transition-delay:.55s,.55s,0s}
+  .swatches i:nth-child(3){transition-delay:.95s,.95s,0s}
+  .swatches i:nth-child(4){transition-delay:1.35s,1.35s,0s}
+  .swatches.in i{opacity:1;transform:none}
+  .swatches.in i:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 14px 26px -14px rgba(20,10,8,.45);transition-delay:0s}
+  .dress p.body{font-size:14px;line-height:1.35;color:var(--wine);text-align:justify;width:100%}
+
+  .carousel-wrap{width:232px;display:flex;flex-direction:column;gap:16px;user-select:none}
+  .viewport{position:relative;width:311px;overflow:hidden}
+  .progress{position:relative;width:100%;height:2px}
+  .progress::before{content:"";position:absolute;left:0;top:0;width:100%;height:1px;background:var(--mist)}
+  .progress i{position:absolute;left:0;top:0;height:2px;width:25%;background:var(--wine);transition:transform .45s ease}
+  .carousel{display:flex;gap:8px;width:max-content;transform:translate3d(0,0,0);transition:transform .45s ease;touch-action:pan-y;cursor:grab}
+  .carousel.dragging{transition:none;cursor:grabbing}
+  .carousel img{flex:0 0 232px;width:232px;height:412px;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
+
+  /* Details */
+  .details{background:var(--wine);padding:96px 79px;border-top-left-radius:300px;display:flex;flex-direction:column;gap:56px;align-items:center}
+  .details__head{font-family:var(--script);font-size:34px;line-height:1.4;color:var(--mist);text-align:right;letter-spacing:3px;width:100%}
+  .details__cols{display:flex;flex-direction:column;gap:36px;width:100%}
+  .dt{display:flex;flex-direction:column;gap:16px;width:100%}
+  .dt__label{font-size:14px;line-height:1.35;color:var(--ivory);text-align:center;letter-spacing:2px}
+  .dt__body{display:flex;flex-direction:column;gap:12px;color:var(--ivory)}
+  .dt__body p{font-size:14px;line-height:1.35;text-align:justify}
+  .dt__body .orn{color:var(--ivory)}
+
+  /* Contact */
+  .contact{background:var(--blush);padding:96px 79px;border-bottom-right-radius:300px;display:flex;flex-direction:column;gap:36px;align-items:center}
+  .contact__body{width:100%}
+  .contact__body p{font-size:14px;line-height:1.35;color:var(--taupe);text-align:justify}
+
+  /* RSVP */
+  .rsvp{background:var(--cream);padding:96px 79px;display:flex;flex-direction:column;gap:56px;align-items:center;overflow:hidden}
+  .rsvp__head{display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;width:100%}
+  .rsvp__title{font-family:var(--script);font-size:49px;line-height:1.4;color:var(--mist);letter-spacing:3px}
+  .rsvp__sub{font-size:14px;line-height:1.43;color:var(--wine);letter-spacing:2px}
+  .form{display:flex;flex-direction:column;align-items:flex-end;width:100%}
+  .form__in{display:flex;flex-direction:column;gap:36px;width:100%}
+  .q{display:flex;flex-direction:column;gap:12px;width:100%}
+  .q__label{font-size:12px;line-height:27px;color:var(--taupe)}
+  .q--tight{gap:8px}
+  .radios{display:flex;flex-direction:column;gap:8px;width:165px}
+  .radio{display:flex;align-items:center;gap:12px;font-size:14px;line-height:29px;color:var(--wine);white-space:nowrap;cursor:pointer}
+  .radio input{appearance:none;width:18px;height:18px;border:1px solid var(--mist);border-radius:9px;display:grid;place-items:center;margin:0;flex-shrink:0;cursor:pointer;background:transparent}
+  .radio input::after{content:"";width:10px;height:10px;border-radius:5px;background:var(--mist);transform:scale(0);transition:transform .25s ease}
+  .radio input:checked::after{transform:scale(1)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+  .chip{height:40px;display:flex;align-items:center;border:1px solid var(--mist);background:transparent;color:var(--wine);font-family:var(--sans);font-size:14px;line-height:25.6px;padding:0 14px;cursor:pointer;white-space:nowrap}
+  .chip.on{background:var(--wine);border-color:var(--wine);color:var(--mist)}
+  .note{width:100%;border:0;border-bottom:1px solid var(--blush);background:transparent;padding:18px 16px;font-family:var(--sans);font-size:14px;color:var(--wine);outline:none;height:66px;opacity:.8}
+  .note::placeholder{color:var(--wine);opacity:.9}
+  .submit{width:100%;margin-top:0;background:var(--mist);border:1px solid var(--mist);color:var(--wine);font-family:var(--sans);font-size:14px;letter-spacing:1px;text-transform:uppercase;padding:14px 12px;cursor:pointer}
+
+  /* Countdown */
+  .count{background:var(--sand);padding:96px 79px 56px;display:flex;flex-direction:column;gap:56px;align-items:center}
+  .count__head{font-family:var(--script);font-size:49px;line-height:1.03;color:var(--mist);letter-spacing:3px;text-align:left;width:100%}
+  .count__head span{display:block;padding-left:49px}
+  .count__row{display:flex;gap:4px;width:100%;justify-content:center;color:var(--wine)}
+  .count__cell{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0}
+  .count__num{font-weight:600;font-size:16px;letter-spacing:.48px;line-height:1.5;white-space:nowrap}
+  .count__lbl{font-size:14px;line-height:1.45;text-align:center}
+
+  /* Footer hero */
+  .foot{height:580px;position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:24px 79px 56px;overflow:hidden;background:#fff}
+  .foot__bg{position:absolute;inset:0;pointer-events:none}
+  .foot__bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:bottom}
+  .foot__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(250,242,234,0) 39%,var(--cream) 100%)}
+  .foot__inner{position:relative;display:flex;flex-direction:column;align-items:center;gap:24px;letter-spacing:3px}
+  .agency{background:var(--mist);padding:12px 24px;text-align:center;font-size:12px;line-height:17.6px;letter-spacing:2px;text-transform:uppercase;color:var(--wine)}
+
+  /* Reveal */
+  /* Cinematic motion: slow, soft, mobile-friendly (transform/opacity/filter only) */
+  :root{--ease-film:cubic-bezier(.22,.61,.36,1)}
+  .rv{opacity:0;transform:translateY(18px);transition:opacity 2.4s var(--ease-film),transform 2.6s var(--ease-film)}
+  .rv.in{opacity:1;transform:none}
+  .title.rv{letter-spacing:9px;opacity:1;transform:none;clip-path:inset(0 0 100% 0);transition:clip-path 2.8s var(--ease-film),letter-spacing 3.6s var(--ease-film)}
+  .title.rv.in{letter-spacing:3px;clip-path:inset(0 0 0 0)}
+
+  /* Photos: slow reveal with a gentle push-in */
+  .ph{opacity:0;transform:scale(1.07);transition:opacity 2.8s var(--ease-film),transform 3.6s var(--ease-film);will-change:transform,opacity}
+  .ph.in{opacity:1;transform:none}
+
+  /* Decorative ornaments and lines draw in softly */
+  .orn i,.orn-dot{opacity:0;transform:scale(.4);transition:opacity 1.8s var(--ease-film) .7s,transform 1.8s var(--ease-film) .7s}
+  .rv.in .orn i,.rv.in .orn-dot,.in .orn-dot{opacity:1;transform:none}
+  .progress::before{transform:scaleX(0);transform-origin:left center;transition:transform 2.6s var(--ease-film) .4s}
+  .carousel-wrap.in .progress::before{transform:none}
+
+  [data-par]{will-change:transform}
+
+  /* Hero: film opening, slow push-in, soft title entrance */
+  @keyframes kb{from{transform:scale(1.14)}to{transform:scale(1.02)}}
+  @keyframes openFilm{from{opacity:1}to{opacity:0}}
+  @keyframes lift{from{opacity:0;transform:translateY(12px);letter-spacing:12px}to{opacity:1;transform:none;letter-spacing:3px}}
+  .hero__bg img{animation:kb 18s cubic-bezier(.25,.1,.25,1) both}
+  .hero::before{content:"";position:absolute;inset:0;z-index:3;background:var(--cream);pointer-events:none;animation:openFilm 3s var(--ease-film) .3s both}
+  .hero__vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,rgba(20,10,8,0) 55%,rgba(20,10,8,.28) 100%)}
+  .hero__kicker{opacity:0;animation:lift 2.6s var(--ease-film) 1.4s both}
+  .names{opacity:0;animation:lift 3s var(--ease-film) 1.9s both}
+  .hero__bg{inset:-24px 0}
+  @media (prefers-reduced-motion:reduce){
+    .rv,.ph,.title.rv{opacity:1;transform:none;transition:none;letter-spacing:3px;clip-path:none}
+    .orn i,.orn-dot{opacity:1;transform:none;transition:none}
+    .progress::before{transform:none;transition:none}
+    .swatches i{opacity:1;transform:none;transition:none}
+    .hero::before,.hero__bg img,.hero__kicker,.names{animation:none;opacity:1}
+    .hero__bg img{transform:none}
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <!-- 1. Hero -->
+  <section class="hero" aria-label="Обкладинка">
+    <div class="hero__bg" aria-hidden="true" data-par="0.10"><img src="riviera/img/frame189.webp" alt=""></div>
+    <div class="hero__vignette" aria-hidden="true"></div>
+    <div class="hero__inner">
+      <p class="hero__kicker">wedding day</p>
+      <p class="names"><span>Alexander</span><span><span class="amp">&amp;</span>Veronika</span></p>
+    </div>
+  </section>
+
+  <!-- 2. Intro -->
+  <section class="intro">
+    <p class="body rv">Є миті, які хочеться зупинити. Слова, які хочеться зберегти, і почуття, якими хочеться ділитися.<br><br>Попереду - день, що стане ще однією прекрасною сторінкою вашої спільної історії.</p>
+    <p class="date rv">15.07.2027</p>
+  </section>
+
+  <!-- 3. Dear -->
+  <section class="dear">
+    <div class="dear__head rv">
+      <p class="dear__label">dear</p>
+      <p class="dear__names">Анна та Юрій</p>
+    </div>
+    <div class="dear__body rv">
+      <div class="orn"><i></i><i></i></div>
+      <p>Ми щиро хочемо розділити з вами особливу мить - день, коли наша історія кохання отримає нову, прекрасну сторінку.</p>
+      <p>Будемо щасливі бачити вас поруч, відчувати ваше тепло та створювати спогади, до яких захочеться повертатися знову і знову.</p>
+      <div class="orn"><i></i><i></i></div>
+    </div>
+  </section>
+
+  <!-- 4. Location -->
+  <section class="loc">
+    <div class="loc__photo" aria-hidden="true"><div class="loc__inner" data-par="0.06"><img class="ph" src="riviera/img/img1.webp" alt=""></div></div>
+    <div class="loc__panel">
+      <div class="loc__top rv">
+        <p class="loc__head title rv">Location</p>
+        <p>Попереду день, сповнений любові, щасливих митей і теплих зустрічей. А його особливою атмосферою стане місце, де ми зберемося найріднішими, щоб разом створити незабутні спогади.</p>
+      </div>
+      <div class="loc__place rv">
+        <b>Selyam Restaurant</b>
+        <span>м. Львів, вул. Джерельна, 20</span>
+      </div>
+      <a class="btn btn--loc rv" href="#" role="button">Відкрити мапу</a>
+    </div>
+  </section>
+
+  <!-- 5. Timing -->
+  <section class="timing">
+    <p class="timing__head title rv">Timing</p>
+    <div class="timing__list">
+      <div class="tl rv"><div class="tl__time"><i class="orn-dot"></i><b>12:15</b><i class="orn-dot"></i></div><div class="tl__what"><strong>Вінчання</strong><span>Храм Пресвятої Євхаристії</span></div></div>
+      <div class="tl rv"><div class="tl__time"><i class="orn-dot"></i><b>14:00</b><i class="orn-dot"></i></div><div class="tl__what"><strong>Церемонія</strong><span>Обітниці на терасі</span></div></div>
+      <div class="tl rv"><div class="tl__time"><i class="orn-dot"></i><b>15:00</b><i class="orn-dot"></i></div><div class="tl__what"><strong>Святковий бенкет</strong><span>Святкова вечеря</span></div></div>
+      <div class="tl rv"><div class="tl__time"><i class="orn-dot"></i><b>22:30</b><i class="orn-dot"></i></div><div class="tl__what"><strong>Завершення</strong><span>Весільний торт</span></div></div>
+      <div class="tl rv"><div class="tl__time"><i class="orn-dot"></i><b>23:00</b><i class="orn-dot"></i></div><div class="tl__what"><strong>Afterparty</strong><span>Танці до ранку</span></div></div>
+    </div>
+  </section>
+
+  <!-- 6. Dress code -->
+  <section class="dress">
+    <div class="dress__head rv">
+      <p class="dress__title title rv">Dress
+       Code</p>
+      <p class="dress__sub">black tie</p>
+    </div>
+    <div class="swatches rv" aria-hidden="true"><i style="background:#142234"></i><i style="background:#57090c"></i><i style="background:#bdccdf"></i><i style="background:#f4e8da"></i></div>
+    <p class="body rv">Цього вечора ми мріємо про особливу атмосферу, де кожна деталь матиме значення. Будемо вдячні, якщо ви підтримаєте стиль Black Tie та оберете вишукані вечірні образи, що стануть частиною естетики нашого свята.</p>
+    <div class="carousel-wrap rv">
+      <div class="viewport">
+        <div class="carousel" id="dressCarousel" aria-label="Фото в стилі Black Tie">
+          <img src="riviera/img/dress-1.webp" alt="Фото в стилі Black Tie 1">
+          <img src="riviera/img/dress-2.webp" alt="Фото в стилі Black Tie 2">
+          <img src="riviera/img/dress-3.webp" alt="Фото в стилі Black Tie 3">
+        </div>
+      </div>
+      <div class="progress" aria-hidden="true"><i id="dressBar"></i></div>
+    </div>
+  </section>
+
+  <!-- 7. Details -->
+  <section class="details">
+    <p class="details__head title rv">Details</p>
+    <div class="details__cols">
+      <div class="dt rv">
+        <p class="dt__label">Квіти</p>
+        <div class="dt__body"><div class="orn"><i></i><i></i></div><p>Не купуйте букети – краще принесіть свічку з побажанням, і ми запалимо їх разом.</p><div class="orn"><i></i><i></i></div></div>
+      </div>
+      <div class="dt rv">
+        <p class="dt__label">Подарунки</p>
+        <div class="dt__body"><div class="orn"><i></i><i></i></div><p>Головне для нас – ваша увага, а радість принесе будь-який подарунок у конверті.</p><div class="orn"><i></i><i></i></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Contact -->
+  <section class="contact">
+    <div class="contact__body rv"><p>По усім питанням щодо трансферу, сюрпризів та святкової вечері, просимо звертатися до нашого організатора Мирослави.</p></div>
+    <a class="btn btn--contact rv" href="#" role="button">зв’язатися</a>
+  </section>
+
+  <!-- 9. RSVP -->
+  <section class="rsvp" id="rsvp">
+    <div class="rsvp__head rv">
+      <p class="rsvp__title title rv">RSVP</p>
+      <p class="rsvp__sub">підтвердіть присутність до 01.06.2027</p>
+    </div>
+    <form class="form" onsubmit="event.preventDefault()">
+      <div class="form__in">
+        <div class="q rv">
+          <p class="q__label">Чи зможете ви прийти?</p>
+          <div class="radios">
+            <label class="radio"><input type="radio" name="att" checked><span>Із радістю прийду</span></label>
+            <label class="radio"><input type="radio" name="att"><span>На жаль, не зможу</span></label>
+          </div>
+        </div>
+        <div class="q rv">
+          <p class="q__label">Що будете пити?</p>
+          <div class="chips">
+            <button type="button" class="chip on">Вино</button>
+            <button type="button" class="chip">Шампанське</button>
+            <button type="button" class="chip">Текіла</button>
+            <button type="button" class="chip">Горілка</button>
+            <button type="button" class="chip on">Віскі</button>
+            <button type="button" class="chip">Безалкогольне</button>
+          </div>
+        </div>
+        <div class="q q--tight rv">
+          <p class="q__label">Алергії або побажання до меню</p>
+          <input class="note" type="text" placeholder="Напишіть тут…">
+        </div>
+      </div>
+      <button class="submit rv" type="submit" style="margin-top:56px">надіслати</button>
+    </form>
+  </section>
+
+  <!-- 10. Countdown -->
+  <section class="count">
+    <p class="count__head title rv">Until the<span>Big Day</span></p>
+    <div class="count__row rv" id="cd">
+      <div class="count__cell"><span class="count__num" data-k="d">--</span><span class="count__lbl">днів</span></div>
+      <div class="count__cell"><span class="count__num" data-k="h">--</span><span class="count__lbl">годин</span></div>
+      <div class="count__cell"><span class="count__num" data-k="m">--</span><span class="count__lbl">хвилин</span></div>
+      <div class="count__cell"><span class="count__num" data-k="s">--</span><span class="count__lbl">секунд</span></div>
+    </div>
+  </section>
+
+  <!-- 11. Footer hero -->
+  <section class="foot">
+    <div class="foot__bg" aria-hidden="true" data-par="0.08"><img class="ph" src="riviera/img/frame450.webp" alt=""></div>
+    <div class="foot__inner">
+      <p class="hero__kicker" style="font-family:var(--sans);font-weight:300;font-size:16px;color:var(--mist)">wedding day</p>
+      <p class="names"><span>Alexander</span><span><span class="amp">&amp;</span>Veronika</span></p>
+    </div>
+  </section>
+  <div class="agency">Bijou · invitation agency</div>
+
+</main>
+
+<script>
+  // Reveal on scroll
+  const io = new IntersectionObserver((es) => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.2 });
+  document.querySelectorAll('.rv, .ph').forEach(el => io.observe(el));
+  // Titles are clipped while hidden, so watch their parent block instead
+  const tio = new IntersectionObserver((es) => es.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll(':scope > .title.rv').forEach(t => t.classList.add('in'));
+      tio.unobserve(e.target);
+    }
+  }), { threshold: 0.2 });
+  document.querySelectorAll('.title.rv').forEach(t => tio.observe(t.parentElement));
+
+  // Gentle parallax on photo layers (skipped for reduced motion)
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const parEls = [...document.querySelectorAll('[data-par]')];
+  let ticking = false;
+  const paint = () => {
+    ticking = false;
+    const mid = innerHeight / 2;
+    parEls.forEach(el => {
+      const r = el.getBoundingClientRect();
+      const c = r.top + r.height / 2 - mid;
+      const k = parseFloat(el.dataset.par) || 0.06;
+      const y = Math.max(-24, Math.min(24, -c * k));
+      el.style.transform = `translate3d(0,${y.toFixed(2)}px,0)`;
+    });
+  };
+  if (!reduce && parEls.length) {
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }, { passive: true });
+    paint();
+  }
+
+  // Dress-code carousel: drag or swipe to move, progress bar follows
+  (function(){
+    const track = document.getElementById('dressCarousel');
+    const bar = document.getElementById('dressBar');
+    if (!track || !bar) return;
+    const slides = track.children.length;
+    const W = 232 + 8;
+    let idx = 0, startX = 0, dx = 0, dragging = false;
+    const apply = (px) => { track.style.transform = `translate3d(${px}px,0,0)`; };
+    const go = (i) => {
+      idx = Math.max(0, Math.min(slides - 1, i));
+      track.classList.remove('dragging');
+      apply(-idx * W);
+      bar.style.transform = `translateX(${(slides > 1 ? idx / (slides - 1) : 0) * 300}%)`;
+    };
+    track.addEventListener('pointerdown', (e) => {
+      dragging = true; startX = e.clientX; dx = 0;
+      track.classList.add('dragging');
+      track.setPointerCapture(e.pointerId);
+    });
+    track.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      dx = e.clientX - startX;
+      apply(-idx * W + dx);
+    });
+    const end = () => {
+      if (!dragging) return;
+      dragging = false;
+      if (dx < -40) go(idx + 1);
+      else if (dx > 40) go(idx - 1);
+      else go(idx);
+    };
+    track.addEventListener('pointerup', end);
+    track.addEventListener('pointercancel', end);
+    go(0);
+  })();
+
+  // Countdown to the wedding day (Kyiv time)
+  const target = new Date('2027-07-15T12:15:00+03:00').getTime();
+  const cd = document.getElementById('cd');
+  function tick() {
+    let diff = Math.max(0, target - Date.now());
+    const d = Math.floor(diff / 86400000); diff -= d * 86400000;
+    const h = Math.floor(diff / 3600000); diff -= h * 3600000;
+    const m = Math.floor(diff / 60000); diff -= m * 60000;
+    const s = Math.floor(diff / 1000);
+    const set = (k, v) => cd.querySelector(`[data-k="${k}"]`).textContent = String(v).padStart(2, '0');
+    set('d', d); set('h', h); set('m', m); set('s', s);
+  }
+  tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>
