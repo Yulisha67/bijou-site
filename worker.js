@@ -2,10 +2,20 @@
 // Secrets/vars (set in Cloudflare, never in the repo): TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID (optional),
 // RESEND_API_KEY, ORDER_EMAIL_TO, ORDER_EMAIL_FROM (optional; FROM must be a domain verified in Resend).
 const SKIP = new Set(['lang', 'viewport', 'order', 'bot-field']);
+const MOVED = {
+  '/shablon/love': '/shablon/noir/',
+  '/en/shablon/love': '/en/shablon/noir/',
+  '/demo/love.html': '/demo/noir.html',
+};
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    // Pages moved from the Love template to Noir: permanent redirects keep old links working.
+    const path = url.pathname.replace(/\/$/, '');
+    if ((request.method === 'GET' || request.method === 'HEAD') && MOVED[path]) {
+      return Response.redirect(new URL(MOVED[path] + url.search, url.origin).toString(), 301);
+    }
     if (request.method !== 'POST' || url.pathname !== '/') {
       return env.ASSETS.fetch(request);
     }
