@@ -30,7 +30,7 @@ window.bijouAutoscroll = function (box, { speed = 70 } = {}) {
     const fit = () => { const w = box.clientWidth, h = box.clientHeight; if (!w) return; const k = w / W; fr.style.height = h / k + 'px'; fr.style.transform = `scale(${k})`; };
     fr.addEventListener('load', () => {
       try {
-        doc = fr.contentDocument;
+        doc = fr.contentDocument; doc.querySelectorAll('.rise,.cl,.pop,.nmh,.dl,.dv').forEach(function(e){ e.classList.add('in'); });
         const st = doc.createElement('style');
         st.textContent = '.bijou-back{display:none!important}html{scrollbar-width:none;scroll-behavior:auto!important}::-webkit-scrollbar{display:none}';
         doc.head.appendChild(st);
