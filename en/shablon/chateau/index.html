@@ -27,10 +27,10 @@ window.bijouAutoscroll = function (box, { speed = 70 } = {}) {
     const fr = document.createElement('iframe');
     fr.setAttribute('aria-label', img.alt); fr.tabIndex = -1; fr.setAttribute('scrolling', 'yes');
     fr.style.cssText = `position:absolute;top:0;left:0;width:${W}px;border:0;transform-origin:0 0;opacity:0;transition:opacity .6s;pointer-events:auto`;
-    const fit = () => { const w = box.clientWidth, h = box.clientHeight; if (!w) return; const k = w / W; if (!fr.dataset.full) fr.style.height = h / k + 'px'; fr.style.transform = `scale(${k})`; };
+    const fit = () => { const w = box.clientWidth, h = box.clientHeight; if (!w) return; const k = w / W; fr.style.height = h / k + 'px'; fr.style.transform = `scale(${k})`; };
     fr.addEventListener('load', () => {
       try {
-        doc = fr.contentDocument; try { fr.dataset.full = '1'; fr.style.height = doc.documentElement.scrollHeight + 'px'; } catch (e) {} try { const w = fr.contentWindow, d = doc; const io = new w.IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: 0 }); d.querySelectorAll('.rise,.cl,.pop,.nmh').forEach((e) => io.observe(e)); const lio = new w.IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target._lines.forEach((l) => l.classList.add('in')); lio.unobserve(en.target); } }), { threshold: 0 }); const anchors = []; d.querySelectorAll('.dl,.dv').forEach((l) => { const p = l.previousElementSibling; const a = (p && !p.matches('.dl,.dv')) ? p : l.parentElement; if (!a._lines) { a._lines = []; anchors.push(a); } a._lines.push(l); }); anchors.forEach((a) => lio.observe(a)); } catch (e) {}
+        doc = fr.contentDocument;
         const st = doc.createElement('style');
         st.textContent = '.bijou-back{display:none!important}html{scrollbar-width:none;scroll-behavior:auto!important}::-webkit-scrollbar{display:none}';
         doc.head.appendChild(st);
