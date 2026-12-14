@@ -1,0 +1,8 @@
+/* cases page: a row of case names on phones, so any case can be reached in one tap */
+.case-jump{display:none}
+@media (width<=820px){
+  .case-jump{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 20px 14px;margin:0 -20px 8px;position:sticky;top:0;z-index:50;background:var(--bg,#fbfaf9);-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .case-jump::-webkit-scrollbar{display:none}
+  .case-jump a{flex:0 0 auto;scroll-snap-align:start;padding:9px 14px;border:1px solid rgba(74,36,48,.25);border-radius:999px;color:var(--wine,#4a2430);text-decoration:none;font-size:13px;white-space:nowrap}
+  .case-jump a:active{background:var(--wine,#4a2430);color:#fff}
+}
