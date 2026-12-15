@@ -1,0 +1,22 @@
+/* Мобільна версія головної:
+   — «Оберіть своє запрошення»: менший телефон, менші кнопки, кнопки впритул до телефона;
+   — «Колекція»: менші картки, видно сусідні, назва під телефоном */
+@media (width<=600px){
+  #choose .sel__phone{width:min(60vw,250px)!important;max-width:60vw!important;margin-bottom:0!important}
+  #choose .sel__live{margin-top:10px!important;font-size:13px!important}
+  #choose .sel__live span{font-size:18px!important;margin-left:8px!important}
+  #choose .sel__step{margin:22px 0 8px!important;font-size:11px!important}
+  #choose .sel__step i{font-size:18px!important}
+  #choose .chips[data-group=event]{gap:8px}
+  #choose .chips[data-group=event] .chip{height:38px;min-height:0;padding:0 18px;font-size:15px}
+  #choose.sel--2 .tpls{gap:8px;margin-bottom:8px}
+  #choose.sel--2 .tpl{padding:3px 13px 3px 3px;gap:7px;font-size:14px}
+  #choose.sel--2 .tpl img{width:26px;height:26px}
+
+  #designs .coll__grid{gap:18px}
+  #designs .design{flex:0 0 58vw}
+  #designs .design__screen{border-radius:20px}
+  #designs .design__name,#designs .design__tag{order:0}
+  #designs .design__name{margin:14px 0 2px;font-size:32px}
+  #designs .design__tag{margin-bottom:0;font-size:10px}
+}
