@@ -39,10 +39,7 @@ html[lang=en] #price .card__list::before{content:"What’s included:"}
 #price .panel__note{text-align:center;font:400 15px/1.5 var(--body);color:#6f6a68}
 
 /* планер — пудрово-блакитна картка в тій самій логіці */
-html .pl{position:relative;padding:0;background:none;border-radius:28px;box-shadow:none;overflow:visible}
-/* fluffy: пухнаста блакитна фактура, як конверт у пості WEDDING EDITION */
-html .pl::before{content:"";position:absolute;inset:-34px;border:120px solid transparent;border-image:url(../img/fluffy-blue.webp) 120 fill round;pointer-events:none;z-index:0;filter:drop-shadow(0 22px 26px #48222d2e)}
-html .pl__in{position:relative;z-index:1}
+html .pl{padding:0;background:#bbcbd8;border-radius:28px;box-shadow:0 24px 50px -36px #48222d59;overflow:hidden}
 html .pl__in{border:0;padding:44px 52px;gap:48px}
 html .pl__label{display:inline-block;padding:9px 18px;border-radius:99px;background:#f4f1ed;color:#3e1822;font:600 13px/1 var(--body);letter-spacing:.02em;text-transform:none}
 html .pl__name{margin-top:22px;font:400 46px/1.05 var(--caps);color:#3e1822;white-space:normal}
