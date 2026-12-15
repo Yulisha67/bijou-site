@@ -1,154 +1,169 @@
-// Анімація таблиці Wedding planner: курсор заповнює аркуші «Гості» і «Бюджет»,
-// підсумки вгорі перераховуються самі. Працює лише коли блок видно на екрані.
+// Інтерактивне демо таблиці «Bijou · Wedding Planner» у стилі сайту.
+// Курсор сам клікає: перемикає аркуші, обирає RSVP у списку, ставить галочки в чеклісті,
+// а «Головна» показує, як змінилися підсумки. Працює лише коли блок видно на екрані.
 (function () {
-  var T = {
-    uk: {
-      file: 'Bijou · Wedding Planner', tabs: ['Головна', 'Гості', 'Бюджет', 'Чекліст'],
-      g: { k: ['Запрошено', 'Підтвердили', 'Осіб підтверджено'], h: ['№', 'Гість / сім’я', 'Сторона', 'RSVP', 'Осіб'],
-        rows: [['Іваненко Олена та Петро', 'Наречена', 'yes', 2], ['Бондар Марія', 'Наречений', 'yes', 1],
-               ['Коваль Андрій з родиною', 'Наречена', 'wait', 4], ['Шевчук Ірина та Дмитро', 'Наречений', 'yes', 2]],
-        rsvp: { yes: 'Так', wait: 'Очікуємо', no: 'Ні' }, note: 'Підтверджені особи й столи рахуються самі' },
-      b: { k: ['Заплановано', 'Сплачено', 'Лишилось'], h: ['Стаття', 'Валюта', 'Сума', 'Сума ₴'],
-        rows: [['Фотограф', 'USD', 800, 0.5], ['Ресторан', 'UAH', 180000, 0.3], ['Сукня', 'UAH', 42000, 1], ['Декор', 'USD', 1200, 0]],
-        note: 'Гривня рахується сама за курсом з «Налаштувань»' },
-      c: { k: ['Днів до весілля', 'Виконано', 'Прострочено'], h: ['', 'Задача', 'Дедлайн'],
-        rows: [['Обрати дату і локацію', '−12 міс'], ['Забронювати фотографа', '−10 міс'], ['Розіслати запрошення Bijou', '−3 міс'], ['Зібрати RSVP гостей', '−6 тиж'], ['Скласти розсадку', '−2 тиж']],
-        note: 'Дедлайни рахуються від дати весілля' },
-      cur: ' ₴', loc: 'uk-UA'
-    },
-    en: {
-      file: 'Bijou · Wedding Planner', tabs: ['Home', 'Guests', 'Budget', 'Checklist'],
-      g: { k: ['Invited', 'Confirmed', 'People confirmed'], h: ['#', 'Guest / family', 'Side', 'RSVP', 'People'],
-        rows: [['Olena & Petro Ivanenko', 'Bride', 'yes', 2], ['Maria Bondar', 'Groom', 'yes', 1],
-               ['Andrii Koval & family', 'Bride', 'wait', 4], ['Iryna & Dmytro Shevchuk', 'Groom', 'yes', 2]],
-        rsvp: { yes: 'Yes', wait: 'Pending', no: 'No' }, note: 'Confirmed people and tables are counted for you' },
-      b: { k: ['Planned', 'Paid', 'Left to pay'], h: ['Item', 'Currency', 'Amount', 'Amount ₴'],
-        rows: [['Photographer', 'USD', 800, 0.5], ['Venue', 'UAH', 180000, 0.3], ['Dress', 'UAH', 42000, 1], ['Decor', 'USD', 1200, 0]],
-        note: 'UAH is converted automatically at the rate from Settings' },
-      c: { k: ['Days to go', 'Done', 'Overdue'], h: ['', 'Task', 'Deadline'],
-        rows: [['Pick the date and venue', '−12 mo'], ['Book the photographer', '−10 mo'], ['Send Bijou invitations', '−3 mo'], ['Collect guest RSVPs', '−6 wk'], ['Plan the seating', '−2 wk']],
-        note: 'Deadlines are counted from your wedding date' },
-      cur: ' ₴', loc: 'en-US'
-    }
-  };
-  var RATE = 41.5;
-
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function num(n) { return Math.round(n).toLocaleString('uk-UA').replace(/\s/g, ' '); }
+
+  var GUESTS = [['Іваненко Олена та Петро', 'Наречена', 2, 'Так'], ['Коваль Андрій з родиною', 'Наречена', 4, 'Очікуємо'],
+                ['Бондар Марія', 'Наречений', 1, 'Очікуємо'], ['Шевчук Ірина та Дмитро', 'Наречений', 2, 'Так'], ['Мельник Олег', 'Наречена', 1, 'Очікуємо']];
+  var TASKS = [['Забронювати локацію', '03.03.2027', true], ['Обрати фотографа', '05.03.2027', false], ['Підібрати сукню та костюм', '04.02.2027', false],
+               ['Скласти список гостей', '06.03.2027', false], ['Замовити запрошення Bijou', '02.09.2027', false]];
+  // що робить курсор за одне коло
+  var SCRIPT = [['tab', 'guests'], ['rsvp', 1, 'Так'], ['rsvp', 2, 'Ні'], ['rsvp', 4, 'Так'],
+                ['tab', 'check'], ['check', 1], ['check', 2], ['check', 3], ['tab', 'home']];
+  var CHIP = { 'Так': 'yes', 'Очікуємо': 'wait', 'Ні': 'no' };
 
   function init(root) {
-    var L = T[root.getAttribute('data-lang')] || T.uk;
-    var fmt = function (n) { return Math.round(n).toLocaleString(L.loc).replace(/,/g, ' ') + L.cur; };
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var visible = false, waiters = [];
-
+    var visible = false;
     root.setAttribute('aria-hidden', 'true');
-    var bar = el('div', 'pdemo__bar');
-    var tabs = el('div', 'pdemo__tabs');
-    var tabEls = L.tabs.map(function (t) { var x = el('span', 'pdemo__tab', t); tabs.append(x); return x; });
-    bar.append(el('span', 'pdemo__title', L.file), tabs);
-    var body = el('div', 'pdemo__body');
-    root.append(bar, body);
+    root.textContent = '';
+
+    var state;
+    function fresh() { state = { rsvp: GUESTS.map(function (g) { return g[3]; }), done: TASKS.map(function (t) { return t[2]; }) }; }
+    function totals() {
+      var conf = 0, ppl = 0, wait = 0, no = 0;
+      GUESTS.forEach(function (g, i) { var r = state.rsvp[i]; if (r === 'Так') { conf++; ppl += g[2]; } else if (r === 'Ні') no++; else wait++; });
+      var d = state.done.filter(Boolean).length;
+      return { inv: GUESTS.length, conf: conf, ppl: ppl, wait: wait, no: no, tables: Math.ceil(ppl / 10), pct: Math.round(d / TASKS.length * 100) };
+    }
+
+    // каркас
+    var head = el('div', 'pd__head', 'WEDDING PLANNER');
+    var couple = el('div', 'pd__couple', 'Пара: Олена та Петро');
+    var body = el('div', 'pd__body');
+    var tabs = el('div', 'pd__tabs'), tabEl = {};
+    [['home', 'Головна'], ['guests', 'Гості'], ['check', 'Чекліст']].forEach(function (t) { var b = el('span', 'pd__tab', t[1]); tabs.append(b); tabEl[t[0]] = b; });
+    var cursor = el('div', 'pd__cursor');
+    cursor.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 2l15 10.5-6.6 1.2 3.9 7.4-2.8 1.4-3.8-7.5L4 19.4z" fill="#2f2e2d" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+    root.append(head, couple, body, tabs, cursor);
+
+    var views = {}, refs = {};
+    function row(label, key) { var r = el('div', 'pd__row'), v = el('b', 'pd__val'); r.append(el('span', null, label), v); refs[key] = v; return r; }
+    function sec(title, rows) { var s = el('div', 'pd__sec'); s.append(el('div', 'pd__cap', title)); rows.forEach(function (r) { s.append(r); }); return s; }
+
+    // Головна
+    var home = el('div', 'pd__view pd__grid');
+    home.append(
+      sec('ВІДЛІК', [row('Днів до весілля', 'days'), row('Дата весілля', 'date')]),
+      sec('ГОСТІ', [row('Запрошено', 'inv'), row('Осіб підтвердили', 'ppl'), row('Відмовили', 'no'), row('Столів потрібно', 'tables')]),
+      sec('БЮДЖЕТ', [row('Заплановано', 'plan'), row('Оплачено', 'paid'), row('Лишилось оплатити', 'left')]),
+      sec('ЧЕКЛІСТ', [row('Виконано', 'pct'), row('Прострочено', 'late'), row('Найближчий дедлайн', 'next')])
+    );
+    views.home = home;
+
+    // Гості
+    var guests = el('div', 'pd__view');
+    var gk = el('div', 'pd__kpis');
+    [['Підтвердили', 'g_conf'], ['Очікуємо', 'g_wait'], ['Відмовили', 'g_no'], ['Осіб', 'g_ppl']].forEach(function (k) {
+      var b = el('div', 'pd__kpi'), v = el('b'); b.append(v, el('span', null, k[0])); gk.append(b); refs[k[1]] = v;
+    });
+    var gt = el('div', 'pd__table');
+    var gh = el('div', 'pd__tr pd__th'); ["Гість / сім'я", 'Сторона', 'Осіб', 'RSVP'].forEach(function (t, i) { gh.append(el('span', i === 1 ? 'pd__hm' : null, t)); }); gt.append(gh);
+    var rsvpCells = [];
+    GUESTS.forEach(function (g) {
+      var tr = el('div', 'pd__tr'), cell = el('span', 'pd__rsvp');
+      tr.append(el('span', null, g[0]), el('span', 'pd__hm', g[1]), el('span', 'pd__num', String(g[2])), cell);
+      gt.append(tr); rsvpCells.push(cell);
+    });
+    var menu = el('div', 'pd__menu');
+    ['Так', 'Очікуємо', 'Ні'].forEach(function (o) { var m = el('span', 'pd__opt'); m.append(el('i', 'pd__chip pd__chip--' + CHIP[o], o)); menu.append(m); });
+    guests.append(gk, gt, menu);
+    views.guests = guests;
+
+    // Чекліст
+    var check = el('div', 'pd__view');
+    var ck = el('div', 'pd__progress'), pctLab = el('b'), barFill = el('i'), bar = el('div', 'pd__bar');
+    bar.append(barFill); ck.append(el('span', null, 'Виконано'), pctLab, bar);
+    var ct = el('div', 'pd__table'), boxes = [], taskRows = [];
+    var ch = el('div', 'pd__tr pd__th pd__tr--c'); ['', 'Задача', 'Дедлайн'].forEach(function (t) { ch.append(el('span', null, t)); }); ct.append(ch);
+    TASKS.forEach(function (t) {
+      var tr = el('div', 'pd__tr pd__tr--c'), bx = el('span', 'pd__box'), c1 = el('span');
+      c1.append(bx); tr.append(c1, el('span', 'pd__task', t[0]), el('span', 'pd__num', t[1]));
+      ct.append(tr); boxes.push(bx); taskRows.push(tr);
+    });
+    check.append(ck, ct);
+    views.check = check;
+    Object.keys(views).forEach(function (k) { body.append(views[k]); });
+
+    var last = {};
+    function render(pop) {
+      var t = totals();
+      var v = { days: '381', date: '31.12.2027', inv: t.inv, ppl: t.ppl, no: t.no, tables: t.tables, plan: num(485000) + ' ₴', paid: num(212500) + ' ₴', left: num(272500) + ' ₴',
+                pct: t.pct + '%', late: '0', next: '04.02.2027', g_conf: t.conf, g_wait: t.wait, g_no: t.no, g_ppl: t.ppl };
+      Object.keys(v).forEach(function (k) {
+        var s = String(v[k]);
+        if (refs[k].textContent !== s) {
+          refs[k].textContent = s;
+          if (pop && last[k] != null) { var r = refs[k]; r.classList.remove('pd--pop'); void r.offsetWidth; r.classList.add('pd--pop'); }
+        }
+        last[k] = s;
+      });
+      rsvpCells.forEach(function (c, i) { c.textContent = ''; c.append(el('i', 'pd__chip pd__chip--' + CHIP[state.rsvp[i]], state.rsvp[i])); });
+      boxes.forEach(function (b, i) { b.classList.toggle('on', state.done[i]); taskRows[i].classList.toggle('done', state.done[i]); });
+      pctLab.textContent = t.pct + '%'; barFill.style.width = t.pct + '%';
+    }
+    function show(name) {
+      Object.keys(views).forEach(function (k) { views[k].classList.toggle('is-on', k === name); tabEl[k].classList.toggle('is-on', k === name); });
+    }
 
     function sleep(ms) {
-      if (ms <= 0) return Promise.resolve();
+      if (ms <= 0 || reduce) return Promise.resolve();
       return new Promise(function (res) {
-        var left = ms, last = performance.now();
+        var left = ms, lastT = performance.now();
         (function tick() {
           if (!root.isConnected) return;
-          var now = performance.now();
-          if (visible) left -= now - last;
-          last = now;
-          if (left <= 0) res(); else setTimeout(tick, Math.min(left, 120));
+          var now = performance.now(); if (visible) left -= now - lastT; lastT = now;
+          if (left <= 0) res(); else setTimeout(tick, Math.min(left, 100));
         })();
       });
     }
-    function setTab(i) { tabEls.forEach(function (t, j) { t.classList.toggle('is-on', i === j); }); }
-    function kpis(labels) {
-      var w = el('div', 'pdemo__kpi'), vals = [];
-      labels.forEach(function (l) { var k = el('div', 'pdemo__k'), b = el('b', null, '0'); k.append(b, el('span', null, l)); w.append(k); vals.push(b); });
-      return { w: w, set: function (i, v) { if (vals[i].textContent !== String(v)) { vals[i].textContent = v; vals[i].classList.add('bump'); setTimeout(function () { vals[i].classList.remove('bump'); }, 250); } } };
+    var cx = 0, cy = 0;
+    async function moveTo(target) {
+      var r = target.getBoundingClientRect(), o = root.getBoundingClientRect();
+      cx = r.left - o.left + Math.min(r.width * 0.5, 40); cy = r.top - o.top + r.height * 0.55;
+      cursor.style.transform = 'translate(' + cx + 'px,' + cy + 'px)';
+      await sleep(700);
     }
-    function table(heads, widths, hideIdx, n, cls) {
-      var t = el('table', cls), cg = el('colgroup'), hr = el('tr'), rows = [];
-      heads.forEach(function (h, i) { var c = el('col'); c.style.width = widths[i]; if (i === hideIdx) c.className = 'hide-m'; cg.append(c); var th = el('th', i === hideIdx ? 'hide-m' : null, h); hr.append(th); });
-      var th = el('thead'); th.append(hr); t.append(cg, th);
-      var tb = el('tbody');
-      for (var r = 0; r < n; r++) { var tr = el('tr'), cells = []; heads.forEach(function (_, i) { var td = el('td', i === hideIdx ? 'hide-m' : null); tr.append(td); cells.push(td); }); tb.append(tr); rows.push(cells); }
-      t.append(tb); return { t: t, rows: rows };
+    async function click() {
+      cursor.classList.add('is-down');
+      var ring = el('span', 'pd__ring'); ring.style.left = cx + 'px'; ring.style.top = cy + 'px'; root.append(ring);
+      setTimeout(function () { ring.remove(); }, 700);
+      await sleep(160); cursor.classList.remove('is-down'); await sleep(200);
     }
-    async function type(td, text) {
-      td.classList.add('act');
-      if (reduce) { td.textContent = text; }
-      else for (var i = 1; i <= text.length; i++) { td.textContent = text.slice(0, i); await sleep(45 + Math.random() * 45); }
-      await sleep(reduce ? 0 : 260);
-      td.classList.remove('act'); td.classList.add('in');
-    }
-    function chip(kind, label) { var c = el('span', 'pdemo__chip pdemo__chip--' + kind, label); return c; }
-    function flash(td) { td.classList.remove('flash'); void td.offsetWidth; td.classList.add('flash'); }
-
-    async function guests() {
-      setTab(1); body.textContent = '';
-      var k = kpis(L.g.k), tb = table(L.g.h, ['9%', '43%', '20%', '16%', '12%'], 2, 5, 'pdemo__g'), note = el('div', 'pdemo__note', '');
-      body.append(k.w, tb.t, note);
-      var inv = 0, conf = 0, ppl = 0;
-      tb.rows.forEach(function (r, i) { r[0].textContent = i + 1; });
-      for (var i = 0; i < L.g.rows.length; i++) {
-        var d = L.g.rows[i], r = tb.rows[i];
-        await type(r[1], d[0]); k.set(0, ++inv);
-        await type(r[2], d[1]);
-        r[3].classList.add('act'); await sleep(reduce ? 0 : 450);
-        r[3].textContent = ''; r[3].append(chip(d[2], L.g.rsvp[d[2]])); r[3].classList.remove('act');
-        await type(r[4], String(d[3]));
-        if (d[2] === 'yes') { k.set(1, ++conf); ppl += d[3]; k.set(2, ppl); }
-        if (i === 1) note.textContent = L.g.note;
-        await sleep(reduce ? 0 : 300);
-      }
-    }
-    async function budget() {
-      setTab(2); body.textContent = '';
-      var k = kpis(L.b.k), prog = el('div', 'pdemo__prog'), pi = el('i'); prog.append(pi);
-      var tb = table(L.b.h, ['36%', '18%', '20%', '26%'], 1, 5, 'pdemo__bt'), note = el('div', 'pdemo__note', '');
-      body.append(k.w, prog, tb.t, note);
-      var plan = 0, paid = 0;
-      for (var i = 0; i < L.b.rows.length; i++) {
-        var d = L.b.rows[i], r = tb.rows[i];
-        await type(r[0], d[0]);
-        await type(r[1], d[1]);
-        await type(r[2], d[2].toLocaleString(L.loc).replace(/,/g, ' '));
-        var uah = d[1] === 'USD' ? d[2] * RATE : d[2];
-        r[3].textContent = fmt(uah); flash(r[3]);
-        plan += uah; paid += uah * d[3];
-        k.set(0, fmt(plan)); k.set(1, fmt(paid)); k.set(2, fmt(plan - paid));
-        pi.style.width = Math.round(paid / plan * 100) + '%';
-        if (i === 0) note.textContent = L.b.note;
-        await sleep(reduce ? 0 : 400);
+    async function step(a) {
+      if (a[0] === 'tab') {
+        await moveTo(tabEl[a[1]]); await click(); show(a[1]); render(a[1] === 'home'); await sleep(a[1] === 'home' ? 600 : 500);
+      } else if (a[0] === 'rsvp') {
+        var cell = rsvpCells[a[1]];
+        await moveTo(cell); await click();
+        var cr = cell.getBoundingClientRect(), gr = guests.getBoundingClientRect();
+        menu.style.left = (cr.left - gr.left) + 'px'; menu.style.top = (cr.bottom - gr.top + 2) + 'px';
+        menu.classList.add('is-open'); await sleep(350);
+        var opt = menu.children[['Так', 'Очікуємо', 'Ні'].indexOf(a[2])];
+        await moveTo(opt); opt.classList.add('is-hl'); await click();
+        menu.classList.remove('is-open'); opt.classList.remove('is-hl');
+        state.rsvp[a[1]] = a[2]; render(true); await sleep(450);
+      } else if (a[0] === 'check') {
+        await moveTo(boxes[a[1]]); await click();
+        state.done[a[1]] = true; render(true); await sleep(350);
       }
     }
 
-    async function checklist() {
-      setTab(3); body.textContent = '';
-      var k = kpis(L.c.k), prog = el('div', 'pdemo__prog'), pi = el('i'); prog.append(pi);
-      var tb = table(L.c.h, ['10%', '62%', '28%'], -1, 5, 'pdemo__ct'), note = el('div', 'pdemo__note', '');
-      body.append(k.w, prog, tb.t, note);
-      L.c.rows.forEach(function (d, i) { tb.rows[i][1].textContent = d[0]; tb.rows[i][2].textContent = d[1]; tb.rows[i][0].append(el('span', 'pdemo__box')); });
-      k.set(1, '0 / ' + L.c.rows.length); k.set(2, '0');
-      var days = 381;
-      for (var n = 0; n < 12; n++) { days -= 3; k.set(0, String(days)); await sleep(reduce ? 0 : 70); }
-      note.textContent = L.c.note;
-      for (var i = 0; i < 4; i++) {
-        var r = tb.rows[i];
-        r[0].classList.add('act-row'); await sleep(reduce ? 0 : 420);
-        r[0].classList.remove('act-row'); r[0].firstChild.classList.add('on'); r[1].classList.add('done');
-        k.set(1, (i + 1) + ' / ' + L.c.rows.length);
-        pi.style.width = Math.round((i + 1) / L.c.rows.length * 100) + '%';
-        await sleep(reduce ? 0 : 380);
-      }
-    }
-
-    if (reduce) { guests(); return; }
-    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0.2 }).observe(root);
+    fresh(); render(false); show('home');
+    if (reduce) { cursor.style.display = 'none'; return; }
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0.3 }).observe(root);
+    requestAnimationFrame(function () { cursor.style.transform = 'translate(' + (root.clientWidth * 0.6) + 'px,' + (root.clientHeight * 0.45) + 'px)'; });
     (async function loop() {
-      for (;;) { await guests(); await sleep(2600); await budget(); await sleep(2600); await checklist(); await sleep(3000); }
+      for (;;) {
+        await sleep(1800);
+        for (var i = 0; i < SCRIPT.length; i++) await step(SCRIPT[i]);
+        await sleep(3800);
+        body.classList.add('is-fade'); await sleep(400);
+        fresh(); last = {}; render(false); show('home');
+        body.classList.remove('is-fade');
+      }
     })();
   }
 
