@@ -57,3 +57,16 @@
   .pdemo__g col:nth-child(1){width:9%!important}.pdemo__g col:nth-child(2){width:47%!important}.pdemo__g col:nth-child(4){width:29%!important}.pdemo__g col:nth-child(5){width:15%!important}
   .pdemo__bt col:nth-child(1){width:34%!important}.pdemo__bt col:nth-child(3){width:28%!important}.pdemo__bt col:nth-child(4){width:38%!important}
 }
+
+/* чекліст */
+.pdemo__box{display:inline-block;width:14px;height:14px;border:1px solid var(--burgundy-300,#917a81);vertical-align:-3px;position:relative;transition:background .25s,border-color .25s}
+.pdemo__box.on{background:var(--wine);border-color:var(--wine)}
+.pdemo__box.on::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid var(--cream,#eae5df);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.pdemo td.act-row{outline:1px solid var(--wine);outline-offset:-1px}
+.pdemo td.done{color:var(--ink-2,#6d4e57);text-decoration:line-through;text-decoration-color:#48222d66}
+/* поява картки */
+.pl--pre .pl__head>*,.pl--pre .pdemo{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.pl--pre .pl__orn{transform:scaleX(.3)}
+.pl--in .pl__head>*,.pl--in .pdemo{opacity:1;transform:none}
+.pl--in .pl__orn{transform:scaleX(1)}
+.pl--in .pl__head>:nth-child(2){transition-delay:.1s}.pl--in .pl__head>:nth-child(3){transition-delay:.2s}.pl--in .pl__head>:nth-child(4){transition-delay:.3s}.pl--in .pl__head>:nth-child(5){transition-delay:.4s}.pl--in .pl__head>:nth-child(6){transition-delay:.5s}.pl--in .pdemo{transition-delay:.35s}

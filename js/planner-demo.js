@@ -11,6 +11,9 @@
       b: { k: ['Заплановано', 'Сплачено', 'Лишилось'], h: ['Стаття', 'Валюта', 'Сума', 'Сума ₴'],
         rows: [['Фотограф', 'USD', 800, 0.5], ['Ресторан', 'UAH', 180000, 0.3], ['Сукня', 'UAH', 42000, 1], ['Декор', 'USD', 1200, 0]],
         note: 'Гривня рахується сама за курсом з «Налаштувань»' },
+      c: { k: ['Днів до весілля', 'Виконано', 'Прострочено'], h: ['', 'Задача', 'Дедлайн'],
+        rows: [['Обрати дату і локацію', '−12 міс'], ['Забронювати фотографа', '−10 міс'], ['Розіслати запрошення Bijou', '−3 міс'], ['Зібрати RSVP гостей', '−6 тиж'], ['Скласти розсадку', '−2 тиж']],
+        note: 'Дедлайни рахуються від дати весілля' },
       cur: ' ₴', loc: 'uk-UA'
     },
     en: {
@@ -22,6 +25,9 @@
       b: { k: ['Planned', 'Paid', 'Left to pay'], h: ['Item', 'Currency', 'Amount', 'Amount ₴'],
         rows: [['Photographer', 'USD', 800, 0.5], ['Venue', 'UAH', 180000, 0.3], ['Dress', 'UAH', 42000, 1], ['Decor', 'USD', 1200, 0]],
         note: 'UAH is converted automatically at the rate from Settings' },
+      c: { k: ['Days to go', 'Done', 'Overdue'], h: ['', 'Task', 'Deadline'],
+        rows: [['Pick the date and venue', '−12 mo'], ['Book the photographer', '−10 mo'], ['Send Bijou invitations', '−3 mo'], ['Collect guest RSVPs', '−6 wk'], ['Plan the seating', '−2 wk']],
+        note: 'Deadlines are counted from your wedding date' },
       cur: ' ₴', loc: 'en-US'
     }
   };
@@ -119,13 +125,39 @@
       }
     }
 
+    async function checklist() {
+      setTab(3); body.textContent = '';
+      var k = kpis(L.c.k), prog = el('div', 'pdemo__prog'), pi = el('i'); prog.append(pi);
+      var tb = table(L.c.h, ['10%', '62%', '28%'], -1, 5, 'pdemo__ct'), note = el('div', 'pdemo__note', '');
+      body.append(k.w, prog, tb.t, note);
+      L.c.rows.forEach(function (d, i) { tb.rows[i][1].textContent = d[0]; tb.rows[i][2].textContent = d[1]; tb.rows[i][0].append(el('span', 'pdemo__box')); });
+      k.set(1, '0 / ' + L.c.rows.length); k.set(2, '0');
+      var days = 381;
+      for (var n = 0; n < 12; n++) { days -= 3; k.set(0, String(days)); await sleep(reduce ? 0 : 70); }
+      note.textContent = L.c.note;
+      for (var i = 0; i < 4; i++) {
+        var r = tb.rows[i];
+        r[0].classList.add('act-row'); await sleep(reduce ? 0 : 420);
+        r[0].classList.remove('act-row'); r[0].firstChild.classList.add('on'); r[1].classList.add('done');
+        k.set(1, (i + 1) + ' / ' + L.c.rows.length);
+        pi.style.width = Math.round((i + 1) / L.c.rows.length * 100) + '%';
+        await sleep(reduce ? 0 : 380);
+      }
+    }
+
     if (reduce) { guests(); return; }
     new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0.2 }).observe(root);
     (async function loop() {
-      for (;;) { await guests(); await sleep(2600); await budget(); await sleep(3200); }
+      for (;;) { await guests(); await sleep(2600); await budget(); await sleep(2600); await checklist(); await sleep(3000); }
     })();
   }
 
-  function start() { document.querySelectorAll('.pdemo').forEach(init); }
+  function reveal() {
+    var cards = document.querySelectorAll('.pl');
+    if (!('IntersectionObserver' in window) || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('pl--in'); io.unobserve(e.target); } }); }, { threshold: 0.15 });
+    cards.forEach(function (c) { c.classList.add('pl--pre'); io.observe(c); });
+  }
+  function start() { reveal(); document.querySelectorAll('.pdemo').forEach(init); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
