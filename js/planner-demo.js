@@ -37,11 +37,11 @@
 
     root.setAttribute('aria-hidden', 'true');
     var bar = el('div', 'pdemo__bar');
-    bar.append(el('i', 'pdemo__dot'), el('i', 'pdemo__dot'), el('i', 'pdemo__dot'), el('span', 'pdemo__title', L.file));
     var tabs = el('div', 'pdemo__tabs');
     var tabEls = L.tabs.map(function (t) { var x = el('span', 'pdemo__tab', t); tabs.append(x); return x; });
+    bar.append(el('span', 'pdemo__title', L.file), tabs);
     var body = el('div', 'pdemo__body');
-    root.append(bar, tabs, body);
+    root.append(bar, body);
 
     function sleep(ms) {
       if (ms <= 0) return Promise.resolve();
