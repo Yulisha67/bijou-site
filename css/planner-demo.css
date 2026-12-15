@@ -17,54 +17,26 @@
 .pl-sec .h{margin-bottom:var(--m-lead,48px)}
 .pl-wrap{grid-column:1/-1;margin-top:var(--s7,48px)}
 
-.pdemo{min-width:0;text-align:left;background:#fff;border:1px solid #dadce0;box-shadow:0 18px 36px -20px #48222d66;user-select:none;font-family:"Nunito Sans",var(--body),sans-serif;overflow:hidden}
-.gs__top{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#f9fbfd;border-bottom:1px solid #e1e3e6}
-.gs__top:before{content:"";width:16px;height:20px;border-radius:2px;background:#188038;box-shadow:inset 0 -6px 0 #0f6b2d}
-.gs__file{font:400 15px/1 "Nunito Sans",sans-serif;color:#1f1f1f}
-.gs__fbar{display:flex;align-items:center;height:26px;border-bottom:1px solid #e1e3e6;font:12px/1 "Nunito Sans",sans-serif;color:#3c4043}
-.gs__name{width:64px;padding:0 10px;border-right:1px solid #e1e3e6;line-height:26px}
-.gs__fx{padding:0 10px;color:#80868b;font-style:italic;border-right:1px solid #e1e3e6;line-height:26px}
-.gs__ftext{padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.gs__view{position:relative;overflow:hidden;background:#fff;transition:height .3s}
-.gs__scale{transform-origin:0 0;width:max-content;transition:transform .45s ease}
-.gs__grid{display:grid;width:max-content;background:#fff;font-family:"Nunito Sans",sans-serif}
-.gs__h{display:flex;align-items:center;justify-content:center;background:#f8f9fa;color:#5f6368;font-size:10px;border-right:1px solid #e1e3e6;border-bottom:1px solid #e1e3e6}
-.gs__rn{font-size:10px}
-.gs__corner{background:#f8f9fa}
-.gs__c{display:flex;align-items:center;padding:0 4px;min-width:0;white-space:nowrap;overflow:hidden;font-size:10px;color:#48212d;position:relative}
-.gs__c.gs--act{box-shadow:inset 0 0 0 2px #1a73e8;z-index:2;overflow:visible;background:#fff}
-.gs__c.gs--act:after{content:"";position:absolute;right:-3px;bottom:-3px;width:6px;height:6px;background:#1a73e8;border:1px solid #fff}
-.gs__c.gs--flash{animation:gs-flash .9s ease}
-.gs__chip{display:inline-block;padding:1px 8px;border-radius:9px;font-size:10px;line-height:1.4;white-space:nowrap}
-.gs__tabs{display:flex;gap:2px;padding:0 8px;background:#f9fbfd;border-top:1px solid #e1e3e6;overflow:hidden;white-space:nowrap}
-.gs__tab{padding:7px 12px;font:12px/1 "Nunito Sans",sans-serif;color:#444746;border-bottom:3px solid transparent}
-.gs__tab.is-on{background:#e1e9f7;color:#0b57d0;border-bottom-color:#0b57d0;font-weight:600}
-@keyframes gs-flash{0%{background:#fff2cc}100%{background:transparent}}
+.pdemo{min-width:0;text-align:left;background:var(--beige-100,#fbfaf9);border:1px solid var(--burgundy-100,#dad3d5);box-shadow:0 18px 36px -20px #48222d66;padding:14px;user-select:none;font-family:var(--body)}
+.pd__head{background:#5c0e25;color:#fff;text-align:center;font:400 22px/1 var(--caps);letter-spacing:.06em;padding:16px 10px}
+.pd__couple{background:#eae4df;color:#47212c;text-align:center;font:italic 400 16px/1.2 var(--serif);padding:10px;border-bottom:1px solid #c9bfc2;min-height:20px;transition:box-shadow .2s}
+.pd__couple.is-on{box-shadow:inset 0 0 0 1px #5c0e25}
+.pd__couple.is-on .pd__name:after{content:"";display:inline-block;width:1px;height:15px;margin-left:1px;vertical-align:-2px;background:#5c0e25;animation:pd-blink 1s steps(1) infinite}
+.pd__grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin-top:14px}
+.pd__cap{background:#bacad7;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;padding:6px 10px;margin-bottom:2px}
+.pd__row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:5px 8px;font-size:12px;color:#5c0e25;border-bottom:1px solid #f0eae6;transition:background .25s}
+.pd__row span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pd__row.is-on{background:#f2ece8}
+.pd__val{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+@keyframes pd-blink{50%{opacity:0}}
+@media (max-width:600px){.pdemo{padding:10px}.pd__grid{grid-template-columns:1fr;gap:8px}.pd__sec--extra{display:none}.pd__row{padding:4px 8px}.pd__head{font-size:19px;padding:13px 8px}}
 
-/* розкладка: текст угорі у дві колонки, таблиця на всю ширину */
-.pl__in{grid-template-columns:1fr;gap:var(--s6,32px)}
-.pl__head{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--s7,48px);align-items:start}
-.pl__head>*{grid-column:1}
-.pl__head>.pl__list{grid-column:2;grid-row:1/span 4;margin-top:0;align-self:center}
-.pl__head>.pl__foot{grid-column:2}
-
-@media (max-width:900px){.pl__head{grid-template-columns:1fr;text-align:center}.pl__head>.pl__list{grid-column:1;grid-row:auto;margin-top:18px}.pl__head>.pl__foot{grid-column:1}.pl__in{grid-template-columns:1fr;padding:var(--s6,32px) var(--s5,24px) var(--s5,24px);gap:var(--s6,32px)}.pl__head{text-align:center}.pl__orn{justify-content:center}}
+@media (max-width:900px){.pl__in{grid-template-columns:1fr;padding:var(--s6,32px) var(--s5,24px) var(--s5,24px);gap:var(--s6,32px)}.pl__head{text-align:center}.pl__orn{justify-content:center}}
 @media (max-width:600px){
   .pl__name{font-size:36px}.pl__desc{font-size:17px}.pl__price{font-size:38px}.pl__btn{padding:0 24px}.pl__foot{flex-wrap:wrap}
-  .pdemo{font-size:12px}.pdemo .hide-m{display:none}.pdemo__body{padding:10px;min-height:222px}
-  .pdemo__bar{flex-direction:column;align-items:flex-start}.pdemo__tab{font-size:13px;padding:5px 9px}
-  .pdemo__k{padding:6px 7px}.pdemo__k b{font-size:18px}.pdemo__k span{font-size:10px;letter-spacing:0;text-transform:none}.pl{padding:6px}.pl__in{padding:24px 12px 12px}.pl__head{padding:0 8px}
-  .pdemo td,.pdemo th{padding-left:5px;padding-right:5px}
-  .pdemo__g col:nth-child(1){width:9%!important}.pdemo__g col:nth-child(2){width:47%!important}.pdemo__g col:nth-child(4){width:29%!important}.pdemo__g col:nth-child(5){width:15%!important}
-  .pdemo__bt col:nth-child(1){width:34%!important}.pdemo__bt col:nth-child(3){width:28%!important}.pdemo__bt col:nth-child(4){width:38%!important}
+  .pl{padding:6px}.pl__in{padding:24px 12px 12px}.pl__head{padding:0 8px}
 }
 
-/* чекліст */
-.pdemo__box{display:inline-block;width:14px;height:14px;border:1px solid var(--burgundy-300,#917a81);vertical-align:-3px;position:relative;transition:background .25s,border-color .25s}
-.pdemo__box.on{background:var(--wine);border-color:var(--wine)}
-.pdemo__box.on::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid var(--cream,#eae5df);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
-.pdemo td.act-row{outline:1px solid var(--wine);outline-offset:-1px}
-.pdemo td.done{color:var(--ink-2,#6d4e57);text-decoration:line-through;text-decoration-color:#48222d66}
 /* поява картки */
 .pl--pre .pl__head>*,.pl--pre .pdemo{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
 .pl--pre .pl__orn{transform:scaleX(.3)}
@@ -72,4 +44,3 @@
 .pl--in .pl__orn{transform:scaleX(1)}
 .pl--in .pl__head>:nth-child(2){transition-delay:.1s}.pl--in .pl__head>:nth-child(3){transition-delay:.2s}.pl--in .pl__head>:nth-child(4){transition-delay:.3s}.pl--in .pl__head>:nth-child(5){transition-delay:.4s}.pl--in .pl__head>:nth-child(6){transition-delay:.5s}.pl--in .pdemo{transition-delay:.35s}
 
-@media (max-width:600px){.gs__tab{padding:6px 8px;font-size:11px}.gs__file{font-size:13px}}
