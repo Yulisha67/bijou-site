@@ -1,12 +1,18 @@
 /* «Оберіть своє запрошення»: текст і вибір ліворуч, телефон праворуч.
-   Крок 2 — таблетки з круглим фото шаблону */
-#choose.sel--2 .tpls{display:flex;flex-wrap:wrap;gap:10px;max-width:560px;margin-bottom:32px}
-#choose.sel--2 .tpl{display:flex;align-items:center;gap:10px;flex:none;padding:5px 18px 5px 5px;border:0;border-radius:999px;background:#efe7e4;cursor:pointer;color:var(--ink);font:400 15px/1 var(--body);transition:background .25s,color .25s;-webkit-tap-highlight-color:transparent}
+   Крок 2 — таблетки з круглим фото шаблону.
+   Весілля завжди у 2 рядки, івент в 1; що не влазить — гортається вбік */
+#choose.sel--2 .sel__text{min-width:0}
+#choose.sel--2 .tpls{display:grid;grid-template-columns:repeat(var(--cw,6),max-content);gap:10px;max-width:100%;overflow-x:auto;scrollbar-width:none;margin-bottom:32px;padding:2px 24px 2px 2px;scroll-padding-inline:32px}
+#choose.sel--2 .tpls.is-r{-webkit-mask:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
+#choose.sel--2 .tpls.is-l{-webkit-mask:linear-gradient(90deg,transparent,#000 40px);mask:linear-gradient(90deg,transparent,#000 40px)}
+#choose.sel--2 .tpls.is-l.is-r{-webkit-mask:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
+#choose.sel--2 .tpls::-webkit-scrollbar{display:none}
+#choose.sel--2 .tpls:has(.tpl[data-ev=event]:not([hidden])){grid-template-columns:repeat(var(--ce,4),max-content)}
+#choose.sel--2 .tpl{display:flex;align-items:center;gap:9px;padding:4px 16px 4px 4px;border:0;border-radius:999px;background:#efe7e4;cursor:pointer;color:var(--ink);font:400 15px/1 var(--body);white-space:nowrap;transition:background .25s,color .25s;-webkit-tap-highlight-color:transparent}
 #choose.sel--2 .tpl[hidden]{display:none}
-#choose.sel--2 .tpl img{display:block;width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:top}
+#choose.sel--2 .tpl img{display:block;width:32px;height:32px;border-radius:50%;object-fit:cover;object-position:top}
 #choose.sel--2 .tpl:hover{background:#e6dad6}
 #choose.sel--2 .tpl.is-on{background:var(--wine);color:#fff}
 @media (width<=600px){
-  #choose.sel--2 .tpls{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1 * var(--gut));padding-right:var(--gut)}
-  #choose.sel--2 .tpls::-webkit-scrollbar{display:none}
+  #choose.sel--2 .tpls{margin-right:calc(-1 * var(--gut));padding-right:var(--gut)}
 }
