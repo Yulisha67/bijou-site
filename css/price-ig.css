@@ -53,6 +53,27 @@ html .pl__price{font:500 56px/1 var(--caps);color:#3e1822}
 html .pl__btn{height:54px;width:100%;justify-content:center;border-radius:99px;background:#3e1822;border:1px solid #3e1822;color:#f4f1ed;font:500 16px/1 var(--body);letter-spacing:.01em;text-transform:none}
 html .pl__btn:hover{background:#5a2532}
 
+
+/* єдина палітра сайту: бордо #48222d, беж #f2efec / #eae5df, пудрово-блакитний #bbcbd8 лише акцентом */
+#price .card{background:#f2efec;border-color:#48222d12;box-shadow:0 24px 50px -36px #48222d4d;--fg:#48222d;--tx:#48222d;--mute:#6d4e57;--ln:#48222d1f}
+#price .card--hot{background:#48222d;border-color:#48222d;--fg:#f2efec;--tx:#f2efec;--mute:#dad3d5;--ln:#f2efec26}
+#price .card__label{background:#e4eaef;border-color:transparent;color:#48222d}
+#price .card--hot .card__label{background:#e4eaef;border-color:transparent;color:#48222d}
+#price .card__list li::before{background:#e4eaef;color:#48222d}
+#price .card--hot .card__list li::before{background:#f2efec1f;color:#f2efec}
+#price .card__btn{background:#48222d;border-color:#48222d;color:#f2efec}
+#price .card__btn:hover{background:#6d4e57;border-color:#6d4e57;color:#fff}
+#price .card--hot .card__btn{background:#f2efec;border-color:#f2efec;color:#48222d}
+#price .card--hot .card__btn:hover{background:#fff;color:#48222d}
+#price .card__tag{background:#bbcbd8;color:#48222d}
+html .pl{background:#eae5df;box-shadow:0 24px 50px -36px #48222d4d}
+html .pl__label{background:#e4eaef;color:#48222d}
+html .pl__name,html .pl__price,html .pl__list li{color:#48222d}
+html .pl__desc{color:#6d4e57}
+html .pl__list li::before{background:#e4eaef;color:#48222d}
+html .pl__btn{background:#48222d;border-color:#48222d;color:#f2efec}
+html .pl__btn:hover{background:#6d4e57;border-color:#6d4e57}
+
 @media (width<=900px){
   #price .card__in{grid-template-columns:1fr;grid-template-areas:"main" "desc" "list" "foot";padding:34px 26px 28px}
   #price .card__list{margin-top:26px;padding-top:24px;border-top:1px solid var(--ln)}
