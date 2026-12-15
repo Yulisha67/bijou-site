@@ -11,7 +11,7 @@
 
   function count() { return Math.round(Math.min(70, Math.max(22, W * H / 26000))); }
   function make(randomY) {
-    var star = Math.random() < 0.4, r = star ? 3.5 + Math.random() * 3.5 : 1.2 + Math.random() * 2.2;
+    var star = Math.random() < 0.4, r = star ? 2.5 + Math.random() * 2.5 : 1 + Math.random() * 1.8;
     return { x: Math.random() * W, y: randomY ? Math.random() * H : -10, r: r, star: star, n: Math.floor(Math.random() * 9), rot: Math.random() * 6.28, spin: (Math.random() - 0.5) * 1.2,
              vy: star ? 16 + Math.random() * 16 : 14 + r * 12 + Math.random() * 10, ph: Math.random() * 6.28, sw: 6 + Math.random() * 14,
              a: 0.55 + Math.random() * 0.4 };
