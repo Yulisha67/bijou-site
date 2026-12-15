@@ -1,0 +1,83 @@
+/* Прайс у стилі Instagram @bijou_agency:
+   пласкі картки-пости, теплий сірий / бордо / пудрово-блакитний,
+   антиква великими літерами з крапкою, курсивні підписи, рукописний акцент,
+   дрібний підпис «BIJOU INVITATION AGENCY», кнопка-таблетка зі стрілкою */
+
+#price,#price *,.pl,.pl *{font-variant-numeric:lining-nums!important}
+#price .card{padding:0;background:#eae5df;box-shadow:none;border-radius:0}
+#price .card:hover{transform:translateY(-4px);box-shadow:0 28px 50px -30px #48222d66}
+#price .card--hot{background:#3e1822}
+#price .card__in{position:relative;border:0;padding:64px 48px 44px}
+
+/* підпис як у постах */
+#price .card__in::before,#price .card__in::after{position:absolute;top:24px;font:500 10px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--fg);opacity:.55}
+#price .card__in::before{content:"Bijou invitation agency";left:28px}
+#price .card__in::after{content:"2027";right:28px}
+#price .card--hot .card__in::after{content:none}
+
+/* мітка «обирають найчастіше» — пудрово-блакитна таблетка */
+#price .card__tag{top:16px;right:22px;transform:none;padding:7px 14px;border-radius:99px;background:#bbcbd8;color:#3e1822;font:600 10px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;box-shadow:none}
+
+/* назва: антиква великими літерами з крапкою, під нею рукописний акцент */
+#price .card__main{position:relative}
+#price .card__name{order:1;margin:0;font:400 66px/1 var(--caps);text-transform:uppercase;letter-spacing:.02em;color:var(--fg)}
+#price .card__name::after{content:"."}
+#price .card__label{order:2;margin:-14px 0 0 40%;font:400 40px/1 var(--script);color:#96a2ad;opacity:1;transform:rotate(-6deg);white-space:nowrap}
+#price .card--hot .card__label{color:#bbcbd8}
+#price .card__orn{display:none}
+
+/* опис курсивом великими літерами, як підзаголовки постів */
+#price .card__desc{margin:22px auto 4px;font:italic 400 16px/1.55 var(--caps);text-transform:uppercase;letter-spacing:.05em;opacity:.8}
+
+/* список з тонкими тире */
+#price .card__list{margin-top:28px;gap:12px}
+#price .card__list li{font:400 19px/1.35 var(--caps);padding-left:30px}
+#price .card__list li::before{content:"—";top:0;font-size:16px;color:var(--fg);opacity:.45}
+#price .card--hot .card__list li::before{color:#bbcbd8;opacity:.9}
+
+/* ціна і кнопка-таблетка */
+#price .card__foot{border-top:1px solid currentColor;border-color:color-mix(in srgb,var(--fg) 25%,transparent)}
+#price .card__price{font:300 58px/1 var(--caps);color:var(--fg)}
+#price .card__btn{height:46px;padding:0 26px;border-radius:99px;border:1px solid var(--fg);background:none;color:var(--fg);font:400 15px/1 var(--body);letter-spacing:.02em;text-transform:none}
+#price .card__btn::after{content:"→";margin-left:12px;transition:transform .25s}
+#price .card__btn:hover{background:var(--fg);color:#eae5df}
+#price .card__btn:hover::after{transform:translateX(4px)}
+#price .card--hot .card__btn{background:none;border-color:#eae5df;color:#eae5df}
+#price .card--hot .card__btn:hover{background:#eae5df;color:#3e1822}
+
+#price .panel__note{font:italic 400 18px/1.5 var(--caps)}
+
+/* планер — пудрово-блакитний пост з великим рукописним «bijou» на фоні */
+html .pl{position:relative;overflow:hidden;padding:0;background:#bbcbd8;box-shadow:none}
+html .pl::before{content:"bijou";position:absolute;right:-30px;bottom:-90px;font:400 300px/1 var(--script);color:#fff;opacity:.28;pointer-events:none}
+html .pl__in{position:relative;border:0;padding:64px 56px 52px}
+html .pl__in::before{content:"Bijou invitation agency";position:absolute;top:24px;left:28px;font:500 10px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#3e1822;opacity:.55}
+html .pl__label{font:italic 400 16px/1.4 var(--caps);letter-spacing:.05em;color:#3e1822;opacity:.8}
+html .pl__name{margin-top:10px;font:400 52px/1 var(--caps);text-transform:uppercase;letter-spacing:.02em;color:#3e1822;white-space:normal}
+html .pl__name::after{content:"."}
+html .pl__orn{display:none}
+html .pl__desc{font:400 19px/1.45 var(--caps);color:#3e1822}
+html .pl__list li{font:400 17px/1.35 var(--caps);color:#3e1822;padding-left:26px}
+html .pl__list li::before{content:"—";top:0;font-size:14px;color:#3e1822;opacity:.5}
+html .pl__foot{border-top-color:#3e182240}
+html .pl__price{font:300 52px/1 var(--caps);color:#3e1822}
+html .pl__btn{height:46px;padding:0 26px;border-radius:99px;background:#3e1822;border:1px solid #3e1822;color:#eae5df;font:400 15px/1 var(--body);letter-spacing:.02em;text-transform:none}
+html .pl__btn::after{content:"→";margin-left:12px}
+html .pl__btn:hover{background:none;color:#3e1822}
+
+@media (width<=600px){
+  #price .card__in{padding:58px 22px 28px}
+  #price .card__in::before{left:20px;top:20px}
+  #price .card__in::after{right:20px;top:20px}
+  #price .card__tag{right:16px;top:14px}
+  #price .card--hot .card__in::before{content:none}
+  #price .panel__note{padding:0 20px;font-size:16px}
+  #price .card__name{font-size:46px}
+  #price .card__label{font-size:32px;margin-left:30%}
+  #price .card__list li{font-size:17px}
+  #price .card__price{font-size:44px}
+  #price .card__btn{padding:0 18px}
+  html .pl__in{padding:56px 22px 30px}
+  html .pl__name{font-size:38px}
+  html .pl::before{font-size:200px;bottom:-60px}
+}
