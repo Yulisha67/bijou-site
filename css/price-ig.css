@@ -1,0 +1,71 @@
+/* Прайс: чисті горизонтальні картки (як у прикладах).
+   Ліворуч — мітка-таблетка, назва, велика ціна, опис, кнопка. Праворуч — «Що входить:» з номерами в кружечках.
+   Template — світла, Individual — бордова з ярликом «обирають найчастіше», планер — пудрово-блакитний. */
+
+#price,#price *,.pl,.pl *{font-variant-numeric:lining-nums!important}
+
+#price .panel.is-on{grid-template-columns:minmax(0,1fr)!important;gap:28px!important;max-width:1060px;margin:0 auto;justify-content:stretch}
+#price .card{padding:0;background:#fff;border:1px solid #48222d14;border-radius:28px;box-shadow:0 24px 50px -36px #48222d59;--fg:#3e1822;--tx:#2f2e2d;--mute:#6f6a68;--ln:#48222d1f}
+#price .card:hover{transform:translateY(-3px);box-shadow:0 30px 60px -36px #48222d73}
+#price .card--hot{background:#3e1822;border-color:#3e1822;--fg:#f4f1ed;--tx:#f4f1ed;--mute:#d9cfd1;--ln:#ffffff26;margin-top:18px}
+#price .card__in{border:0;padding:44px 52px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-areas:"main list" "desc list" "foot list";column-gap:64px;align-items:start;text-align:left;color:var(--fg)}
+
+/* ліва частина */
+#price .card__main{grid-area:main;align-items:flex-start;text-align:left}
+#price .card__label{order:1;display:inline-block;margin:0;padding:9px 18px;border-radius:99px;border:1px solid var(--ln);background:#f4f1ed;color:#3e1822;font:600 13px/1 var(--body);letter-spacing:.02em;text-transform:none;opacity:1}
+#price .card--hot .card__label{background:#f4f1ed;border-color:#f4f1ed}
+#price .card__name{order:2;margin:22px 0 0;font:400 46px/1.05 var(--caps);letter-spacing:0;text-transform:none;color:var(--fg);white-space:normal}
+#price .card__orn{display:none}
+#price .card__desc{grid-area:desc;margin:14px 0 0;max-width:none;text-align:left;font:400 16px/1.55 var(--body);color:var(--mute);opacity:1}
+#price .card__foot{grid-area:foot;flex-direction:column;align-items:stretch;gap:22px;margin:26px 0 0;padding:0;border:0}
+#price .card__price{order:-1;font:500 64px/1 var(--caps);color:var(--fg)}
+#price .card__price small{font:400 22px/1 var(--body);vertical-align:.9em;margin-left:4px;opacity:.7}
+#price .card__btn{height:54px;width:100%;border-radius:99px;border:1px solid #3e1822;background:#3e1822;color:#f4f1ed;font:500 16px/1 var(--body);letter-spacing:.01em;text-transform:none}
+#price .card__btn:hover{background:#5a2532;border-color:#5a2532;color:#fff}
+#price .card--hot .card__btn{background:#f4f1ed;border-color:#f4f1ed;color:#3e1822}
+#price .card--hot .card__btn:hover{background:#fff;color:#3e1822}
+
+/* права частина: що входить */
+#price .card__list{grid-area:list;margin:0;padding:0;border:0;max-width:none;display:grid;grid-template-columns:1fr;gap:14px;counter-reset:n}
+#price .card__list::before{content:"Що входить:";display:block;margin-bottom:6px;font:600 16px/1 var(--body);color:var(--fg)}
+html[lang=en] #price .card__list::before{content:"What’s included:"}
+#price .card__list li{counter-increment:n;display:flex;align-items:center;gap:14px;padding:0;font:400 16px/1.4 var(--body);color:var(--tx)}
+#price .card__list li::before{content:counter(n);position:static;flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#efe7e4;color:#3e1822;font:500 14px/1 var(--body);opacity:1}
+#price .card--hot .card__list li::before{background:#ffffff1f;color:#f4f1ed}
+
+/* ярлик «обирають найчастіше» над карткою */
+#price .card__tag{top:-15px;left:52px;right:auto;transform:none;padding:9px 16px;border-radius:10px 10px 10px 2px;background:#bbcbd8;color:#3e1822;font:600 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;box-shadow:none}
+
+#price .panel__note{text-align:center;font:400 15px/1.5 var(--body);color:#6f6a68}
+
+/* планер — пудрово-блакитна картка в тій самій логіці */
+html .pl{padding:0;background:#bbcbd8;border-radius:28px;box-shadow:0 24px 50px -36px #48222d59;overflow:hidden}
+html .pl__in{border:0;padding:44px 52px;gap:48px}
+html .pl__label{display:inline-block;padding:9px 18px;border-radius:99px;background:#f4f1ed;color:#3e1822;font:600 13px/1 var(--body);letter-spacing:.02em;text-transform:none}
+html .pl__name{margin-top:22px;font:400 46px/1.05 var(--caps);color:#3e1822;white-space:normal}
+html .pl__orn{display:none}
+html .pl__desc{font:400 16px/1.55 var(--body);color:#3e1822cc}
+html .pl__list{gap:10px;counter-reset:n}
+html .pl__list li{counter-increment:n;display:flex;align-items:center;gap:12px;padding:0;font:400 15px/1.4 var(--body);color:#3e1822}
+html .pl__list li::before{content:counter(n);position:static;flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#f4f1edcc;color:#3e1822;font:500 13px/1 var(--body)}
+html .pl__foot{flex-direction:column;align-items:stretch;gap:18px;border:0;padding-top:0}
+html .pl__price{font:500 56px/1 var(--caps);color:#3e1822}
+html .pl__btn{height:54px;width:100%;justify-content:center;border-radius:99px;background:#3e1822;border:1px solid #3e1822;color:#f4f1ed;font:500 16px/1 var(--body);letter-spacing:.01em;text-transform:none}
+html .pl__btn:hover{background:#5a2532}
+
+@media (width<=900px){
+  #price .card__in{grid-template-columns:1fr;grid-template-areas:"main" "desc" "list" "foot";padding:34px 26px 28px}
+  #price .card__list{margin-top:26px;padding-top:24px;border-top:1px solid var(--ln)}
+  #price .card__foot{margin-top:28px}
+  #price .card__tag{left:26px}
+  html .pl__in{padding:32px 22px 26px}
+}
+@media (width<=600px){
+  #price .card{border-radius:22px}
+  #price .card__name{font-size:38px}
+  #price .card__price{font-size:52px}
+  #price .card__list li{font-size:15px}
+  html .pl{border-radius:22px}
+  html .pl__name{font-size:36px}
+  html .pl__price{font-size:46px}
+}
