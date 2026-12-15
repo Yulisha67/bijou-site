@@ -53,28 +53,6 @@ html .pl__price{font:500 56px/1 var(--caps);color:#3e1822}
 html .pl__btn{height:54px;width:100%;justify-content:center;border-radius:99px;background:#3e1822;border:1px solid #3e1822;color:#f4f1ed;font:500 16px/1 var(--body);letter-spacing:.01em;text-transform:none}
 html .pl__btn:hover{background:#5a2532}
 
-
-/* fluffy — м'який настрій: пастель, повітряні хмаринки на тлі, розмиті тіні, великі заокруглення */
-#price{position:relative;isolation:isolate}
-#price::before{content:"";position:absolute;inset:6% -4% 4%;z-index:-1;pointer-events:none;filter:blur(40px);opacity:.9;
-  background:radial-gradient(38% 30% at 18% 28%,#dfe8f0 0,transparent 70%),radial-gradient(34% 28% at 82% 46%,#f3e3e4 0,transparent 70%),radial-gradient(40% 30% at 30% 78%,#efe6f0 0,transparent 70%),radial-gradient(30% 24% at 78% 88%,#e4ecf3 0,transparent 70%)}
-#price .card{border:0;border-radius:40px;background:#fffdfc;box-shadow:0 40px 90px -50px #48222d40,0 2px 0 #ffffff inset;--ln:#48222d14}
-#price .card:hover{transform:translateY(-4px);box-shadow:0 50px 100px -50px #48222d55}
-#price .card--hot{background:linear-gradient(160deg,#f6e9ea 0%,#e6edf3 100%);border:0;--fg:#3e1822;--tx:#3e1822;--mute:#6d5a5e;--ln:#48222d1a}
-#price .card__label{background:#f4ecec;border-color:transparent}
-#price .card--hot .card__label{background:#ffffffb3;border-color:transparent}
-#price .card__list li::before{background:#f1e8e8;color:#6d4e57}
-#price .card--hot .card__list li::before{background:#ffffffa6;color:#3e1822}
-#price .card__btn{background:#48222d;border-color:#48222d;color:#fff;box-shadow:0 14px 26px -16px #48222d99}
-#price .card--hot .card__btn{background:#48222d;border-color:#48222d;color:#fff}
-#price .card--hot .card__btn:hover{background:#5a2532;color:#fff}
-#price .card__tag{border-radius:99px;background:#fff;color:#48222d;box-shadow:0 10px 22px -12px #48222d66;left:48px}
-#price .card__price small{opacity:.55}
-html .pl{background:linear-gradient(160deg,#eef3f7 0%,#f6ecec 100%);border-radius:40px;box-shadow:0 40px 90px -50px #48222d40}
-html .pl__label{background:#ffffffb3}
-html .pl__list li::before{background:#ffffffb3}
-html .pl__btn{background:#48222d;border-color:#48222d;box-shadow:0 14px 26px -16px #48222d99}
-
 @media (width<=900px){
   #price .card__in{grid-template-columns:1fr;grid-template-areas:"main" "desc" "list" "foot";padding:34px 26px 28px}
   #price .card__list{margin-top:26px;padding-top:24px;border-top:1px solid var(--ln)}
@@ -83,11 +61,11 @@ html .pl__btn{background:#48222d;border-color:#48222d;box-shadow:0 14px 26px -16
   html .pl__in{padding:32px 22px 26px}
 }
 @media (width<=600px){
-  #price .card{border-radius:30px}
+  #price .card{border-radius:22px}
   #price .card__name{font-size:38px}
   #price .card__price{font-size:52px}
   #price .card__list li{font-size:15px}
-  html .pl{border-radius:30px}
+  html .pl{border-radius:22px}
   html .pl__name{font-size:36px}
   html .pl__price{font-size:46px}
 }
