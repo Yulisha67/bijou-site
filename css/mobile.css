@@ -3,11 +3,11 @@
    — «Колекція»: менші картки, видно сусідні, назва під телефоном */
 @media (width<=600px){
   #choose .sel__phone{width:min(60vw,250px)!important;max-width:60vw!important;margin-bottom:0!important}
-  #choose .sel__live{margin-top:10px!important;font-size:13px!important}
-  #choose .sel__live span{font-size:18px!important;margin-left:8px!important}
-  #choose .sel__step{margin:22px 0 8px!important;font-size:11px!important}
+  #choose .sel__live{display:none!important}
+  #choose .sel__step{margin:14px 0 6px!important;font-size:11px!important}
+  #choose .sel__step:first-of-type{margin-top:18px!important}
   #choose .sel__step i{font-size:18px!important}
-  #choose .chips[data-group=event]{gap:8px}
+  #choose .chips[data-group=event]{gap:8px;margin-bottom:0!important}
   #choose .chips[data-group=event] .chip{height:38px;min-height:0;padding:0 18px;font-size:15px}
   #choose.sel--2 .tpls{gap:8px;margin-bottom:8px}
   #choose.sel--2 .tpl{padding:3px 13px 3px 3px;gap:7px;font-size:14px}
