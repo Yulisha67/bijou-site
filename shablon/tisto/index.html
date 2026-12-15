@@ -11,9 +11,19 @@ window.bijouOpenBtn = function (box) {
   bt.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); if (card.target === '_blank') window.open(card.href, '_blank', 'noopener'); else location.href = card.href; });
   ph.insertAdjacentElement('afterend', bt);
 };
+// натискання на телефон із запрошенням відкриває сторінку цього запрошення
+window.bijouGo = function (box) {
+  const a = box.closest('a');
+  let href = a && a.href, blank = a && a.target === '_blank';
+  if (!href) { const s = box.closest('#choose'); const l = s && s.querySelector('a[href*="shablon/"]'); href = l && l.href; }
+  if (!href) return false;
+  if (blank) window.open(href, '_blank', 'noopener'); else location.href = href;
+  return true;
+};
 window.bijouAutoscroll = function (box, { speed = 70 } = {}) {
   if (box.dataset.bijouAs) return; // на головній ту саму рамку можуть передати двічі
   box.dataset.bijouAs = '1';
+  if (!box.closest('a')) box.addEventListener('click', () => window.bijouGo(box));
   window.bijouOpenBtn(box);
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   // Замість знімка в телефоні показуємо живе анімоване запрошення (demo/<назва>.html),
@@ -31,6 +41,7 @@ window.bijouAutoscroll = function (box, { speed = 70 } = {}) {
     fr.addEventListener('load', () => {
       try {
         doc = fr.contentDocument;
+        doc.addEventListener('click', (e) => { if (window.bijouGo(box)) { e.preventDefault(); e.stopPropagation(); } }, true);
         const st = doc.createElement('style');
         st.textContent = '.bijou-back{display:none!important}html{scrollbar-width:none;scroll-behavior:auto!important}::-webkit-scrollbar{display:none}';
         doc.head.appendChild(st);

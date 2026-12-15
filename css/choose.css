@@ -1,13 +1,12 @@
 /* «Оберіть своє запрошення»: текст і вибір ліворуч, телефон праворуч.
    Крок 2 — таблетки з круглим фото шаблону.
-   Весілля завжди у 2 рядки, івент в 1; що не влазить — гортається вбік */
+   Завжди 1 рядок; що не влазить — гортається вбік */
 #choose.sel--2 .sel__text{min-width:0}
-#choose.sel--2 .tpls{display:grid;grid-template-columns:repeat(var(--cw,6),max-content);gap:10px;max-width:100%;overflow-x:auto;scrollbar-width:none;margin-bottom:32px;padding:2px 24px 2px 2px;scroll-padding-inline:32px}
+#choose.sel--2 .tpls{display:grid;grid-auto-flow:column;grid-auto-columns:max-content;gap:10px;max-width:100%;overflow-x:auto;scrollbar-width:none;margin-bottom:32px;padding:2px 24px 2px 2px;scroll-padding-inline:32px}
 #choose.sel--2 .tpls.is-r{-webkit-mask:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
 #choose.sel--2 .tpls.is-l{-webkit-mask:linear-gradient(90deg,transparent,#000 40px);mask:linear-gradient(90deg,transparent,#000 40px)}
 #choose.sel--2 .tpls.is-l.is-r{-webkit-mask:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
 #choose.sel--2 .tpls::-webkit-scrollbar{display:none}
-#choose.sel--2 .tpls:has(.tpl[data-ev=event]:not([hidden])){grid-template-columns:repeat(var(--ce,4),max-content)}
 #choose.sel--2 .tpl{display:flex;align-items:center;gap:9px;padding:4px 16px 4px 4px;border:0;border-radius:999px;background:#efe7e4;cursor:pointer;color:var(--ink);font:400 15px/1 var(--body);white-space:nowrap;transition:background .25s,color .25s;-webkit-tap-highlight-color:transparent}
 #choose.sel--2 .tpl[hidden]{display:none}
 #choose.sel--2 .tpl img{display:block;width:32px;height:32px;border-radius:50%;object-fit:cover;object-position:top}
