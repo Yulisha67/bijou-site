@@ -1,0 +1,31 @@
+/* Анімація таблиці Wedding planner: хтось заповнює гостей і бюджет */
+.pdemo{max-width:580px;margin:0 auto 22px;text-align:left;font:13px/1.35 "Nunito Sans",system-ui,sans-serif;color:#3a2a2e;border:1px solid rgba(107,30,46,.22);border-radius:8px;background:#fff;box-shadow:0 10px 30px rgba(74,28,40,.12);overflow:hidden;user-select:none}
+.pdemo__bar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#f3ece6;border-bottom:1px solid rgba(107,30,46,.15)}
+.pdemo__dot{width:9px;height:9px;border-radius:50%;background:#d9c9c0}
+.pdemo__title{margin-left:8px;font-size:12px;color:#7a5f66;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pdemo__tabs{display:flex;gap:2px;padding:6px 10px 0;background:#faf6f2;border-bottom:1px solid rgba(107,30,46,.15)}
+.pdemo__tab{padding:5px 12px;border-radius:6px 6px 0 0;font-size:12px;color:#8a7177;transition:background .3s,color .3s}
+.pdemo__tab.is-on{background:#fff;color:#6B1E2E;font-weight:600;box-shadow:0 -1px 0 rgba(107,30,46,.15) inset}
+.pdemo__body{padding:12px 12px 14px;min-height:232px}
+.pdemo__kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.pdemo__k{min-width:0;padding:7px 9px;border-radius:6px;background:#F7F1EA}
+.pdemo__k b{display:block;transform-origin:left center;font:500 20px/1.1 "Cormorant Garamond",Georgia,serif;color:#6B1E2E;transition:transform .25s}
+.pdemo__k b.bump{transform:scale(1.18)}
+.pdemo__k span{display:block;font-size:11px;line-height:1.25;color:#8a7177;overflow-wrap:anywhere}
+.pdemo__prog{height:6px;border-radius:3px;background:#efe4dc;margin:2px 0 10px;overflow:hidden}
+.pdemo__prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#B8914A,#6B1E2E);transition:width .6s ease}
+.pdemo table{width:100%;border-collapse:collapse;table-layout:fixed}
+.pdemo th{font-weight:600;font-size:11px;color:#fff;background:#6B1E2E;padding:6px 7px;text-align:left;white-space:nowrap;overflow:hidden}
+.pdemo td{height:27px;padding:0 7px;border-bottom:1px solid #f0e6e0;border-right:1px solid #f6eee9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative}
+.pdemo td.in{background:#fffbe9}
+.pdemo td.act{outline:2px solid #1a73e8;outline-offset:-2px;background:#fff}
+.pdemo td.act::after{content:"";display:inline-block;width:1px;height:14px;margin-left:1px;vertical-align:-2px;background:#1a73e8;animation:pdemo-blink 1s steps(1) infinite}
+.pdemo td.flash{animation:pdemo-flash .7s ease}
+.pdemo__chip{display:inline-block;padding:1px 8px;border-radius:9px;font-size:11px;font-weight:600}
+.pdemo__chip--yes{background:#e3efe2;color:#2f6b3a}
+.pdemo__chip--wait{background:#f6ecd6;color:#8a6420}
+.pdemo__chip--no{background:#f3dede;color:#8f2b2b}
+.pdemo__note{margin-top:8px;font-size:11px;color:#8a7177;min-height:15px;transition:opacity .4s}
+@keyframes pdemo-blink{50%{opacity:0}}
+@keyframes pdemo-flash{0%{background:#f9e7c4}100%{background:transparent}}
+@media (max-width:600px){.pdemo{font-size:12px}.pdemo .hide-m{display:none}.pdemo__body{min-height:222px}.pdemo__k b{font-size:16px;white-space:nowrap}.pdemo__k{padding:6px 7px}.pdemo__k span{font-size:10px}.pdemo__g col:nth-child(1){width:9%!important}.pdemo__g col:nth-child(2){width:47%!important}.pdemo__g col:nth-child(4){width:29%!important}.pdemo__g col:nth-child(5){width:15%!important}.pdemo__bt col:nth-child(1){width:34%!important}.pdemo__bt col:nth-child(3){width:28%!important}.pdemo__bt col:nth-child(4){width:38%!important}.pdemo td,.pdemo th{padding-left:5px;padding-right:5px}}
