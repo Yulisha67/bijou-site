@@ -30,3 +30,18 @@
   .tp2__rest{order:7;margin-top:28px!important;align-self:stretch;width:100%}
   .tp2__stage,.tp2__cat,.tp2__name,.tp2__tag{align-self:stretch}
 }
+
+/* ---- мобільні правки, грудень ---- */
+@media (width<=600px){
+  /* «Довірите нам ваше свято?» — кнопки всередині телефона компактні */
+  .ask__btns{gap:8px!important;align-items:stretch!important}
+  .ask__btns .ask__yes,.ask__btns .ask__no{width:auto!important;margin:0!important;font-size:9.5px!important;letter-spacing:.16em!important;height:26px!important;min-height:26px!important;max-height:26px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:6px;padding:0 12px!important;line-height:1!important;box-sizing:border-box!important}
+  /* планер: ціна ліворуч */
+  .pl__foot .pl__price{text-align:left!important;align-self:flex-start!important;margin-left:0!important}
+  /* фільтри колекції: менші, не розтягуються */
+  .coll__chips .chip{flex:0 0 auto!important;width:auto!important;height:36px!important;min-height:36px!important;max-height:36px!important;padding:0 16px!important;font-size:14px!important}
+  .coll__filters{gap:8px!important}
+  .coll__chips{gap:8px!important;flex-wrap:wrap!important}
+  /* блок «сайти»: кнопки в один рядок тексту */
+  #sites .sites__btns .btn{padding:0 10px!important;letter-spacing:.05em!important;white-space:nowrap!important;font-size:11px!important}
+}
