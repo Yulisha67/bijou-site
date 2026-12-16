@@ -15,3 +15,18 @@
   .tp2__btns{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:10px!important;width:100%}
   .tp2__btns .btn{flex:1 1 0;min-width:0;width:auto!important;padding:0 8px!important;font-size:11px!important;letter-spacing:.06em!important;white-space:normal;text-align:center;line-height:1.2!important}
 }
+/* сторінка шаблону: відступи в заголовку — підпис не налазить на назву, назва ближче до підзаголовка */
+.tp2__name{margin-top:26px!important;margin-left:-.04em!important;line-height:.95!important;padding-bottom:.08em}
+.tp2__tag{margin-top:-.45em!important}
+@media (width<=600px){.tp2__name{margin-top:18px!important}.tp2__tag{margin-top:-.25em!important}}
+/* сторінка шаблону на телефоні: назва → мокап → ціна й кнопки → решта */
+@media (width<=900px){
+  .tp2__grid{display:flex!important;flex-direction:column}
+  .tp2__info,.tp2__top{display:contents!important}
+  .tp2__cat{order:1}.tp2__name{order:2}.tp2__tag{order:3;margin-bottom:22px!important}
+  .tp2__stage{order:4;margin:0 0 8px!important}
+  .tp2__buy{order:5;margin-top:8px!important;align-self:stretch;width:100%}
+  .tp2__all{order:6;align-self:flex-start}
+  .tp2__rest{order:7;margin-top:28px!important;align-self:stretch;width:100%}
+  .tp2__stage,.tp2__cat,.tp2__name,.tp2__tag{align-self:stretch}
+}
