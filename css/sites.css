@@ -61,3 +61,12 @@
   #sites .sites__grid{max-width:1200px!important;grid-template-columns:minmax(490px,5fr) minmax(0,7fr)!important;gap:44px!important}
   #sites .sites__mock{margin-right:calc(-1 * clamp(0px,(100vw - 1200px) / 2 + 30px,150px))}
 }
+@media (width<=900px){
+  /* заголовок → мокап → текст */
+  #sites .sites__grid{display:flex!important;flex-direction:column;align-items:stretch;gap:0!important}
+  #sites .sites__text{display:contents}
+  #sites .sites__text .h{order:1;margin:0 0 26px!important;align-self:flex-start;text-align:left}
+  #sites .sites__mock{order:2;margin-bottom:30px}
+  #sites .sites__lead{order:3;margin-top:0!important;max-width:none}
+  #sites .sites__case{order:4}
+}
