@@ -47,3 +47,12 @@
 #sites .sites__btns .btn{padding-left:22px!important;padding-right:22px!important}
 @media (width<=600px){#sites .mock__lid{margin:0 5%;border-radius:12px 12px 0 0}}
 @media (width>900px){#sites .sites__btns{flex-wrap:nowrap}}
+
+/* на телефоні: замість ноутбука — контурний телефон із мобільною версією Move */
+#sites .mphone{display:none}
+@media (width<=600px){
+  #sites .mock__lid,#sites .mock__base{display:none}
+  #sites .mphone{display:block;width:min(64vw,260px);margin:0 auto;padding:9px;border:1.5px solid #48222d;border-radius:38px;background:#fbf8f4;position:relative}
+  #sites .mphone::before{content:"";position:absolute;left:50%;top:15px;z-index:2;width:28%;height:17px;transform:translateX(-50%);border-radius:10px;background:#48222d}
+  #sites .mphone__view{position:relative;display:block;aspect-ratio:390/800;overflow:hidden;border-radius:29px;outline:1px solid #48222d26}
+}
