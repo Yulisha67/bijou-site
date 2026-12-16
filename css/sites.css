@@ -56,3 +56,8 @@
   #sites .mphone::before{content:"";position:absolute;left:50%;top:15px;z-index:2;width:28%;height:17px;transform:translateX(-50%);border-radius:10px;background:#48222d}
   #sites .mphone__view{position:relative;display:block;aspect-ratio:390/800;overflow:hidden;border-radius:29px;outline:1px solid #48222d26}
 }
+/* ліва колонка по тій самій лінії, що й решта сайту; ноутбук може виходити праворуч */
+@media (width>900px){
+  #sites .sites__grid{max-width:1200px!important;grid-template-columns:minmax(490px,5fr) minmax(0,7fr)!important;gap:44px!important}
+  #sites .sites__mock{margin-right:calc(-1 * clamp(0px,(100vw - 1200px) / 2 + 30px,150px))}
+}
