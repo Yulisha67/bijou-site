@@ -12,30 +12,20 @@
 #sites .sites__list li::before{content:counter(n);flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#e4eaef;font:500 12px/1 var(--body);font-variant-numeric:lining-nums}
 #sites .sites__btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 
-/* ноутбук: реалістичний MacBook — алюмінієва кромка, чорна рамка з «чубчиком»,
-   віконце браузера, відблиск на склі, корпус з виїмкою під палець і м'яка тінь */
-#sites .sites__mock{display:block;text-decoration:none;padding:0 4% 30px}
-#sites .laptop{position:relative;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-#sites .sites__mock:hover .laptop{transform:translateY(-6px)}
-#sites .laptop__lid{position:relative;display:block;padding:1.6%;border-radius:22px 22px 6px 6px;
-  background:#0b0b0d;box-shadow:0 0 0 1.5px #9ea1a6,0 0 0 2.5px #d9dbde,inset 0 0 0 1px #2a2a2e}
-#sites .laptop__screen{position:relative;display:block;overflow:hidden;border-radius:10px 10px 2px 2px;background:#fbf8f4}
-#sites .laptop__notch{position:absolute;z-index:3;left:50%;top:0;width:13%;height:22px;transform:translateX(-50%);border-radius:0 0 9px 9px;background:#0b0b0d}
-#sites .laptop__notch::after{content:"";position:absolute;left:50%;top:7px;width:6px;height:6px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 35% 35%,#3b4a6b,#0d1018 70%)}
-#sites .laptop__bar{position:relative;z-index:2;display:flex;align-items:center;gap:7px;height:34px;padding:0 14px;background:linear-gradient(#f3f1ef,#e8e5e2);border-bottom:1px solid #d6d1cd;border-radius:0}
-#sites .laptop__bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57;box-shadow:inset 0 0 0 .5px #0002}
-#sites .laptop__bar i:nth-child(2){background:#febc2e}
-#sites .laptop__bar i:nth-child(3){background:#28c840}
-#sites .laptop__bar b{margin:0 auto;padding:4px 28px;border-radius:7px;background:#fff;box-shadow:0 0 0 1px #0000000d;font:500 11px/1.3 -apple-system,BlinkMacSystemFont,"Helvetica Neue",var(--body),sans-serif;color:#4a4a4a;letter-spacing:0}
-#sites .laptop__bar b::before{content:"";display:inline-block;width:8px;height:9px;margin-right:6px;vertical-align:-1px;border-radius:2px;background:#9a9a9a;-webkit-mask:linear-gradient(#000 0 0) bottom/100% 60% no-repeat,radial-gradient(circle at 50% 100%,transparent 2px,#000 2.5px 3.5px,transparent 4px) top/100% 60% no-repeat;mask:linear-gradient(#000 0 0) bottom/100% 60% no-repeat,radial-gradient(circle at 50% 100%,transparent 2px,#000 2.5px 3.5px,transparent 4px) top/100% 60% no-repeat}
-#sites .laptop__view{position:relative;display:block;aspect-ratio:1200/660;overflow:hidden;background:#fbf8f4}
+/* мокап: фото MacBook на столі (згенероване Figma AI), екран прозорий — під ним гортається сайт */
+#sites .sites__mock{display:block;text-decoration:none}
+#sites .mock{position:relative;display:block;aspect-ratio:1536/1024;border-radius:26px;overflow:hidden;box-shadow:0 40px 70px -46px #2b141b80;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+#sites .sites__mock:hover .mock{transform:translateY(-4px)}
+#sites .mock__photo{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2;pointer-events:none}
+#sites .mock__screen{position:absolute;z-index:1;left:25.05%;top:11.5%;width:49.55%;height:45.75%;display:flex;flex-direction:column;overflow:hidden;background:#fbf8f4}
+#sites .mock__menu{flex:none;height:5.2%;background:#e9e6e3}
+#sites .mock__bar{flex:none;display:flex;align-items:center;gap:.5%;height:6.5%;padding:0 1.6%;background:linear-gradient(#f4f2f0,#e9e6e3);border-bottom:1px solid #d6d1cd}
+#sites .mock__bar i{width:1.4%;aspect-ratio:1;border-radius:50%;background:#ff5f57}
+#sites .mock__bar i:nth-child(2){background:#febc2e}
+#sites .mock__bar i:nth-child(3){background:#28c840}
+#sites .mock__bar b{margin:0 auto;padding:.3% 5%;border-radius:4px;background:#fff;font:500 clamp(6px,.62vw,10px)/1.3 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;color:#555;letter-spacing:0}
+#sites .mock__view{position:relative;flex:1;overflow:hidden}
 #sites .sites__mock:hover .laptop__page{animation-play-state:paused}
-#sites .laptop__glare{position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:inherit;background:linear-gradient(115deg,#ffffff1f 0%,#ffffff0a 28%,#fff0 42%)}
-#sites .laptop__base{position:relative;display:block;height:clamp(10px,1.6vw,20px);margin:0 -8.5%;border-radius:2px 2px 50% 50%/2px 2px 100% 100%;
-  background:linear-gradient(#f0f1f3 0%,#d4d6d9 38%,#a9acb0 82%,#8e9196 100%);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 2px #0003}
-#sites .laptop__lip{position:absolute;left:50%;top:0;width:15%;height:45%;transform:translateX(-50%);border-radius:0 0 10px 10px;background:linear-gradient(#b9bcc0,#d7d9dc);box-shadow:inset 0 1px 2px #0003}
-#sites .laptop__shadow{position:absolute;left:-6%;right:-6%;bottom:-26px;height:30px;border-radius:50%;background:radial-gradient(closest-side,#2b141b59,#2b141b00);filter:blur(6px);z-index:-1}
-/* уся сторінка сайту плавно гортається згори донизу, потім повертається на початок */
 #sites .laptop__page{position:absolute;left:0;top:0;display:block;width:100%;height:auto;animation:sitesPage 70s cubic-bezier(.45,0,.55,1) infinite;will-change:top,transform}
 @keyframes sitesPage{0%,5%{top:0;transform:none}90%,95%{top:100%;transform:translateY(-100%)}100%{top:0;transform:none}}
 @media (prefers-reduced-motion:reduce){#sites .laptop__page{animation:none}}
@@ -45,17 +35,9 @@
   #sites .sites__mock{order:-1}
 }
 @media (width<=600px){
+  #sites .mock{border-radius:18px}
   #sites .sites__name{font-size:32px}
   #sites .sites__name span{display:block;font-size:17px;margin-top:4px}
-  #sites .laptop__lid{border-radius:12px 12px 4px 4px}
-  #sites .laptop__screen{border-radius:6px 6px 1px 1px}
-  #sites .laptop__notch{height:10px;border-radius:0 0 5px 5px}
-  #sites .laptop__notch::after{top:3px;width:4px;height:4px}
-  #sites .laptop__bar{height:20px;gap:4px;padding:0 8px}
-  #sites .laptop__bar i{width:6px;height:6px}
-  #sites .laptop__bar b{font-size:8px;padding:2px 14px;border-radius:4px}
-  #sites .laptop__bar b::before{display:none}
-  #sites .sites__mock{padding:0 6% 22px}
   #sites .sites__btns{flex-wrap:nowrap}
   #sites .sites__btns .btn{flex:1 1 0;min-width:0;padding:0 8px;font-size:11px;letter-spacing:.06em;text-align:center;white-space:normal;line-height:1.2}
 }
@@ -68,7 +50,3 @@
 #sites .sites__btns .btn{display:inline-flex!important;width:auto!important;flex:0 0 auto}
 @media (width<=600px){#sites .sites__btns .btn{flex:1 1 0!important}}
 #sites .sites__btns .btn{padding-left:22px!important;padding-right:22px!important}
-/* верхня смуга екрана, у якій «чубчик», як на справжньому MacBook */
-#sites .laptop__screen{padding-top:22px;background:linear-gradient(#1c1b1d,#141315)}
-#sites .laptop__bar{border-radius:0}
-@media (width<=600px){#sites .laptop__screen{padding-top:10px}}
