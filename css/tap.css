@@ -1,0 +1,17 @@
+/* Мобільна версія: усі кнопки однієї мінімальної висоти, рекомендованої для дотику пальцем, — 44 px */
+@media (width<=600px){
+  .btn,.btn--solid,.card__btn,.pl__btn,.menu-panel__order,.chip,.tab,.ask__yes,.ask__no,
+  #choose.sel--2 .tpl,#choose .chips[data-group=event] .chip{
+    height:44px!important;min-height:44px!important;padding-top:0!important;padding-bottom:0!important;
+    display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box!important;line-height:1!important;max-height:44px}
+  .card__btn,.pl__btn{display:flex}
+  #choose.sel--2 .tpl{justify-content:flex-start}
+  #choose.sel--2 .tpl img{width:34px!important;height:34px!important}
+  .back,.tp2__back,.hero__skip{min-height:44px;display:inline-flex;align-items:center}
+  .coll__nav button,.coll__arrow,.design-nav button{width:44px;height:44px}
+}
+/* сторінка шаблону: «Замовити цей дизайн» і «Живе демо» в один ряд */
+@media (width<=600px){
+  .tp2__btns{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:10px!important;width:100%}
+  .tp2__btns .btn{flex:1 1 0;min-width:0;width:auto!important;padding:0 8px!important;font-size:11px!important;letter-spacing:.06em!important;white-space:normal;text-align:center;line-height:1.2!important}
+}
