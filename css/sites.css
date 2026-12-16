@@ -12,18 +12,18 @@
 #sites .sites__list li::before{content:counter(n);flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#e4eaef;font:500 12px/1 var(--body);font-variant-numeric:lining-nums}
 #sites .sites__btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 
-/* мокап: фото MacBook на столі (згенероване Figma AI), екран прозорий — під ним гортається сайт */
+/* мокап: фото MacBook без фону (згенероване Figma AI), екран прозорий — під ним гортається сайт */
 #sites .sites__mock{display:block;text-decoration:none}
-#sites .mock{position:relative;display:block;aspect-ratio:1536/1024;border-radius:26px;overflow:hidden;box-shadow:0 40px 70px -46px #2b141b80;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+#sites .mock{position:relative;display:block;aspect-ratio:961/800;transition:transform .6s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 30px 28px #2b141b2e)}
 #sites .sites__mock:hover .mock{transform:translateY(-4px)}
 #sites .mock__photo{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2;pointer-events:none}
-#sites .mock__screen{position:absolute;z-index:1;left:25.05%;top:11.5%;width:49.55%;height:45.75%;display:flex;flex-direction:column;overflow:hidden;background:#fbf8f4}
+#sites .mock__screen{position:absolute;z-index:1;left:10.25%;top:3.05%;width:78.95%;height:58.35%;display:flex;flex-direction:column;overflow:hidden;background:#fbf8f4}
 #sites .mock__menu{flex:none;height:5.2%;background:#e9e6e3}
 #sites .mock__bar{flex:none;display:flex;align-items:center;gap:.5%;height:6.5%;padding:0 1.6%;background:linear-gradient(#f4f2f0,#e9e6e3);border-bottom:1px solid #d6d1cd}
 #sites .mock__bar i{width:1.4%;aspect-ratio:1;border-radius:50%;background:#ff5f57}
 #sites .mock__bar i:nth-child(2){background:#febc2e}
 #sites .mock__bar i:nth-child(3){background:#28c840}
-#sites .mock__bar b{margin:0 auto;padding:.3% 5%;border-radius:4px;background:#fff;font:500 clamp(6px,.62vw,10px)/1.3 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;color:#555;letter-spacing:0}
+#sites .mock__bar b{margin:0 auto;padding:.3% 5%;border-radius:4px;background:#fff;font:500 clamp(6px,.75vw,11px)/1.3 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;color:#555;letter-spacing:0}
 #sites .mock__view{position:relative;flex:1;overflow:hidden}
 #sites .sites__mock:hover .laptop__page{animation-play-state:paused}
 #sites .laptop__page{position:absolute;left:0;top:0;display:block;width:100%;height:auto;animation:sitesPage 70s cubic-bezier(.45,0,.55,1) infinite;will-change:top,transform}
@@ -35,7 +35,6 @@
   #sites .sites__mock{order:-1}
 }
 @media (width<=600px){
-  #sites .mock{border-radius:18px}
   #sites .sites__name{font-size:32px}
   #sites .sites__name span{display:block;font-size:17px;margin-top:4px}
   #sites .sites__btns{flex-wrap:nowrap}
