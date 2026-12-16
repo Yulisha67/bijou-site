@@ -10,3 +10,8 @@
   .back,.tp2__back,.hero__skip{min-height:44px;display:inline-flex;align-items:center}
   .coll__nav button,.coll__arrow,.design-nav button{width:44px;height:44px}
 }
+/* сторінка шаблону: «Замовити цей дизайн» і «Живе демо» в один ряд */
+@media (width<=600px){
+  .tp2__btns{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:10px!important;width:100%}
+  .tp2__btns .btn{flex:1 1 0;min-width:0;width:auto!important;padding:0 8px!important;font-size:11px!important;letter-spacing:.06em!important;white-space:normal;text-align:center;line-height:1.2!important}
+}
