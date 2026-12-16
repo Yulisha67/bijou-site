@@ -1,0 +1,45 @@
+/* Сторінка «Вартість»: у кожному сайті · додатково · умови */
+#extras{padding-top:40px}
+#extras .ex__in{display:grid;gap:96px;max-width:1100px}
+#extras .h{margin-bottom:36px}
+
+/* у кожному сайті: 12 можливостей */
+#extras .ex__feat{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:f}
+#extras .ex__feat li{counter-increment:f;position:relative;display:flex;flex-direction:column;gap:6px;padding:22px 20px 20px;border-radius:14px;background:#f2efec;border:1px solid #48222d12}
+#extras .ex__feat li::before{content:counter(f,decimal-leading-zero);font:500 11px/1 var(--body);letter-spacing:.14em;color:#96a2ad;font-variant-numeric:lining-nums;margin-bottom:6px}
+#extras .ex__feat b{font:400 22px/1.15 var(--caps);color:#48222d}
+#extras .ex__feat span{font:400 14px/1.4 var(--body);color:#6d4e57}
+
+/* додатково: меню з цінами */
+#extras .ex__add{list-style:none;margin:0;padding:0;border-top:1px solid #48222d26}
+#extras .ex__add li{display:flex;align-items:baseline;justify-content:space-between;gap:32px;padding:20px 4px;border-bottom:1px solid #48222d26}
+#extras .ex__nm{display:flex;flex-direction:column;gap:5px;min-width:0}
+#extras .ex__nm b{font:400 24px/1.2 var(--caps);color:#48222d}
+#extras .ex__nm span{font:400 14px/1.5 var(--body);color:#6d4e57;max-width:620px}
+#extras .ex__pr{flex:none;margin:0;font:400 28px/1 var(--caps);color:#48222d;font-variant-numeric:lining-nums;white-space:nowrap}
+
+/* умови */
+#extras .ex__terms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#extras .ex__terms>div{padding:24px 22px;border-radius:14px;background:#e4eaef}
+#extras .ex__terms b{display:block;font:400 22px/1.2 var(--caps);color:#48222d}
+#extras .ex__terms p{margin:10px 0 0;font:400 14px/1.55 var(--body);color:#48222d}
+
+@media (width<=900px){
+  #extras .ex__feat{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #extras .ex__terms{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (width<=600px){
+  #extras{padding-top:16px}
+  #extras .ex__in{gap:64px}
+  #extras .h{margin-bottom:24px}
+  #extras .ex__feat{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  #extras .ex__feat li{padding:16px 14px}
+  #extras .ex__feat b{font-size:19px}
+  #extras .ex__feat span{font-size:13px}
+  #extras .ex__add li{gap:16px;padding:16px 0}
+  #extras .ex__nm b{font-size:20px}
+  #extras .ex__nm span{font-size:13px}
+  #extras .ex__pr{font-size:22px}
+  #extras .ex__terms{grid-template-columns:1fr;gap:8px}
+  #extras .ex__terms>div{padding:18px}
+}
