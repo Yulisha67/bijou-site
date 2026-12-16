@@ -34,7 +34,8 @@
 /* ---- мобільні правки, грудень ---- */
 @media (width<=600px){
   /* «Довірите нам ваше свято?» — кнопки всередині телефона компактні */
-  .ask__btns .ask__yes,.ask__btns .ask__no{height:36px!important;min-height:36px!important;max-height:36px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:6px;padding:0 12px!important;line-height:1!important}
+  .ask__btns{gap:8px!important;align-items:center!important}
+  .ask__btns .ask__yes,.ask__btns .ask__no{width:68%!important;margin:0 auto!important;font-size:10px!important;height:30px!important;min-height:30px!important;max-height:30px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:6px;padding:0 10px!important;line-height:1!important}
   /* планер: ціна ліворуч */
   .pl__foot .pl__price{text-align:left!important;align-self:flex-start!important;margin-left:0!important}
   /* фільтри колекції: менші, не розтягуються */
