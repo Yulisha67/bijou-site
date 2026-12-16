@@ -1,0 +1,54 @@
+/* «А ще ми робимо сайти»: кейс Move у ноутбуці, сторінка сама гортається */
+#sites{overflow:hidden}
+#sites .sites__grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:center}
+#sites .sites__lead{margin:14px 0 0;max-width:520px}
+#sites .sites__note{margin:14px 0 0;font:500 11px/1.4 var(--body);letter-spacing:.16em;text-transform:uppercase;color:#6d4e57}
+#sites .sites__case{margin-top:34px;padding-top:26px;border-top:1px solid #48222d1f}
+#sites .sites__label{margin:0;font:500 11px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:#96a2ad}
+#sites .sites__name{margin:10px 0 0;font:400 40px/1.1 var(--caps);color:#48222d}
+#sites .sites__name span{font:italic 400 20px/1.3 var(--caps);color:#6d4e57}
+#sites .sites__list{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px;counter-reset:n}
+#sites .sites__list li{counter-increment:n;display:flex;align-items:center;gap:12px;font:400 15px/1.4 var(--body);color:#48222d}
+#sites .sites__list li::before{content:counter(n);flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#e4eaef;font:500 12px/1 var(--body);font-variant-numeric:lining-nums}
+#sites .sites__btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+
+/* ноутбук */
+#sites .sites__mock{display:block;text-decoration:none;perspective:1600px}
+#sites .laptop{display:block;transform:rotateY(-8deg) rotateX(3deg);transform-origin:60% 50%;transition:transform .6s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 40px 50px #48222d40)}
+#sites .sites__mock:hover .laptop{transform:none}
+#sites .laptop__lid{display:block;padding:12px 12px 0;border-radius:18px 18px 0 0;background:#1d1517;box-shadow:inset 0 0 0 1px #ffffff1a}
+#sites .laptop__bar{display:flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:8px 8px 0 0;background:#f2efec}
+#sites .laptop__bar i{width:9px;height:9px;border-radius:50%;background:#dad3d5}
+#sites .laptop__bar b{margin:0 auto;padding:3px 14px;border-radius:99px;background:#fff;font:500 11px/1.4 var(--body);color:#6d4e57;letter-spacing:.02em}
+#sites .laptop__view{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:#fbf8f4}
+#sites .laptop__view img{position:absolute;left:0;top:0;width:100%;height:auto;animation:sitesScroll 38s ease-in-out infinite alternate}
+#sites .sites__mock:hover .laptop__view img{animation-play-state:paused}
+#sites .laptop__base{display:block;position:relative;height:16px;margin:0 -7%;border-radius:0 0 16px 16px;background:linear-gradient(#d9d3d0,#b9b1ae)}
+#sites .laptop__base::before{content:"";position:absolute;left:50%;top:0;width:16%;height:6px;transform:translateX(-50%);border-radius:0 0 8px 8px;background:#a69e9b}
+@keyframes sitesScroll{0%,6%{top:0;transform:none}94%,100%{top:100%;transform:translateY(-100%)}}
+@media (prefers-reduced-motion:reduce){#sites .laptop__view img{animation:none}}
+
+@media (width<=900px){
+  #sites .sites__grid{grid-template-columns:1fr;gap:40px}
+  #sites .sites__mock{order:-1}
+  #sites .laptop{transform:none}
+}
+@media (width<=600px){
+  #sites .sites__name{font-size:32px}
+  #sites .sites__name span{display:block;font-size:17px;margin-top:4px}
+  #sites .laptop__lid{padding:7px 7px 0;border-radius:12px 12px 0 0}
+  #sites .laptop__bar{height:20px}
+  #sites .laptop__bar b{font-size:9px;padding:2px 10px}
+  #sites .laptop__base{height:10px}
+  #sites .sites__btns{flex-wrap:nowrap}
+  #sites .sites__btns .btn{flex:1 1 0;min-width:0;padding:0 8px;font-size:11px;letter-spacing:.06em;text-align:center;white-space:normal;line-height:1.2}
+}
+#sites .sites__text .h{text-align:left;align-items:flex-start;margin-left:0}
+#sites .sites__text .lead{text-align:left;margin-left:0}
+#sites .sites__btns{flex-direction:row}
+#sites .sites__btns .btn{width:auto;margin:0}
+@media (width>900px){#sites .sites__grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);max-width:1320px}}
+#sites .sites__btns{display:flex!important;flex-direction:row!important;align-items:center}
+#sites .sites__btns .btn{display:inline-flex!important;width:auto!important;flex:0 0 auto}
+@media (width<=600px){#sites .sites__btns .btn{flex:1 1 0!important}}
+#sites .sites__btns .btn{padding-left:22px!important;padding-right:22px!important}
