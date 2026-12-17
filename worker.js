@@ -8,6 +8,20 @@ const MOVED = {
   '/demo/love.html': '/demo/noir.html',
 };
 
+const BOTS = /bot|crawl|spider|slurp|bingpreview|facebookexternalhit|embedly|whatsapp|telegram|viber|lighthouse|pagespeed|headless|preview/i;
+const NO_EN = /^\/(en|demo|css|js|img|covers|fonts|art|_astro)(\/|$)/;
+
+async function englishFor(request, url, env) {
+  const country = request.cf && request.cf.country;
+  if (!country || country === 'UA' || country === 'XX' || country === 'T1') return null;
+  if (BOTS.test(request.headers.get('User-Agent') || '')) return null;
+  const p = url.pathname;
+  if (NO_EN.test(p) || (/\.[a-z0-9]+$/i.test(p) && !p.endsWith('.html'))) return null;
+  const target = new URL('/en' + (p === '/' ? '/' : p) + url.search, url.origin);
+  const res = await env.ASSETS.fetch(new Request(target.toString(), { method: 'HEAD' }));
+  return res.status < 400 ? target.toString() : null;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -15,6 +29,11 @@ export default {
     const path = url.pathname.replace(/\/$/, '');
     if ((request.method === 'GET' || request.method === 'HEAD') && MOVED[path]) {
       return Response.redirect(new URL(MOVED[path] + url.search, url.origin).toString(), 301);
+    }
+    // Visitors outside Ukraine always get the English version of a page (when one exists).
+    if (request.method === 'GET' || request.method === 'HEAD') {
+      const en = await englishFor(request, url, env);
+      if (en) return new Response(null, { status: 302, headers: { Location: en, 'Cache-Control': 'no-store', Vary: 'CF-IPCountry' } });
     }
     if (request.method !== 'POST' || url.pathname !== '/') {
       return env.ASSETS.fetch(request);
