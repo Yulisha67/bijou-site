@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Noir · Bijou</title><style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#e9e6e1}
+body{font-family:'Raleway',system-ui,sans-serif;color:#0c0c0c;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:none}
+.bj{width:390px;max-width:100%;margin:0 auto;background:#fff;overflow:hidden}
+.serif{font-family:'Noto Serif Display',Georgia,serif;font-stretch:62.5%;text-transform:uppercase}
+.cap{font-size:12px;font-weight:500;letter-spacing:2px;text-transform:uppercase;line-height:1.2}
+.ital{font-style:italic;font-weight:300;font-size:14px;line-height:1.4}
+.row{display:flex;gap:24px;align-items:flex-start}
+.pad{padding:96px 44px}
+.center{text-align:center}
+
+/* hero */
+.hero{position:relative;height:1200px;padding:36px 44px 56px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;color:#fff}
+.hero__bg{position:absolute;left:-24.7%;top:-0.02%;width:133.55%;height:57.85%;object-fit:cover}
+.hero__fade{position:absolute;inset:0;background:linear-gradient(to bottom,#fff0 54.7%,#fff 57.5%)}
+.hero__top{position:relative;display:flex;justify-content:space-between;font-size:10px;letter-spacing:2px;text-transform:uppercase;line-height:21px}
+.hero__names{position:absolute;left:44px;top:156px;display:flex;flex-direction:column;gap:12px;align-items:flex-start;text-align:left;white-space:nowrap}
+.hero__names p{font-size:50px;line-height:48px;letter-spacing:1px;font-weight:400}
+.hero__names .amp{display:flex;gap:12px;align-items:center}
+.hero__names .amp b{font-weight:700;font-size:44px;line-height:24px}
+.hero__names .amp span{font-weight:300;font-style:italic}
+.hero__lo{position:relative;color:#0c0c0c;text-align:center;font-weight:200;font-size:300px;letter-spacing:-3px;line-height:231px;text-transform:uppercase}
+
+/* intro */
+.dear__label{color:#0c0c0c}
+.dear__who{font-weight:200;font-style:italic;font-size:24px;line-height:24px;color:#5c5955;margin-top:10px}
+.intro__row{margin-top:36px}
+.intro__row .ital{color:#5c5955;flex:1;min-width:0}
+.date{margin-top:98px;text-align:center}
+.date__n{font-weight:200;font-size:280px;line-height:239px;color:#121212;text-transform:uppercase}
+.date__s{font-weight:200;font-style:italic;font-size:14px;line-height:25px;color:#646464;text-transform:none;margin-top:21px}
+
+/* music */
+.music{margin:0 auto;width:299px;background:#fff;border-radius:30px;padding:16px;box-shadow:0 4px 7.5px #0000003a;display:flex;flex-direction:column;gap:16px}
+.music__top{display:flex;gap:16px;align-items:center}
+.music__thumb{width:64px;height:64px;border-radius:14px;overflow:hidden;position:relative;flex:none}
+.music__thumb img{position:absolute;left:0;top:-13.33%;width:100%;height:133.33%;object-fit:cover}
+.music__title p:first-child{font-size:10px;letter-spacing:3px;text-transform:uppercase;font-weight:500}
+.music__title p:last-child{font-size:14px;font-weight:500;margin-top:4px}
+.music__bar{position:relative;height:2px;background:#00000030;border-radius:2px;margin-top:8px}
+.music__bar i{position:absolute;left:0;top:0;height:2px;width:44%;background:#0c0c0c;border-radius:2px}
+.music__bar b{position:absolute;left:118px;top:-5px;width:12px;height:12px;border-radius:7px;background:#0c0c0c}
+.music__time{display:flex;justify-content:space-between;font:400 12px/19px 'Montserrat',sans-serif;letter-spacing:.7px}
+.music__ctrl{display:flex;gap:31px;align-items:center}
+.music__play{width:58px;height:58px;border-radius:29px;background:#0c0c0c;position:relative;flex:none}
+.music__play img{position:absolute;left:20px;top:19px;width:18px;height:20px}
+.music__ctrl > img{width:20px;height:20px}
+.music__quote{margin-top:24px;text-align:center;font-style:italic;font-size:12px;line-height:22px;color:#585858;max-width:300px;margin-left:auto;margin-right:auto}
+
+/* location */
+.loc{background:#0c0c0c;color:#fff;display:flex;flex-direction:column;gap:56px;align-items:center;padding:96px 44px 96px}
+.loc__block .cap{line-height:12px}
+.loc__title{font-weight:200;font-size:64px;line-height:71px;letter-spacing:-4px;text-align:center}
+.loc__block{display:flex;flex-direction:column;gap:36px;width:100%}
+.loc__block .cap{color:#fff}
+.loc__block .row .ital{color:#c3c3c3;flex:1;min-width:0}
+.loc__place{font-weight:200;font-style:italic;font-size:24px;line-height:24px;color:#c3c3c3;margin-top:-24px}
+.loc__photo{width:100%;aspect-ratio:2171/1841;object-fit:cover}
+.btn{display:flex;justify-content:center;align-items:center;border-radius:999px;padding:16px 36px;font-size:14px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.btn--ghost{border:1px solid #4d4d4d;color:#fff;font-weight:300;line-height:21px;width:100%;background:none}
+
+/* timing */
+.tm{display:flex;flex-direction:column;gap:56px;width:100%}
+.tm__title{font-weight:200;font-size:64px;line-height:65px;letter-spacing:-4px;color:#050505;text-align:center}
+.tm__item{display:flex;flex-direction:column;gap:0;width:100%}
+.tm__idx{display:block;align-self:flex-end;font-weight:300;font-size:12px;letter-spacing:2px;color:#111;line-height:18px;margin-bottom:6px}
+.tm__line{width:100%;height:1px;display:block;margin-bottom:5px}
+.tm__row{display:flex;gap:36px;align-items:stretch}
+.tm__time{font-family:'Noto Serif Display',Georgia,serif;font-stretch:62.5%;font-weight:200;font-size:60px;line-height:65px;letter-spacing:-3px;color:#050505;width:115px;flex:none;text-transform:uppercase}
+.tm__what{display:flex;flex-direction:column;justify-content:center;gap:6px;color:#111;font-style:italic;font-weight:200;white-space:nowrap}
+.tm__what b{font-size:18px;line-height:1.3;font-weight:200}
+.tm__what span{font-size:12px;line-height:1.5}
+
+/* dress code */
+.dress{position:relative;display:flex;flex-direction:column;gap:56px;align-items:center;padding:96px 44px}
+.dress__d{font-weight:200;font-size:600px;line-height:464px;letter-spacing:-3px;color:#050505;height:505px;min-width:100%;text-align:center}
+.dress__label{position:absolute;left:158px;top:350px;font-size:12px;font-weight:500;letter-spacing:2px;text-transform:uppercase}
+.dress__body{display:flex;flex-direction:column;gap:36px;width:100%}
+.dress__body .title{font-weight:200;font-style:italic;font-size:24px;color:#5c5955;line-height:1}
+.dress__body .row .ital{color:#4d4d4d;flex:1;min-width:0}
+.dress__sw{display:flex}
+.dress__sw img{width:69px;height:69px;margin-right:-12px}
+.dress__sw img:last-child{margin-right:0}
+
+/* gifts */
+.gift{display:flex;flex-direction:column;gap:36px;align-items:center;padding:92px 44px 132px}
+.gift .cap{line-height:12px}
+.gift__block{border-left:1px solid #c7c7c7;padding-left:25px;width:100%;color:#626262;min-height:140px}
+.gift__block p{font-style:italic;font-weight:300;font-size:14px;line-height:1.4}
+.gift__block p + p{margin-top:0}
+
+/* rsvp */
+.rsvp{background:#0c0c0c;color:#fff;padding:96px 44px;display:flex;flex-direction:column;gap:56px}
+.rsvp__head{display:flex;flex-direction:column;gap:36px}
+.rsvp__head .row .ital{color:#c3c3c3;flex:1;line-height:28px}
+.rsvp__head .cap{line-height:12px}
+.rsvp__form{display:flex;flex-direction:column;gap:36px}
+.q{display:flex;flex-direction:column;gap:12px;color:#ababab;font-weight:200;font-style:italic;font-size:14px;line-height:27px}
+.opt{display:flex;gap:12px;align-items:center;font-style:normal;font-weight:400;font-size:14px;line-height:29px;color:#ababab;cursor:pointer;background:none;border:0;text-align:left;font-family:inherit}
+.q .opt+.opt{margin-top:-4px}
+.opt i{width:18px;height:18px;border:1px solid #fff;border-radius:9px;position:relative;flex:none}
+.opt.on{color:#fff}
+.opt.on i::after{content:"";position:absolute;left:3px;top:3px;width:10px;height:10px;border-radius:5px;background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid #626262;border-radius:24px;padding:7px 14px;font-size:14px;line-height:26px;color:#fff;background:none;cursor:pointer;font-family:inherit}
+.chip.on{border-color:#fff;color:#0c0c0c;font-weight:500;background:none}
+.field{border-bottom:1px solid #535353;height:66px;display:flex;align-items:flex-end;padding:8px;opacity:.8;color:#7a7a7a;font-size:14px}
+.field input{background:none;border:0;outline:0;color:#fff;font:inherit;width:100%;padding:0}
+.field input::placeholder{color:#7a7a7a}
+.btn--send{margin-top:12px;background:#fff;color:#0c0c0c;font-weight:400;line-height:21px;width:100%;border:0;font-family:inherit;cursor:pointer}
+
+/* final */
+.fin{background:#0c0c0c;color:#fff;display:flex;flex-direction:column;gap:0;padding:96px 44px 96px}
+.fin__photo{margin-bottom:56px}
+.fin__meta{margin-bottom:16px}
+.fin__meta{display:flex;justify-content:space-between;font-weight:300;font-size:10px;letter-spacing:2px;text-transform:uppercase;line-height:21px}
+.fin__photo{position:relative;height:403px;width:100%;overflow:hidden}
+.fin__photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fin__say{font-weight:200;font-size:150px;line-height:131px;letter-spacing:-3px;text-align:center;text-transform:uppercase}
+.agency{background:#0c0c0c;color:#ffffffb3;text-align:center;padding:16px 24px;font-size:11px;font-weight:500;letter-spacing:2px;text-transform:uppercase;line-height:17.6px}
+.agency-wrap{background:#fff}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><style>
+@font-face{font-family:'Noto Serif Display';font-style:normal;font-weight:100 900;font-stretch:62.5% 100%;src:url(noir/fonts/noto-serif-display-latin-wdth-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Noto Serif Display';font-style:normal;font-weight:100 900;font-stretch:62.5% 100%;src:url(noir/fonts/noto-serif-display-cyrillic-wdth-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Noto Serif Display';font-style:italic;font-weight:100 900;font-stretch:62.5% 100%;src:url(noir/fonts/noto-serif-display-latin-wdth-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Noto Serif Display';font-style:italic;font-weight:100 900;font-stretch:62.5% 100%;src:url(noir/fonts/noto-serif-display-cyrillic-wdth-italic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Raleway';font-style:normal;font-weight:100 900;src:url(noir/fonts/raleway-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Raleway';font-style:normal;font-weight:100 900;src:url(noir/fonts/raleway-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Raleway';font-style:italic;font-weight:100 900;src:url(noir/fonts/raleway-latin-wght-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Raleway';font-style:italic;font-weight:100 900;src:url(noir/fonts/raleway-cyrillic-wght-italic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:400;src:url(noir/fonts/montserrat-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:400;src:url(noir/fonts/montserrat-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:500;src:url(noir/fonts/montserrat-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:500;src:url(noir/fonts/montserrat-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+</style>
+<style id="motion">
+/* Noir motion: letter masks, digit roll, iris reveals, drawn rules, springy dots, fill sweeps. Only when motion is allowed. */
+.motion .ch{display:inline-block;transform:translateY(108%);transition:transform 1.61s cubic-bezier(.19,.8,.22,1);transition-delay:calc(var(--i,0) * 91ms + var(--d,0ms))}
+.motion .hero__lo p{overflow:hidden;padding-bottom:6px}
+.motion .in .ch{transform:none}
+.motion .names .nc{display:inline-block;opacity:0;transform:translateX(-.5em);letter-spacing:.35em;transition:opacity 1.26s ease,transform 1.54s cubic-bezier(.19,.8,.22,1),letter-spacing 1.96s cubic-bezier(.19,.8,.22,1);transition-delay:calc(var(--i,0) * 63ms + 490ms)}
+.motion .names.in .nc{opacity:1;transform:none;letter-spacing:inherit}
+.motion .names .amp{opacity:0;transition:opacity 1.26s ease 1.26s}
+.motion .names.in .amp{opacity:1}
+.motion .dg{display:inline-block;overflow:hidden;vertical-align:top;height:239px;line-height:239px}
+.motion .dg>i{display:block;font-style:normal;transform:translateY(105%);transition:transform 1.75s cubic-bezier(.2,.75,.1,1);transition-delay:calc(var(--i,0) * 196ms)}
+.motion .in .dg>i{transform:none}
+.motion .iris{clip-path:circle(0% at 50% 42%);transition:clip-path 2.66s cubic-bezier(.65,0,.2,1)}
+.motion .iris.in{clip-path:circle(150% at 50% 42%)}
+.motion .rise{opacity:0;transform:translateY(26px);transition:opacity 1.4s ease,transform 1.68s cubic-bezier(.19,.8,.22,1);transition-delay:var(--d,0ms)}
+.motion .rise.in{opacity:1;transform:none}
+.motion .draw{transform:scaleX(0);transform-origin:left center;transition:transform 2.1s cubic-bezier(.6,0,.2,1);transition-delay:var(--d,0ms)}
+.motion .draw.in{transform:none}
+.motion .tm__item .tm__time{opacity:0;transform:translateX(-26px);transition:opacity 1.26s ease,transform 1.54s cubic-bezier(.19,.8,.22,1);transition-delay:var(--d,0ms)}
+.motion .tm__item.in .tm__time{opacity:1;transform:none}
+.motion .tm__what{opacity:0;transform:translateX(14px);transition:opacity 1.4s ease 0.35s,transform 1.54s cubic-bezier(.19,.8,.22,1) 0.35s}
+.motion .tm__item.in .tm__what{opacity:1;transform:none}
+.motion .dress__d{clip-path:inset(100% 0 0 0);transition:clip-path 2.38s cubic-bezier(.7,0,.2,1)}
+.motion .dress__d.in{clip-path:inset(0 0 0 0)}
+.motion .dress__sw img{opacity:0;transform:scale(.3);transition:transform 1.33s cubic-bezier(.34,1.56,.64,1),opacity 0.7s ease;transition-delay:calc(var(--i,0) * 154ms)}
+.motion .dress__sw.in img{opacity:1;transform:none}
+.motion .chip{opacity:0;transform:translateY(12px);transition:opacity 0.98s ease,transform 1.26s cubic-bezier(.19,.8,.22,1),background-color 0.42s,color 0.42s,border-color 0.42s;transition-delay:calc(var(--i,0) * 98ms)}
+.motion .chip.in{opacity:1;transform:none}
+.chip{position:relative;overflow:hidden;isolation:isolate}
+.chip::before{content:"";position:absolute;inset:0;border-radius:24px;background:#fff;transform:scaleX(0);transform-origin:left center;transition:transform 0.77s cubic-bezier(.19,.8,.22,1);z-index:-1}
+.chip.on::before{transform:scaleX(1)}
+.chip.on{color:#0c0c0c}
+.motion .opt{opacity:0;transform:translateX(-10px);transition:opacity 0.98s ease,transform 1.12s cubic-bezier(.19,.8,.22,1);transition-delay:calc(var(--i,0) * 154ms)}
+.motion .opt.in{opacity:1;transform:none}
+.opt i{transition:background-color 0.42s}
+.opt.on i{background:#fff}
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn--send::before,.btn--ghost::before{content:"";position:absolute;inset:0;border-radius:999px;transform:scaleX(0);transform-origin:left center;transition:transform 0.98s cubic-bezier(.19,.8,.22,1);z-index:-1}
+.btn--send::before{background:#d9d4cc}
+.btn--ghost::before{background:#fff}
+.btn--send:hover::before,.btn--ghost:hover::before{transform:scaleX(1)}
+.btn--ghost:hover{color:#0c0c0c;border-color:#fff}
+.btn--send,.btn--ghost{transition:color 0.56s}
+.motion .btn--send,.motion .btn--ghost{opacity:0;transition:opacity 1.12s ease,color 0.56s}
+.motion .btn--send.in,.motion .btn--ghost.in{opacity:1}
+.motion .music{opacity:0;transform:translateY(48px) rotate(-1.2deg);transition:opacity 1.54s ease,transform 1.96s cubic-bezier(.19,.8,.22,1)}
+.motion .music.in{opacity:1;transform:none}
+.motion .music__bar i{width:0;transition:width 3.64s cubic-bezier(.45,0,.2,1) 0.7s}
+.motion .music.in .music__bar i{width:44%}
+.motion .music__bar b{opacity:0;transition:opacity 0.84s ease 3.08s}
+.motion .music.in .music__bar b{opacity:1}
+.motion .music__bar b{left:0;transition:left 3.64s cubic-bezier(.45,0,.2,1) 0.7s,opacity 0.84s ease 3.08s}
+.motion .music.in .music__bar b{left:calc(44% - 6px)}
+.motion .music__play{transition:transform 0.7s cubic-bezier(.34,1.56,.64,1)}
+.motion .music__play:hover{transform:scale(1.08)}
+.motion .music__play::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:1px solid #0c0c0c;opacity:0;pointer-events:none}
+.motion .music__play:hover::after{animation:ring 2.24s ease-out infinite}
+@keyframes ring{0%{transform:scale(.9);opacity:.6}100%{transform:scale(1.35);opacity:0}}
+.motion .fin__say .ln{display:block;overflow:hidden;padding-bottom:4px}
+.motion .fin__say .ln>i{display:block;font-style:normal;transform:translateY(110%);transition:transform 1.68s cubic-bezier(.19,.8,.22,1);transition-delay:calc(var(--i,0) * 224ms)}
+.motion .fin__say.in .ln>i{transform:none}
+.motion .gift__block{position:relative}
+.motion .gift__block::before{content:"";position:absolute;left:-1px;top:0;width:1px;height:100%;background:#0c0c0c;transform:scaleY(0);transform-origin:top;transition:transform 2.24s cubic-bezier(.6,0,.2,1) 0.21s}
+.motion .gift__block.in::before{transform:scaleY(1)}
+.motion .gift__block p{opacity:0;transform:translateY(10px);transition:opacity 1.26s ease,transform 1.4s cubic-bezier(.19,.8,.22,1)}
+.motion .gift__block.in p{opacity:1;transform:none}
+.motion .gift__block.in p+p{transition-delay:0.28s}
+.motion .cap,.motion .dear__who,.motion .intro__row,.motion .date__s,.motion .loc__place,.motion .loc__block .row,.motion .rsvp__head .row,.motion .rsvp__head .cap,.motion .music__quote,.motion .fin__meta,.motion .agency,.motion .q,.motion .field{opacity:0;transform:translateY(14px);transition:opacity 1.4s ease,transform 1.54s cubic-bezier(.19,.8,.22,1)}
+.motion .cap.in,.motion .dear__who.in,.motion .intro__row.in,.motion .date__s.in,.motion .loc__place.in,.motion .loc__block .row.in,.motion .rsvp__head .row.in,.motion .rsvp__head .cap.in,.motion .music__quote.in,.motion .fin__meta.in,.motion .agency.in,.motion .q.in,.motion .field.in{opacity:1;transform:none}
+.motion .q.in:nth-child(2){transition-delay:0.168s}
+.motion .q.in:nth-child(3){transition-delay:0.336s}
+.motion .field.in{transition-delay:0.42s}
+@media (prefers-reduced-motion:reduce){.motion *{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="bj">
+
+  <section class="hero" aria-label="Bijou">
+    <img class="hero__bg" src="noir/img/img.jpg" alt="">
+    <div class="hero__fade" aria-hidden="true"></div>
+    <div class="hero__top"><span>21.08.2026</span><span>lviv</span></div>
+    <div class="hero__names serif">
+      <p>Oleksandr</p>
+      <p class="amp"><b>&amp;</b><span>Olha</span></p>
+    </div>
+    <div class="hero__lo serif" aria-hidden="true"><p>LO</p><p>VE</p></div>
+  </section>
+
+  <section class="pad" style="padding-top:96px;padding-bottom:96px">
+    <p class="cap">( dear )</p>
+    <p class="dear__who">Olena and Viktor</p>
+    <div class="row intro__row">
+      <img src="noir/img/imgFrame221.svg" alt="" width="50" height="24">
+      <p class="ital">We would be so happy to have you with us when we say “yes” to each other. Without you, this story would be incomplete.</p>
+    </div>
+    <div class="date serif">
+      <p class="date__n">21<br>08<br>26</p>
+      <p class="date__s">save the date</p>
+    </div>
+  </section>
+
+  <section class="loc">
+    <h2 class="loc__title serif">location</h2>
+    <div class="loc__block">
+      <p class="cap">( Restaurant )</p>
+      <p class="loc__place">La Luce</p>
+      <div class="row">
+        <img src="noir/img/imgFrame222.svg" alt="" width="50" height="24">
+        <div style="flex:1;min-width:0"><p class="ital">21 Sichovykh Striltsiv St, Lviv.</p><p class="ital" style="margin-top:20px">Ceremony on the terrace, dinner in the ballroom on the second floor.</p></div>
+      </div>
+      <img class="loc__photo" src="noir/img/imgImg59811.jpg" alt="La Luce">
+    </div>
+    <a class="btn btn--ghost" href="https://maps.google.com/?q=La+Luce+Львів+Січових+Стрільців+21" target="_blank" rel="noopener">Open the map</a>
+  </section>
+
+  <div class="pad" style="padding-top:96px;padding-bottom:56px">
+    <div class="music">
+      <div class="music__top">
+        <div class="music__thumb"><img src="noir/img/img1.jpg" alt=""></div>
+        <div class="music__title"><p>press play</p><p>Jamala – Shliakh Dodomu</p></div>
+      </div>
+      <div>
+        <div class="music__bar"><i></i><b></b></div>
+        <div class="music__time"><span>1:24</span><span>3:18</span></div>
+      </div>
+      <div class="music__ctrl">
+        <img src="noir/img/img2.svg" alt="">
+        <img src="noir/img/img3.svg" alt="" style="width:24px;height:24px">
+        <div class="music__play"><img src="noir/img/img4.svg" alt=""></div>
+        <img src="noir/img/img5.svg" alt="" style="width:24px;height:24px">
+        <img src="noir/img/img6.svg" alt="">
+      </div>
+    </div>
+    <p class="music__quote">“We first danced to this song in the kitchen at two in the morning”</p>
+  </div>
+
+  <section class="pad" style="display:flex;flex-direction:column;gap:56px;align-items:center">
+    <h2 class="tm__title serif">timing</h2>
+    <div class="tm">
+      <div class="tm__item">
+        <span class="tm__idx">01</span><img class="tm__line" src="noir/img/imgLine9.svg" alt="">
+        <div class="tm__row"><p class="tm__time">15:00</p><div class="tm__what"><b>Ceremony</b><span>vows on the terrace</span></div></div>
+      </div>
+      <div class="tm__item">
+        <span class="tm__idx">02</span><img class="tm__line" src="noir/img/imgLine9.svg" alt="">
+        <div class="tm__row"><p class="tm__time">16:00</p><div class="tm__what"><b>Reception</b><span>sparkling wine and first photos</span></div></div>
+      </div>
+      <div class="tm__item">
+        <span class="tm__idx">03</span><img class="tm__line" src="noir/img/imgLine9.svg" alt="">
+        <div class="tm__row"><p class="tm__time">17:30</p><div class="tm__what"><b>Dinner</b><span>celebration dinner</span></div></div>
+      </div>
+      <div class="tm__item">
+        <span class="tm__idx">04</span><img class="tm__line" src="noir/img/imgLine9.svg" alt="">
+        <div class="tm__row"><p class="tm__time">22:00</p><div class="tm__what"><b>Cake &amp; Party</b><span>dessert and dancing till dawn</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dress">
+    <div class="dress__d serif" aria-hidden="true">D</div>
+    <p class="dress__label">( Dress code )</p>
+    <div class="dress__body">
+      <p class="title">Black tie</p>
+      <div class="row">
+        <img src="noir/img/imgFrame223.svg" alt="" width="50" height="24">
+        <p class="ital">Classic suits, evening maxi dresses. Black, grey, ivory – no bright colours, please.</p>
+      </div>
+      <div class="dress__sw">
+        <img src="noir/img/imgEllipse9.svg" alt="">
+        <img src="noir/img/imgEllipse10.svg" alt="">
+        <img src="noir/img/imgEllipse11.svg" alt="">
+        <img src="noir/img/imgEllipse12.svg" alt="">
+        <img src="noir/img/imgEllipse13.svg" alt="">
+      </div>
+    </div>
+  </section>
+
+  <section class="gift">
+    <p class="cap">( A special request )</p>
+    <div class="gift__block">
+      <p>Your attention means more to us than anything, so instead of flowers we would be glad if you brought a small gift for shelter dogs – pet food.</p>
+      <p style="margin-top:14px">It is a kind gesture that will make our day even more special.</p>
+    </div>
+  </section>
+
+  <section class="rsvp" id="rsvp">
+    <div class="rsvp__head">
+      <p class="cap">( Will you join us? )</p>
+      <div class="row">
+        <img src="noir/img/imgFrame222.svg" alt="" width="50" height="24">
+        <p class="ital">Please reply by 15 October</p>
+      </div>
+    </div>
+    <form class="rsvp__form" onsubmit="event.preventDefault();this.querySelector('button[type=submit]').textContent='дякуємо!'">
+      <div class="q">
+        <span>Will you be able to come?</span>
+        <button type="button" class="opt on" data-group="att"><i></i>Joyfully accept</button>
+        <button type="button" class="opt" data-group="att"><i></i>Regretfully decline</button>
+      </div>
+      <div class="q">
+        <span>What will you drink?</span>
+        <div class="chips">
+          <button type="button" class="chip on">Wine</button>
+          <button type="button" class="chip">Champagne</button>
+          <button type="button" class="chip">Tequila</button>
+          <button type="button" class="chip on">Whisky</button>
+          <button type="button" class="chip">Vodka</button>
+          <button type="button" class="chip">Non-alcoholic</button>
+        </div>
+      </div>
+      <label class="q">
+        <span>Allergies or menu requests</span>
+        <span class="field"><input type="text" placeholder="Write here…"></span>
+      </label>
+      <button type="submit" class="btn btn--send">Send</button>
+    </form>
+  </section>
+
+  <section class="fin">
+    <div class="fin__meta"><span>oleksandr + olha</span><span>21.08.2026</span></div>
+    <div class="fin__photo"><img src="noir/img/imgRectangle14.jpg" alt=""></div>
+    <p class="fin__say serif">YES, I<br>LOVE<br>YOU</p>
+  </section>
+
+  <div class="agency-wrap"><div class="agency">Bijou · invitation agency</div></div>
+</div>
+<script>
+document.querySelectorAll('.opt[data-group]').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.opt[data-group="'+b.dataset.group+'"]').forEach(function(x){x.classList.remove('on')});b.classList.add('on')})});
+document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){c.classList.toggle('on')})});
+</script>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){return;}
+  root.classList.add('motion');
+  function chars(el,cls,base){
+    var text=el.textContent; el.textContent='';
+    var i=0;
+    text.split('').forEach(function(c){
+      var s=document.createElement('span'); s.className=cls; s.style.setProperty('--i',i++);
+      s.textContent=c===' '?' ':c; el.appendChild(s);
+    });
+  }
+  function q(s){return document.querySelector(s)}
+  function qa(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+  function add(list,cls,extra){list.forEach(function(el){if(el){el.classList.add(cls); if(extra) extra(el);}})}
+  // letters
+  qa('.hero__lo p').forEach(function(p){chars(p,'ch')});
+  qa('.loc__title,.tm__title').forEach(function(h){chars(h,'ch')});
+  var names=q('.hero__names');
+  if(names){
+    names.classList.add('names');
+    qa('.hero__names p:not(.amp)').forEach(function(p){
+      var text=p.textContent; p.textContent=''; var i=0;
+      text.split('').forEach(function(c){var s=document.createElement('span'); s.className='nc'; s.style.setProperty('--i',i++); s.textContent=c===' '?' ':c; p.appendChild(s);});
+    });
+    var amp=q('.hero__names .amp'); if(amp){amp.classList.add('amp');}
+  }
+  // date digits roll
+  var dn=q('.date__n');
+  if(dn){
+    var html=dn.innerHTML; var i=0;
+    dn.innerHTML=html.replace(/(\d)/g,function(d){return '<span class="dg"><i style="--i:'+(i++)+'">'+d+'</i></span>'});
+  }
+  // final lines
+  var say=q('.fin__say');
+  if(say){
+    var lines=say.innerHTML.split(/<br\s*\/?>/i); say.innerHTML='';
+    lines.forEach(function(l,k){var s=document.createElement('span'); s.className='ln'; s.innerHTML='<i style="--i:'+k+'">'+l.trim()+'</i>'; say.appendChild(s);});
+  }
+  // mark elements for reveal
+  add(qa('.loc__photo,.hero__bg,.fin__photo'),'iris');
+  add(qa('.dear__who,.intro__row,.date__s,.loc__place,.loc__block .row,.rsvp__head .row,.rsvp__head .cap,.music__quote,.fin__meta,.cap'),'rise');
+  add(qa('.tm__line'),'draw');
+  add(qa('.loc__block .row'),'rise');
+  var swatch=q('.dress__sw'); if(swatch){qa('.dress__sw img').forEach(function(im,k){im.style.setProperty('--i',k)});}
+  qa('.tm__item').forEach(function(it,k){it.style.setProperty('--d',(k*120)+'ms');});
+  qa('.chip').forEach(function(c,k){c.style.setProperty('--i',k%6)});
+  qa('.opt').forEach(function(o,k){o.style.setProperty('--i',k)});
+  qa('.music__bar b').forEach(function(b){});
+  // reveal on view: observe whole blocks (a clipped or zero-width element never reports as visible), then wake their parts
+  var PARTS='.hero,.hero__bg,.hero__lo,.names,.date,.date__n,.date__s,.intro__row,.dear__who,.cap,.loc__title,.loc__block,.loc__block .row,.loc__photo,.loc__place,.btn--ghost,.music,.music__quote,.tm__title,.tm__item,.tm__line,.dress,.dress__d,.dress__label,.dress__body,.dress__sw,.dress__sw img,.gift__block,.rsvp__head,.rsvp__head .row,.rsvp__head .cap,.rsvp__form,.q,.chip,.opt,.field,.btn--send,.fin,.fin__meta,.fin__photo,.fin__say,.agency,.rise';
+  qa('.pad p,.pad h2,.pad h3,.pad h4,.hero p,.loc p,.tm p,.dress p,.gift p,.rsvp p,.fin p,.music p,.agency-wrap p,.intro p').forEach(function(el){
+    if(el.closest('.hero__lo,.names,.loc__title,.tm__title,.fin__say,.date__n,.dg,.tm__what,.tm__time,.rsvp__form,.dress__d,.ch,.ln,.gift__block')) return;
+    if(el.matches(PARTS)) return;
+    el.classList.add('rise');
+  });
+  function wake(block){
+    if(block.classList.contains('in')) return;
+    block.classList.add('in');
+    block.querySelectorAll(PARTS).forEach(function(el){el.classList.add('in');});
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ wake(e.target); io.unobserve(e.target); } });
+  },{threshold:0, rootMargin:'0px 0px -4% 0px'});
+  ['.hero','.pad','.loc','.music','.tm','.dress','.gift','.rsvp','.fin','.agency-wrap'].forEach(function(s){ qa(s).forEach(function(b){ io.observe(b); }); });
+  qa('.tm__item').forEach(function(it){ io.observe(it); });
+  qa('.tm__item').forEach(function(it){ it.querySelectorAll('.tm__time,.tm__what').forEach(function(x){x.classList.add('in-pre')}); });
+  qa('.tm__item').forEach(function(it){ var l=it.querySelector('.tm__line'); if(l) l.classList.add('draw'); });
+  // Fallback for viewers that do not report intersections: wake a block once it is on screen, checked on scroll and on a timer.
+  var pending=[];
+  ['.hero','.pad','.loc','.music','.tm','.dress','.gift','.rsvp','.fin','.agency-wrap','.tm__item'].forEach(function(s){ qa(s).forEach(function(b){ pending.push(b); }); });
+  function check(){
+    var vh=window.innerHeight||document.documentElement.clientHeight;
+    pending=pending.filter(function(b){
+      var r=b.getBoundingClientRect();
+      if(r.top < vh*0.94 && r.bottom > 0){ wake(b); return false; }
+      return true;
+    });
+    return pending.length;
+  }
+  window.addEventListener('scroll',check,{passive:true});
+  document.addEventListener('scroll',check,{passive:true,capture:true});
+  window.addEventListener('resize',check);
+  var iv=setInterval(function(){ if(check()===0) clearInterval(iv); },500);
+  setTimeout(check,200);
+  // hero plays immediately
+  setTimeout(function(){ var h=q('.hero'); if(h) wake(h); }, 150);
+  // play button: little pulse when toggled
+  var play=q('.music__play'); if(play){play.addEventListener('click',function(){play.classList.toggle('on')});}
+  // rsvp chips and radios keep their fill on click (already wired)
+})();
+</script>
+
+</body></html>
