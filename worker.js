@@ -22,6 +22,22 @@ async function englishFor(request, url, env) {
   return res.status < 400 ? target.toString() : null;
 }
 
+// What the visitor chose with the language switch. A click from one of our pages to the other
+// language is a choice: it is remembered in a cookie. Returns null when there is no choice yet.
+function langChoice(request, url) {
+  const isEn = /^\/en(\/|$)/.test(url.pathname);
+  const cookie = (request.headers.get('Cookie') || '').match(/(?:^|;\s*)bijou_lang=(uk|en)/);
+  let from = null;
+  try { from = new URL(request.headers.get('Referer') || ''); } catch (e) {}
+  const internal = from && from.origin === url.origin;
+  const fromEn = internal && /^\/en(\/|$)/.test(from.pathname);
+  if (internal && fromEn && !isEn) return { set: 'uk' };   // clicked UA on an English page
+  if (internal && !fromEn && isEn) return { set: 'en' };   // clicked EN on a Ukrainian page
+  if (cookie && cookie[1] === 'uk') return { keep: true };
+  if (internal && !isEn) return { keep: true };           // moving around the Ukrainian site
+  return null;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -30,10 +46,18 @@ export default {
     if ((request.method === 'GET' || request.method === 'HEAD') && MOVED[path]) {
       return Response.redirect(new URL(MOVED[path] + url.search, url.origin).toString(), 301);
     }
-    // Visitors outside Ukraine always get the English version of a page (when one exists).
+    // Outside Ukraine the English version opens by default; the UA/EN switch still works and is remembered.
     if (request.method === 'GET' || request.method === 'HEAD') {
-      const en = await englishFor(request, url, env);
-      if (en) return new Response(null, { status: 302, headers: { Location: en, 'Cache-Control': 'no-store', Vary: 'CF-IPCountry' } });
+      const choice = langChoice(request, url);
+      if (!choice) {
+        const en = await englishFor(request, url, env);
+        if (en) return new Response(null, { status: 302, headers: { Location: en, 'Cache-Control': 'no-store' } });
+      } else if (choice.set) {
+        const res = await env.ASSETS.fetch(request);
+        const out = new Response(res.body, res);
+        out.headers.append('Set-Cookie', `bijou_lang=${choice.set}; Path=/; Max-Age=31536000; SameSite=Lax; Secure`);
+        return out;
+      }
     }
     if (request.method !== 'POST' || url.pathname !== '/') {
       return env.ASSETS.fetch(request);
