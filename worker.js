@@ -1,7 +1,11 @@
 // Forwards form submissions (POST /) to a Telegram chat; serves static assets otherwise.
 // Secrets/vars (set in Cloudflare, never in the repo): TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID (optional),
 // RESEND_API_KEY, ORDER_EMAIL_TO, ORDER_EMAIL_FROM (optional; FROM must be a domain verified in Resend).
-const SKIP = new Set(['lang', 'viewport', 'order', 'bot-field']);
+// The fields of the order form, in the order they appear in the email. Nothing else is forwarded.
+const FIELDS = [
+  ['names', 'Імена'], ['contact', 'Контакт'], ['event', 'Подія'], ['date', 'Дата'], ['guests', 'Гостей'],
+  ['design', 'Дизайн'], ['paket', 'Пакет'], ['message', 'Повідомлення'], ['lang', 'Мова сайту'],
+];
 const MOVED = {
   '/shablon/love': '/shablon/noir/',
   '/en/shablon/love': '/en/shablon/noir/',
@@ -79,11 +83,21 @@ export default {
     if (request.method !== 'POST' || url.pathname !== '/') {
       return env.ASSETS.fetch(request);
     }
-    const form = await request.formData();
+    // Only real requests from our own order form get through; anything else is dropped quietly.
+    const origin = request.headers.get('Origin') || request.headers.get('Referer') || '';
+    if (!/^https:\/\/(www\.)?bijou-invitations\.com(\/|$)/.test(origin)) {
+      return new Response('forbidden', { status: 403 });
+    }
+    let form;
+    try { form = await request.formData(); } catch (e) { return new Response('bad request', { status: 400 }); }
+    if (String(form.get('bot-field') || '').trim()) return new Response('ok', { status: 200 });
+    const names = String(form.get('names') || '').trim();
+    const contact = String(form.get('contact') || '').trim();
+    if (names.length < 2 || contact.length < 3) return new Response('bad request', { status: 400 });
     const lines = ['Нова заявка з сайту'];
-    for (const [key, value] of form) {
-      if (SKIP.has(key) || !String(value).trim()) continue;
-      lines.push(`${key}: ${String(value).slice(0, 500)}`);
+    for (const [key, label] of FIELDS) {
+      const value = String(form.get(key) || '').trim();
+      if (value) lines.push(`${label}: ${value.slice(0, key === 'message' ? 1500 : 200)}`);
     }
     const text = lines.join('\n').slice(0, 4000);
     const sends = [];
