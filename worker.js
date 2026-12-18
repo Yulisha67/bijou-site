@@ -38,6 +38,18 @@ function langChoice(request, url) {
   return null;
 }
 
+const GONE = /^\/(en\/)?(shablon\/(cupid|fiesta|sage|olive)\/?(index\.html)?|demo\/?)$/;
+function canonicalRedirect(url) {
+  let host = url.hostname, path = url.pathname, changed = false;
+  if (host === 'bijou-invitations.com') { host = 'www.bijou-invitations.com'; changed = true; }
+  const gone = path.match(GONE);
+  if (gone) { path = (gone[1] ? '/en' : '') + '/katalog/'; changed = true; }
+  else if (/\/index\.html$/.test(path)) { path = path.replace(/index\.html$/, ''); changed = true; }
+  if (!changed) return null;
+  if (host !== url.hostname && host.endsWith('bijou-invitations.com') === false) return null;
+  return 'https://' + host + path + url.search;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -45,6 +57,11 @@ export default {
     const path = url.pathname.replace(/\/$/, '');
     if ((request.method === 'GET' || request.method === 'HEAD') && MOVED[path]) {
       return Response.redirect(new URL(MOVED[path] + url.search, url.origin).toString(), 301);
+    }
+    // One address for Google: everything moves to www, old template pages go to the catalogue.
+    if (request.method === 'GET' || request.method === 'HEAD') {
+      const moved = canonicalRedirect(url);
+      if (moved) return Response.redirect(moved, 301);
     }
     // Outside Ukraine the English version opens by default; the UA/EN switch still works and is remembered.
     if (request.method === 'GET' || request.method === 'HEAD') {
