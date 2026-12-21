@@ -90,3 +90,7 @@ html .pl__btn:hover{background:#6d4e57;border-color:#6d4e57}
   html .pl__name{font-size:36px}
   html .pl__price{font-size:46px}
 }
+
+/* кнопка на сторінку «Вартість» під блоком цін на головній */
+#price .price__more{display:flex;justify-content:center;margin-top:44px}
+@media (width<=600px){#price .price__more{margin-top:32px}#price .price__more .btn{width:100%;max-width:360px;justify-content:center}}
