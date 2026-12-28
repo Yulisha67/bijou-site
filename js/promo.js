@@ -1,6 +1,6 @@
-// New Year offer: 10% off all services until New Year's Day inclusive (hidden from 2 January 2027, Kyiv time)
+// New Year offer: 10% off all services until New Year's Day inclusive (hidden from 1 January 2027, Kyiv time)
 (function () {
-  var END = Date.parse('2027-01-02T00:00:00+02:00');
+  var END = Date.parse('2027-01-01T00:00:00+02:00');
   if (Date.now() >= END) return;
   var hdr = document.querySelector('.hdr');
   if (!hdr || document.querySelector('.promo-ny')) return;
@@ -21,13 +21,13 @@
     '@media (max-width:560px){.promo-ny{gap:4px 10px;font-size:12px;padding:8px 12px}}';
   css.textContent +=
     '.promo-old{display:block;font-size:.5em;line-height:1.1;font-weight:400;opacity:.55;text-decoration:line-through;text-decoration-thickness:1px;letter-spacing:.02em;white-space:nowrap}' +
-    '.ex__pr .promo-old,.tp2__price .promo-old{display:inline;font-size:.8em;margin-right:.4em}';
+    '.tp2__price .promo-old{display:inline;font-size:.8em;margin-right:.4em}';
   document.head.appendChild(css);
   hdr.parentNode.insertBefore(bar, hdr);
 
   // every price list: old price struck through, new price 10% lower
   var fmt = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); };
-  document.querySelectorAll('.card__price, .pl__price, .ex__pr, .tp2__price b').forEach(function (el) {
+  document.querySelectorAll('.card__price, .pl__price, .tp2__price b').forEach(function (el) {
     if (el.querySelector('.promo-old')) return;
     var old = el.textContent.replace(/\s+/g, ' ').trim();
     var m = old.match(/\d[\d\s\u00a0]*\d|\d/);
