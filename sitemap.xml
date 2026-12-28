@@ -43,6 +43,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bijou-invitations.com/shablon/khmarynka/"/>
   </url>
   <url>
+    <loc>https://www.bijou-invitations.com/en/shablon/noel/</loc>
+    <lastmod>2026-11-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.bijou-invitations.com/shablon/noel/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bijou-invitations.com/en/shablon/noel/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bijou-invitations.com/shablon/noel/"/>
+  </url>
+  <url>
     <loc>https://www.bijou-invitations.com/en/shablon/noir/</loc>
     <lastmod>2026-11-16</lastmod>
     <xhtml:link rel="alternate" hreflang="uk" href="https://www.bijou-invitations.com/shablon/noir/"/>
@@ -167,6 +174,13 @@
     <xhtml:link rel="alternate" hreflang="uk" href="https://www.bijou-invitations.com/shablon/khmarynka/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.bijou-invitations.com/en/shablon/khmarynka/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bijou-invitations.com/shablon/khmarynka/"/>
+  </url>
+  <url>
+    <loc>https://www.bijou-invitations.com/shablon/noel/</loc>
+    <lastmod>2026-11-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.bijou-invitations.com/shablon/noel/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bijou-invitations.com/en/shablon/noel/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bijou-invitations.com/shablon/noel/"/>
   </url>
   <url>
     <loc>https://www.bijou-invitations.com/shablon/noir/</loc>
