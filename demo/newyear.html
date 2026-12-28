@@ -248,7 +248,7 @@ function via(k){var e=encodeURIComponent(MSG),no=document.getElementById('s_note
 (function(){var sec=document.getElementById('s1'),btn=document.getElementById('flap'),busy=false;
 btn.addEventListener('click',function(){if(busy)return;busy=true;
   var scr=sec.querySelector('.scr'),r=sec.getBoundingClientRect(),k=r.width/390;
-  var o=document.createElement('div');o.className='env-o';o.style.top=Math.max(0,r.top)+'px';o.style.width=r.width+'px';o.style.height=Math.min(r.height,innerHeight)+'px';
+  var o=document.createElement('div');o.className='env-o';o.style.top=Math.max(0,r.top)+'px';o.style.left=r.left+'px';o.style.width=r.width+'px';o.style.height=Math.min(r.height,innerHeight)+'px';
   var st=document.createElement('div');st.className='stage';st.style.transform='scale('+k+')';if(r.top<0)st.style.top=r.top/k*k+'px';o.appendChild(st);
   function clone(){return scr.cloneNode(true);}
   var body=document.createElement('div');body.className='lay body';body.appendChild(clone());st.appendChild(body);  /* нижня частина */
