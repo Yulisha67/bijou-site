@@ -135,7 +135,23 @@ button{font:inherit;cursor:pointer}
 <div class="g2"><button class="sbtn" style="background:transparent;border:.72px solid #9B1C24;color:#9B1C24" onclick="via('tg')">Telegram</button><button class="sbtn" style="background:transparent;border:.72px solid #9B1C24;color:#9B1C24" onclick="via('wa')">WhatsApp</button>
 <button class="sbtn" style="background:#9B1C24;color:#F5EDE3" onclick="via('mail')">Пошта</button><button class="sbtn" style="background:transparent;border:.72px solid #9B1C24;color:#9B1C24" onclick="via('copy')">Копіювати</button></div>
 <div id="s_note"></div><button class="close" onclick="document.getElementById('sheet').classList.remove('show')">закрити</button></div></div>
-<script>
+<style>.cell{height:calc(844px * var(--z,1))!important}.scr{height:844px!important}</style><script>
+/* Екрани зроблені 390×693 (9:16); подовжуємо їх до висоти телефона 844: фон на всю висоту,
+   прикраси біля верху лишаються вгорі, біля низу – внизу, решта стає по центру. */
+(function(){var H=844,S=693.333,D=(H-S)/2;
+document.querySelectorAll('.scr').forEach(function(scr){
+  var z=scr.getBoundingClientRect().width/390||1, top0=scr.getBoundingClientRect().top;
+  [].slice.call(scr.children).forEach(function(c){
+    if(c.classList.contains('bg'))return;
+    var r=c.getBoundingClientRect(), t=(r.top-top0)/z, b=(r.bottom-top0)/z, h=r.height/z, s=D;
+    if(h>480) s=D;
+    else if(c.classList.contains('tx')) s=c.classList.contains('top')?0:D;
+    else if(t<40) s=0;
+    else if(b>S-30) s=2*D;
+    if(s) c.style.marginTop=s+'px';
+  });
+});})();
+</script><script>
 (function(){
  var root=document.documentElement;
  function fit(){var w=Math.min(window.innerWidth,480);root.style.setProperty('--z',(w/390).toFixed(5));root.style.setProperty('--cw',w+'px');}
