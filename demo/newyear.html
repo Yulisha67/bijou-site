@@ -149,6 +149,7 @@ document.querySelectorAll('.scr').forEach(function(scr){
     else if(t<40) s=0;
     else if(b>S-30) s=2*D;
     if(scr.parentNode.id==='s5'){ s = t<200 && c.classList.contains('tx') ? 30 : (t<400 ? 92 : 140); }
+    if(scr.parentNode.id==='s8' && c.classList.contains('tx') && t>560) s=2*D-6;
     if(s) c.style.marginTop=s+'px';
   });
 });})();
