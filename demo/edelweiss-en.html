@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, follow"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>New Year dinner, invitation</title>
+<style>
+@font-face {font-family: 'Lora';font-style: normal;font-display: swap;font-weight: 400;src:url(edelweiss-files/files/lora-cyrillic-400-normal.woff2) format('woff2');unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;}
+@font-face {font-family: 'Lora';font-style: normal;font-display: swap;font-weight: 400;src:url(edelweiss-files/files/lora-latin-ext-400-normal.woff2) format('woff2');unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face {font-family: 'Lora';font-style: normal;font-display: swap;font-weight: 400;src:url(edelweiss-files/files/lora-latin-400-normal.woff2) format('woff2');unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face {font-family: 'Lora';font-style: italic;font-display: swap;font-weight: 400;src:url(edelweiss-files/files/lora-cyrillic-400-italic.woff2) format('woff2');unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;}
+@font-face {font-family: 'Lora';font-style: italic;font-display: swap;font-weight: 400;src:url(edelweiss-files/files/lora-latin-ext-400-italic.woff2) format('woff2');unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face {font-family: 'Lora';font-style: italic;font-display: swap;font-weight: 400;src:url(edelweiss-files/files/lora-latin-400-italic.woff2) format('woff2');unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face {font-family: 'Lora';font-style: normal;font-display: swap;font-weight: 600;src:url(edelweiss-files/files/lora-cyrillic-600-normal.woff2) format('woff2');unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;}
+@font-face {font-family: 'Lora';font-style: normal;font-display: swap;font-weight: 600;src:url(edelweiss-files/files/lora-latin-ext-600-normal.woff2) format('woff2');unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face {font-family: 'Lora';font-style: normal;font-display: swap;font-weight: 600;src:url(edelweiss-files/files/lora-latin-600-normal.woff2) format('woff2');unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face {font-family:'Miama';font-weight:400;font-display:swap;src:url(edelweiss-files/files/miama.woff2) format('woff2');}
+
+:root{--k:calc(min(100vw,430px) / 402);--cream:#f2ebdd;--paper:#fbf7ef;--red:#8c1d1d;--deep:#7a1712;--olive:#4f5b33;--moss:#4a5236;--forest:#363b27;--gold:#c9a24a;--ink:#2a2420;--H:'Miama',cursive;--T:'Lora',serif;--ease:cubic-bezier(.2,.75,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#23261a;font-family:var(--T);color:var(--ink);-webkit-font-smoothing:antialiased}
+.inv{width:min(100vw,430px);margin:0 auto;overflow:hidden}
+.scr{position:relative;min-height:calc(874*var(--k));padding:calc(96*var(--k)) calc(24*var(--k));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.scr>*{position:relative;z-index:3}
+img{display:block;max-width:none;user-select:none}
+/* type scale: one script headline per screen, eyebrow, body, meta */
+.h1{font-family:var(--H);font-weight:400;font-size:calc(50*var(--k));line-height:1.2}
+.eyebrow{font-weight:600;font-size:calc(13*var(--k));line-height:1.5;letter-spacing:.2em;text-transform:uppercase}
+.body{font-style:italic;font-size:calc(17*var(--k));line-height:1.55}
+.meta{font-size:calc(14*var(--k));line-height:1.5}
+.cream{background:var(--cream) url(edelweiss-files/a/grain.webp) 0 0/calc(240*var(--k))}
+.green{background:var(--forest) url(edelweiss-files/a/green.webp) center/cover;color:var(--cream)}
+.m8{margin-top:calc(8*var(--k))}.m12{margin-top:calc(12*var(--k))}.m16{margin-top:calc(16*var(--k))}.m24{margin-top:calc(24*var(--k))}.m32{margin-top:calc(32*var(--k))}.m48{margin-top:calc(48*var(--k))}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:calc(44*var(--k));padding:0 calc(28*var(--k));border:1px solid currentColor;border-radius:99px;color:inherit;text-decoration:none;font:600 calc(12*var(--k))/1 var(--T);letter-spacing:.16em;text-transform:uppercase;background:transparent;overflow:hidden;position:relative}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:35%;left:-50%;background:linear-gradient(100deg,transparent,rgba(201,162,74,.35),transparent);animation:shine 3.6s ease-in-out infinite 1.5s}
+@keyframes shine{0%,55%{left:-50%}100%{left:130%}}
+
+/* 1 cover: emerald night, gold arch, fir branches */
+#s1{background:#4a5236 url(edelweiss-files/files/p1.webp) center/cover;color:var(--cream)}
+#s1 .deco{position:absolute;z-index:1;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;animation:glow 4.5s ease-in-out infinite}
+@keyframes glow{50%{filter:brightness(1.14)}}
+.hang{position:absolute!important;z-index:2!important;top:0;left:calc(var(--x)*var(--k));width:1px;height:calc(var(--l)*var(--k));background:linear-gradient(rgba(201,162,74,.25),rgba(201,162,74,.9));transform-origin:50% 0;animation:swing var(--t) ease-in-out infinite alternate,drop 1.6s var(--ease) both}
+.hang img{position:absolute;bottom:0;left:50%;height:calc(var(--s)*var(--k));transform:translate(-50%,70%)}
+@keyframes swing{from{rotate:-2.6deg}to{rotate:2.6deg}}
+@keyframes drop{from{translate:0 -100%}to{translate:0 0}}
+.arch{position:relative;width:calc(330*var(--k));height:calc(560*var(--k));display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:calc(40*var(--k));}
+#s1 .eyebrow{color:#c9a24a;font-size:calc(12*var(--k))}
+#s1 .body{font-size:calc(17*var(--k))}
+#s1 .h1{font-size:calc(49*var(--k));line-height:1.3;width:calc(280*var(--k))}
+#s1 .rule{background:transparent}
+#s1 .h1>span{display:block;width:max-content;margin:0 auto;translate:calc(-22*var(--k)) 0}
+#s1 .h1>span+span{translate:calc(30*var(--k)) 0}
+.rule{width:calc(96*var(--k));height:1px;background:var(--gold)}
+.date{font-size:calc(13*var(--k));font-weight:600;letter-spacing:.14em;font-variant-numeric:lining-nums}
+.down{color:#e7cd85}.down span{display:inline-block;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{translate:0 calc(6*var(--k))}}
+.firs{position:absolute!important;z-index:2!important;left:0;bottom:0;width:100%;height:calc(300*var(--k));pointer-events:none}
+.firs g{animation:sway 6s ease-in-out infinite alternate}
+.firs g.l{transform-origin:0 100%}.firs g.r{transform-origin:100% 100%;animation-delay:-3s}
+.lamp{position:absolute!important;z-index:1!important;left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:calc(var(--s)*var(--k));height:calc(var(--s)*var(--k));border-radius:50%;background:radial-gradient(closest-side,rgba(255,216,140,.75),rgba(255,190,90,.2) 45%,transparent);animation:twinkle var(--t) ease-in-out infinite;animation-delay:var(--d)}
+
+/* 2 dinner */
+.bow{width:calc(144*var(--k));filter:drop-shadow(0 0 .5px var(--olive)) drop-shadow(0 0 .5px var(--olive));animation:sway 5s ease-in-out infinite alternate;transform-origin:50% 12%}
+@keyframes sway{from{rotate:-3deg}to{rotate:3deg}}
+.table{position:relative;width:calc(370*var(--k))}
+.table img{width:100%;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{translate:0 calc(-8*var(--k))}}
+.flame{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:calc(var(--s,22)*var(--k));height:calc(var(--s,22)*1.3*var(--k));translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,196,70,.85),rgba(255,160,40,.35) 45%,transparent);mix-blend-mode:multiply;animation:flick 1.3s steps(6) infinite alternate;animation-delay:var(--d,0s)}
+@keyframes flick{0%{opacity:.55;scale:.85}35%{opacity:1;scale:1.12}60%{opacity:.7;scale:.95}100%{opacity:.95;scale:1.05}}
+.flare{animation:float 6s ease-in-out infinite}
+.h-two{margin-top:calc(32*var(--k))!important;margin-bottom:calc(12*var(--k))}
+.h-two>span{display:block}
+.h-two>span:first-child{color:var(--olive);margin-right:calc(40*var(--k))}
+.h-two>span+span{color:var(--red);margin-left:calc(72*var(--k))}
+.when{display:flex;align-items:stretch;justify-content:center;gap:calc(16*var(--k));color:var(--red)}
+.when>div{flex:1;font-size:calc(12*var(--k));letter-spacing:.1em;white-space:nowrap}
+.when>div:first-child{text-align:right}.when>div:last-child{text-align:left}
+.when i{width:1px;background:var(--red)}
+
+/* 3 countdown */
+#s3{color:var(--red)}
+.drinks{position:relative;width:calc(336*var(--k))}
+.drinks img{width:100%}
+@keyframes clink{0%,70%,100%{rotate:0deg}76%{rotate:-2.5deg}82%{rotate:2.5deg}88%{rotate:-1deg}}
+.bub{position:absolute;width:calc(var(--s)*var(--k));aspect-ratio:1;border:1px solid var(--red);border-radius:50%;left:calc(var(--x)*1%);top:52%;opacity:0;animation:rise 2.6s ease-out infinite var(--d)}
+@keyframes rise{0%{opacity:0;translate:0 0}25%{opacity:.9}100%{opacity:0;translate:calc(var(--dx)*var(--k)) calc(-90*var(--k))}}
+.timer{display:grid;grid-template-columns:repeat(4,calc(86*var(--k)));justify-content:center;column-gap:calc(4*var(--k));align-items:start}
+.timer>div{display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;animation:swing var(--t) ease-in-out infinite alternate}
+.timer>div::before{content:"";width:1px;height:calc(var(--l)*var(--k));background:var(--red);opacity:.55}
+.ball{position:relative;display:block;width:calc(86*var(--k));margin-top:calc(-2*var(--k))}
+.ball img{width:100%;filter:drop-shadow(0 6px 9px rgba(60,35,15,.22))}
+.ball em{position:absolute;left:0;right:0;top:59%;translate:0 -50%;font-style:normal}
+.timer b{display:block;font-weight:400;font-size:calc(25*var(--k));line-height:1.05;font-variant-numeric:lining-nums tabular-nums}
+.timer small{display:block;font-size:calc(8*var(--k));letter-spacing:.06em;text-transform:uppercase}
+.timer b.tick{animation:tick .5s var(--ease)}
+@keyframes tick{from{translate:0 -.2em;opacity:.3}}
+.ticket{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:calc(20*var(--k))}
+.ticket .body{margin-top:0!important;text-align:left}
+.ticket .btn{margin-top:calc(16*var(--k))!important}
+.ticket>:not(.cal){text-align:left}
+.cal{position:relative;flex:none;width:calc(132*var(--k))}
+.cal img{width:100%}
+.cal span{position:absolute;left:4%;right:14%;top:37%;translate:0 -50%;font:600 calc(9*var(--k))/1 var(--T);letter-spacing:.16em;text-transform:uppercase}
+.cal b{position:absolute;left:4%;right:14%;top:62%;translate:0 -50%;font-weight:400;font-size:calc(42*var(--k));line-height:1;font-variant-numeric:lining-nums}
+
+/* 4 place */
+.stamp{width:calc(330*var(--k));min-height:calc(590*var(--k));display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--cream)}
+.stamp .edge{position:absolute;z-index:0;left:calc(-30*var(--k));top:calc(-30*var(--k));width:calc(390*var(--k));height:calc(656*var(--k))}
+.stamp .fill{position:absolute;z-index:1;inset:calc(16*var(--k));background:#3c5134}
+.stamp>:not(.edge):not(.fill){position:relative;z-index:2}
+.stamp .h1{font-size:calc(35*var(--k));white-space:nowrap}
+.spark{color:var(--gold);font-size:calc(20*var(--k));animation:spin 8s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.house{width:calc(210*var(--k));animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{50%{filter:drop-shadow(0 0 7px rgba(255,214,130,.65))}}
+
+/* 5 programme */
+#s5{background:#7a1712;color:var(--cream)}
+#s5::before{content:"";position:absolute;z-index:0;inset:-90px;background:repeating-linear-gradient(145deg,#7a1712 0 calc(34*var(--k)),#b0485a calc(34*var(--k)) calc(68*var(--k)));animation:flow 5s linear infinite}
+@keyframes flow{to{translate:calc(39*var(--k)) calc(55.7*var(--k))}}
+.gl{position:absolute!important;z-index:2!important;left:calc(var(--x)*1%);top:calc(var(--y)*1%);color:#f1d58c;font-size:calc(var(--s)*var(--k));animation:twinkle 2.2s ease-in-out infinite var(--d)}
+.prog{display:flex;align-items:center;justify-content:center;width:100%}
+.nut{width:calc(162*var(--k));margin-right:calc(-6*var(--k));z-index:2;position:relative;animation:march 2.8s cubic-bezier(.45,0,.55,1) infinite alternate;will-change:transform;backface-visibility:hidden;transform-origin:50% 100%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
+@keyframes march{from{transform:rotate(-1.8deg)}to{transform:rotate(1.8deg)}}
+.list{position:relative;width:calc(198*var(--k));background:var(--cream);color:var(--ink);padding:calc(48*var(--k)) calc(16*var(--k)) calc(32*var(--k));box-shadow:0 10px 26px rgba(0,0,0,.28)}
+.list .pin{position:absolute;filter:brightness(0) invert(.93) drop-shadow(0 1px 2px rgba(0,0,0,.35));top:calc(-30*var(--k));left:50%;width:calc(92*var(--k));translate:-50% 0;animation:sway 4.5s ease-in-out infinite alternate}
+.list li{list-style:none}
+.list li>b,.list li>p{animation:turn 8s ease-in-out infinite;animation-delay:var(--w)}
+@keyframes turn{0%,30%,100%{scale:1;text-shadow:0 0 0 transparent}8%,18%{scale:1.14;text-shadow:0 0 14px rgba(201,162,74,.75)}}
+.list li b{display:block;font-weight:400;font-size:calc(32*var(--k));line-height:1.15;color:var(--red);font-variant-numeric:lining-nums}
+.list li+li::before{content:"✷";display:block;color:var(--red);font-size:calc(11*var(--k));margin:calc(12*var(--k)) 0;animation:twinkle 2s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.3;scale:.7}}
+
+/* 6 dress code: sketched evening accessories, same hand as the champagne */
+#s6{color:var(--ink)}
+#s6 .h1{font-size:calc(58*var(--k));color:var(--red);margin-bottom:calc(30*var(--k))}
+#s6 .eyebrow{color:var(--olive)}
+.look{width:calc(344*var(--k))}
+.tones{display:flex;gap:calc(14*var(--k))}
+.tones i{width:calc(18*var(--k));height:calc(18*var(--k));border-radius:50%;background:var(--c);box-shadow:0 0 0 1px rgba(140,29,29,.35)}
+
+/* 7 wishes */
+.candles{position:relative;width:calc(208*var(--k))}
+.candles>img{width:100%}
+.twin{position:absolute!important;height:calc(52*var(--k));animation:twinkle 2.4s ease-in-out infinite}
+.tag{width:calc(264*var(--k));background:var(--moss);color:var(--cream);text-align:left;padding:calc(20*var(--k)) calc(24*var(--k)) calc(22*var(--k));border-radius:calc(8*var(--k)) calc(48*var(--k)) calc(48*var(--k)) calc(8*var(--k));box-shadow:0 8px 18px rgba(60,40,20,.25);transform-origin:90% 50%;animation:tag 5s ease-in-out infinite alternate}
+@keyframes tag{from{rotate:-3deg}to{rotate:1deg}}
+.tag::before{content:"";position:absolute;right:calc(22*var(--k));top:50%;width:calc(16*var(--k));height:calc(16*var(--k));translate:0 -50%;border-radius:50%;background:var(--cream)}
+.tag::after{content:"";position:absolute;right:calc(-52*var(--k));top:calc(50% - 14*var(--k));width:calc(82*var(--k));height:calc(16*var(--k));border-bottom:1.5px solid var(--gold);border-radius:0 0 60% 50%}
+.tag .eyebrow{color:var(--gold);font-size:calc(11*var(--k))}
+.tag a{color:inherit;text-decoration:none}
+
+/* 8 rsvp: calm, no animation, above the snow */
+#s8{z-index:22;background:var(--moss) url(edelweiss-files/a/green.webp) center/cover;background-blend-mode:soft-light;padding:calc(96*var(--k)) calc(24*var(--k))}
+#s8>.corner{position:absolute;z-index:1;width:calc(84*var(--k))}
+.card{width:100%;background:var(--cream) url(edelweiss-files/a/grain.webp) 0 0/calc(400*var(--k));border-radius:calc(14*var(--k));padding:calc(48*var(--k)) calc(24*var(--k));box-shadow:inset 0 0 0 calc(7*var(--k)) var(--cream),inset 0 0 0 calc(8*var(--k)) #d9bf80,0 12px 30px rgba(0,0,0,.3)}
+.card .h1{color:var(--red);font-size:calc(40*var(--k))}
+.card>.body{font-size:calc(15*var(--k))}
+form{display:flex;flex-direction:column;gap:calc(32*var(--k));margin-top:calc(48*var(--k));text-align:left}
+.f>.eyebrow{display:block;color:var(--olive);font-size:calc(11*var(--k));letter-spacing:.14em;margin-bottom:calc(12*var(--k))}
+.inp{width:100%;height:calc(48*var(--k));border:1px solid #cdbd9c;border-radius:calc(8*var(--k));background:var(--paper);padding:0 calc(14*var(--k));font:400 max(16px,calc(15*var(--k))) var(--T);color:var(--ink);outline:none}
+.inp:focus{border-color:var(--red)}
+textarea.inp{height:calc(96*var(--k));padding:calc(12*var(--k)) calc(14*var(--k));resize:none;line-height:1.45}
+.row{display:flex;flex-wrap:wrap;gap:calc(12*var(--k));align-items:center}
+.pill,.chip,.circ{min-height:calc(44*var(--k));border:1px solid var(--red);border-radius:99px;background:transparent;color:var(--red);font:400 calc(14*var(--k)) var(--T);cursor:pointer;padding:0 calc(18*var(--k))}
+.row .pill{flex:1 1 100%;font-style:italic;font-size:calc(16*var(--k))}
+.chip{flex:1 1 40%;border-color:var(--moss);color:var(--moss)}
+.circ{width:calc(44*var(--k));height:calc(44*var(--k));padding:0;font-size:calc(20*var(--k))}
+.qty{min-width:calc(32*var(--k));text-align:center;font-size:calc(30*var(--k));color:var(--red);font-variant-numeric:lining-nums}
+.pill.sel,.chip.sel{background:var(--red);border-color:var(--red);color:var(--cream)}
+.send{min-height:calc(52*var(--k));border:0;border-radius:99px;background:var(--red);color:var(--cream);font:600 calc(12*var(--k)) var(--T);letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.card .note{margin-top:calc(16*var(--k));color:#6b5e4e;font-size:calc(12*var(--k));font-style:italic}
+.card .bye{margin-top:calc(32*var(--k));color:var(--olive);font-size:calc(34*var(--k))}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(calc(26*var(--k)));transition:opacity .9s var(--ease) var(--d,0s),transform 1s var(--ease) var(--d,0s)}
+.in .rv{opacity:1;transform:none}
+.split{clip-path:inset(-80% 100% -80% -30%);transition:clip-path 1.8s cubic-bezier(.45,.1,.35,1) .2s}
+.in .split{clip-path:inset(-80% -30% -80% -30%)}
+.ch{display:inline-block;opacity:0;transform:translateY(.35em) rotate(6deg);transition:opacity .5s var(--ease),transform .6s var(--ease);transition-delay:calc(.2s + var(--i)*.045s)}
+.in .ch{opacity:1;transform:none}
+#snow,#prog{position:fixed;left:50%;transform:translateX(-50%);width:min(100vw,430px);pointer-events:none}
+#snow{top:0;height:100vh;z-index:20}
+#prog{top:0;height:3px;z-index:30}#prog i{display:block;height:100%;background:var(--gold);transform-origin:left;transform:scaleX(0)}
+.boom{position:absolute!important;inset:0;width:100%;height:100%;pointer-events:none;z-index:6!important}
+.strip{position:relative;z-index:22;display:block;background:#f8f6f0;color:#262626;text-align:center;font-family:var(--T);font-weight:600;font-size:10px;line-height:16px;letter-spacing:2px;text-transform:uppercase;padding:16px 24px;text-decoration:none}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .rv,.ch{opacity:1!important;transform:none!important}
+ #snow,#prog,.boom,.bub{display:none}
+ .split{clip-path:none!important}
+}
+</style></head><body>
+
+<canvas id="snow" aria-hidden="true"></canvas><div id="prog" aria-hidden="true"><i></i></div>
+<main class="inv">
+<section class="scr" id="s1">
+ <img class="deco" src="edelweiss-files/files/d1.webp" alt="">
+ <p class="eyebrow rv" style="--d:.15s">Sofia &amp; Mark</p>
+ <p class="body m12 rv" style="--d:0.24s">invite you to</p>
+ <h1 class="h1 m32 rv"><span>a New Year</span><span>party</span></h1>
+ <i class="rule m32 rv" style="--d:0.45s"></i>
+ <p class="date m32 rv" style="--d:0.51s">31.12.2026 · 19:00</p>
+ <p class="meta down m12 rv" style="--d:0.6s"><span>scroll down ↓</span></p>
+</section>
+
+<section class="scr cream" id="s2">
+ <div class="rv"><img class="bow" src="edelweiss-files/a/bow.webp" alt=""></div>
+ <p class="eyebrow m16 rv" style="--d:.15s;color:var(--red)">join us for our</p>
+ <h2 class="h1 h-two m12 rv"><span>Festive</span><span>dinner</span></h2>
+ <div class="table m24 rv" style="--d:0.35s"><img src="edelweiss-files/a/table.webp" alt="Festive table with candles and a cake"><span class="flare"><i class="flame" aria-hidden="true" style="--x:31.6;--y:5;--s:24;--d:-0.00s"></i><i class="flame" aria-hidden="true" style="--x:47.6;--y:5;--s:24;--d:-0.37s"></i></span></div>
+ <div class="when eyebrow m32 rv" style="--d:0.5s"><div>December 31<br>at 7 pm</div><i></i><div>Kärntner Ring 12<br>Vienna</div></div>
+</section>
+
+<section class="scr cream" id="s3">
+ <h2 class="h1 rv">Until the party</h2>
+ <div class="drinks m32 rv" style="--d:0.2s"><img src="edelweiss-files/a/drinks.webp" alt="Champagne, glasses and a clock"></div>
+ <p class="eyebrow m48 rv" style="--d:.3s;color:#6b5e4e">time left</p>
+ <div class="timer m16 rv" style="--d:0.4s"><div style="--l:24;--t:3.4s"><span class="ball"><img src="edelweiss-files/a/ball1.webp" alt=""><em><b data-u="d">00</b><small>days</small></em></span></div><div style="--l:24;--t:4.1s"><span class="ball"><img src="edelweiss-files/a/ball2.webp" alt=""><em><b data-u="h">00</b><small>hours</small></em></span></div><div style="--l:24;--t:3.7s"><span class="ball"><img src="edelweiss-files/a/ball3.webp" alt=""><em><b data-u="m">00</b><small>minutes</small></em></span></div><div style="--l:24;--t:3.1s"><span class="ball"><img src="edelweiss-files/a/ball4.webp" alt=""><em><b data-u="s">00</b><small>seconds</small></em></span></div></div>
+ <div class="ticket m48 rv" style="--d:0.55s"><div class="cal"><img src="edelweiss-files/a/cal.webp" alt=""><span>December</span><b>31</b></div><div><p class="body m16" style="color:var(--ink)">Thursday<br>starts at 7 pm</p><a class="btn m12" id="cal" href="#">+ calendar</a></div></div>
+</section>
+
+<section class="scr green" id="s4">
+ <div class="stamp rv"><img class="edge" src="edelweiss-files/a/stamp.svg" alt=""><i class="fill"></i>
+  <p class="eyebrow">the venue</p>
+  <h2 class="h1 m24 rv">Villa Edelweiss</h2>
+  <p class="spark m12" aria-hidden="true">✷</p>
+  <img class="house m16" src="edelweiss-files/a/house.webp" alt="Villa facade with garlands">
+  <p class="body m24">Kärntner Ring 12<br>Vienna</p>
+  <a class="btn m24" href="https://www.google.com/maps/search/?api=1&amp;query=K%C3%A4rntner+Ring+12+Wien" target="_blank" rel="noopener">open the map</a>
+ </div>
+</section>
+
+<section class="scr" id="s5"><i class="gl" aria-hidden="true" style="--x:9;--y:9;--s:18;--d:-0s">✦</i><i class="gl" aria-hidden="true" style="--x:84;--y:13;--s:26;--d:-0.7s">✦</i><i class="gl" aria-hidden="true" style="--x:16;--y:24;--s:12;--d:-1.3s">✦</i><i class="gl" aria-hidden="true" style="--x:90;--y:29;--s:14;--d:-0.3s">✦</i><i class="gl" aria-hidden="true" style="--x:7;--y:80;--s:22;--d:-1.7s">✦</i><i class="gl" aria-hidden="true" style="--x:80;--y:86;--s:18;--d:-0.9s">✦</i><i class="gl" aria-hidden="true" style="--x:48;--y:90;--s:12;--d:-1.5s">✦</i><i class="gl" aria-hidden="true" style="--x:62;--y:7;--s:10;--d:-0.5s">✦</i>
+ <h2 class="h1 rv">Programme</h2>
+ <div class="prog m48 rv" style="--d:0.25s"><img class="nut" src="edelweiss-files/a/nut.webp" alt="Nutcracker">
+  <ul class="list"><img class="pin" src="edelweiss-files/a/bow.webp" alt="">
+   <li class="rv" style="--d:.45s;--w:0s"><b>19:00</b><p class="body">guests arrive</p></li><li class="rv" style="--d:.65s;--w:2s"><b>21:00</b><p class="body">festive dinner</p></li><li class="rv" style="--d:.85s;--w:4s"><b>00:00</b><p class="body">midnight chimes</p></li><li class="rv" style="--d:1.05s;--w:6s"><b>01:00</b><p class="body">party programme</p></li>
+  </ul></div>
+</section>
+
+<section class="scr cream" id="s6">
+ <h2 class="h1 rv">Dress code</h2>
+ <p class="eyebrow m12 rv" style="--d:.3s">festive look</p>
+ <img class="look m32 rv" style="--d:.45s" src="edelweiss-files/a/dress.webp" alt="Evening dress, shoes, bow tie, clutch, earrings and lipstick">
+ <p class="body m32 rv" style="--d:.6s;max-width:calc(280*var(--k))">Evening dresses and suits with a little festive sparkle</p>
+ <div class="tones m24 rv" style="--d:.75s" role="img" aria-label="Palette: olive, red, gold, berry, cream"><i style="--c:#76804f"></i><i style="--c:#8c1d1d"></i><i style="--c:#c9a24a"></i><i style="--c:#b0485a"></i><i style="--c:#f7f1e4"></i></div>
+</section>
+
+<section class="scr cream" id="s7">
+ <div class="candles rv"><img src="edelweiss-files/a/candles.webp" alt="Candles with bows"><i class="flame" aria-hidden="true" style="--x:17.6;--y:13;--s:24;--d:-0.00s"></i><i class="flame" aria-hidden="true" style="--x:33.4;--y:32;--s:24;--d:-0.37s"></i><i class="flame" aria-hidden="true" style="--x:49;--y:2.5;--s:26;--d:-0.74s"></i><i class="flame" aria-hidden="true" style="--x:64;--y:29;--s:24;--d:-1.11s"></i><i class="flame" aria-hidden="true" style="--x:82.5;--y:19.5;--s:24;--d:-1.48s"></i></div>
+ <h2 class="h1 m32 rv" style="color:var(--red)">Wishes<img class="twin" src="edelweiss-files/a/star.webp" alt="" style="left:-30px;top:4px"><img class="twin" src="edelweiss-files/a/star.webp" alt="" style="right:-26px;top:34px;animation-delay:-1.2s"></h2>
+ <p class="body m16 rv" style="--d:.3s;max-width:calc(330*var(--k))">Instead of flowers, bring a bottle of your favourite bubbly. And a warm scarf: at midnight we set off fireworks in the garden.</p>
+ <div class="m32 rv" style="--d:0.45s"><div class="tag"><p class="eyebrow">questions? message:</p><p class="body m8">Sofia<br><a href="tel:+436601234567">+43 660 123 45 67</a></p></div></div>
+</section>
+
+<section class="scr" id="s8">
+ <img class="corner" src="edelweiss-files/a/star.webp" alt="" style="right:-12px;top:-8px"><img class="corner" src="edelweiss-files/a/star.webp" alt="" style="left:-18px;bottom:-22px">
+ <div class="card">
+  <h2 class="h1">RSVP</h2>
+  <p class="body m12">Please reply by December 20</p>
+  <form id="rsvp">
+   <label class="f"><span class="eyebrow">your full name</span><input class="inp" required autocomplete="name" placeholder="Full name"></label>
+   <div class="f"><span class="eyebrow">will you join us?</span><div class="row"><button type="button" class="pill sel">Yes, happily</button><button type="button" class="pill">Sadly, I can’t</button></div></div>
+   <div class="f"><span class="eyebrow">how many of you?</span><div class="row"><button type="button" class="circ" data-d="-1" aria-label="Fewer">−</button><span class="qty" data-u="qty">1</span><button type="button" class="circ" data-d="1" aria-label="More">+</button><span class="meta" style="color:#6b5e4e;font-style:italic">including you</span></div></div>
+   <label class="f"><span class="eyebrow">names of your guests</span><input class="inp" placeholder="If you’re bringing someone"></label>
+   <div class="f"><span class="eyebrow">what will you drink?</span><div class="row"><button type="button" class="chip">sparkling</button><button type="button" class="chip">wine</button><button type="button" class="chip">spirits</button><button type="button" class="chip">non-alcoholic</button></div></div>
+   <label class="f"><span class="eyebrow">wishes, allergies</span><textarea class="inp" placeholder="Tell us if anything matters"></textarea></label>
+   <button type="submit" class="send">send reply</button>
+  </form>
+  <p class="note">Only the hosts will see your reply</p>
+  <p class="h1 bye">See you there!</p>
+ </div>
+</section>
+<a class="strip" href="https://www.bijou-invitations.com/" target="_blank" rel="noopener">Bijou · invitation agency</a>
+</main>
+<script>
+(function(){
+ var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var scr=document.querySelectorAll('.scr');
+ if(reduce||!('IntersectionObserver' in window))scr.forEach(function(s){s.classList.add('in')});
+ else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.25});scr.forEach(function(s){io.observe(s)})}
+ // countdown to 31.12.2026 19:00 Vienna (UTC+1)
+ var T=Date.UTC(2026,11,31,18,0,0),U={};document.querySelectorAll('[data-u]').forEach(function(n){U[n.dataset.u]=n});
+ function p(v){return(v<10?'0':'')+v}
+ function tick(){var s=Math.max(0,Math.floor((T-Date.now())/1000)),v={d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60};for(var k in v){if(!U[k])continue;var t=p(v[k]);if(U[k].textContent!==t){U[k].textContent=t;if(!reduce){U[k].classList.remove('tick');void U[k].offsetWidth;U[k].classList.add('tick')}}}}
+ tick();setInterval(tick,1000);
+ // calendar (.ics)
+ var cal=document.getElementById('cal');if(cal){cal.href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('New Year dinner')+'&dates=20261231T180000Z/20270101T010000Z&location='+encodeURIComponent('Villa Edelweiss, Kärntner Ring 12, Wien');cal.target='_blank';cal.rel='noopener';}
+ // form
+ var q=1;document.querySelectorAll('.pill').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.pill').forEach(function(x){x.classList.toggle('sel',x===b)})})});
+ document.querySelectorAll('.chip').forEach(function(b){b.addEventListener('click',function(){b.classList.toggle('sel')})});
+ document.querySelectorAll('.circ').forEach(function(b){b.addEventListener('click',function(){q=Math.min(10,Math.max(1,q+ +b.dataset.d));if(U.qty)U.qty.textContent=q})});
+ var form=document.getElementById('rsvp');
+ form.addEventListener('submit',function(e){e.preventDefault();var b=form.querySelector('.send');b.textContent='Thank you! (demo)';b.disabled=true;0});
+ if(reduce)return;
+ var bar=document.querySelector('#prog i');function os(){var h=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?scrollY/h:0)+')'}addEventListener('scroll',os,{passive:true});os();
+ var cv=document.getElementById('snow'),cx=cv.getContext('2d'),fl=[],W,H,dpr=Math.min(2,devicePixelRatio||1);
+ function sz(){W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}sz();addEventListener('resize',sz);
+ for(var i=0;i<36;i++)fl.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.2,v:.25+Math.random()*.55,a:Math.random()*6.28,o:.4+Math.random()*.5});
+ (function sn(){cx.clearRect(0,0,W,H);fl.forEach(function(f){f.y+=f.v;f.a+=.012;f.x+=Math.sin(f.a)*.35;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.28);cx.fillStyle='rgba(255,250,240,'+f.o+')';cx.fill()});requestAnimationFrame(sn)})();
+ var COL=['#7a1712','#c9a24a','#f2ebdd','#4a5236','#b8434f'];
+ window.burst=burst;
+ function burst(sec,fx,fy,n){var c=document.createElement('canvas');c.className='boom';sec.appendChild(c);var w=c.width=sec.clientWidth*dpr,h=c.height=sec.clientHeight*dpr,g=c.getContext('2d'),ps=[],t=0;
+  for(var i=0;i<n;i++){var a=Math.random()*6.28,sp=(2+Math.random()*5)*dpr;ps.push({x:fx*w,y:fy*h,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-3*dpr,s:(3+Math.random()*4)*dpr,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:COL[i%5]})}
+  (function fr(){t++;g.clearRect(0,0,w,h);ps.forEach(function(p){p.vy+=.12*dpr;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;g.save();g.translate(p.x,p.y);g.rotate(p.r);g.globalAlpha=Math.max(0,1-t/110);g.fillStyle=p.c;g.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);g.restore()});if(t<110)requestAnimationFrame(fr);else c.remove()})()}
+ var done={};var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!done[e.target.id]){done[e.target.id]=1;setTimeout(function(){burst(e.target,.5,e.target.id==='s5'?.62:.88,70)},1500)}})},{threshold:.6});
+ io2.observe(document.getElementById('s5'));
+})();
+</script>
+
+</body></html>
