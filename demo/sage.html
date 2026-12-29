@@ -1,51 +1,45 @@
 <!doctype html><html><head><meta name="robots" content="noindex, follow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>
-/* drawn flowers: soft shadow like a cut-out illustration */
-html body .deco[src*="sage-"]{filter:drop-shadow(0 2px 3px rgba(40,46,28,.16))}
-/* paper: fibre texture + realistic depth */
-html body .env1 .note,html body .env2 .card,html body .tray .card{
-  background-image:url(embedded/paper-grain.webp),linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,0) 45%,rgba(120,100,70,.06));
-  background-blend-mode:multiply,normal;background-size:160px,100% 100%;
-  box-shadow:0 1px 1px rgba(40,32,20,.12),0 3px 6px -2px rgba(40,32,20,.18),0 18px 30px -16px rgba(40,32,20,.45),inset 0 0 0 1px rgba(120,100,70,.06)}
-/* envelopes: paper grain, folds and light */
-html body .env1 .back{background-image:url(embedded/paper-grain.webp),linear-gradient(170deg,rgba(255,255,255,.14),rgba(0,0,0,.08));
-  background-blend-mode:multiply,normal;background-size:160px,100% 100%;
-  box-shadow:0 2px 3px rgba(30,36,20,.18),0 16px 26px -14px rgba(30,36,20,.5)}
-html body .env2 .flap{background-image:url(embedded/paper-grain.webp),linear-gradient(180deg,rgba(255,255,255,.18),rgba(0,0,0,.05));background-blend-mode:multiply,normal;background-size:160px,100% 100%}
-html body .env2 .flap::after{background-image:url(embedded/paper-grain.webp),linear-gradient(180deg,#d9ddcc,#c9cfba);background-blend-mode:multiply,normal;background-size:160px,100% 100%}
-html body .env2 .body{background-image:url(embedded/paper-grain.webp),linear-gradient(180deg,rgba(0,0,0,.14),rgba(0,0,0,0) 30%);background-blend-mode:multiply,normal;background-size:160px,100% 100%;
-  box-shadow:0 2px 3px rgba(30,36,20,.18),0 22px 34px -18px rgba(30,36,20,.55)}
-html body .env2 .pocket{background-image:url(embedded/paper-grain.webp),linear-gradient(180deg,rgba(255,255,255,.1),rgba(0,0,0,.06));background-blend-mode:multiply,normal;background-size:160px,100% 100%;
-  filter:drop-shadow(0 -2px 3px rgba(30,36,20,.22))}
-html body .env2 .pocket::before{background:linear-gradient(to bottom,rgba(0,0,0,.1),transparent 45%),linear-gradient(to top right,transparent calc(50% - .6px),rgba(255,255,255,.18) 50%,transparent calc(50% + .6px))}
-html body .iv-top{width:66cqw;right:-9cqw;top:-5cqw}
-html body .iv-hang{width:6.5cqw;right:-3cqw;top:6cqw}
-html body .bouq{width:30cqw}
-html body .f-rose{width:14cqw;left:13cqw;top:-2cqw}
-html body .t-peony{width:16cqw}
+/* ===== first screen ===== */
+html body .h3{position:relative;padding:11cqw 0 12cqw;text-align:center;background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.55)),url(embedded/sage-creamtex.webp) 50% 0/100% auto}
+.h3-date{display:flex;align-items:center;justify-content:center;gap:3.2cqw;font:400 4.4cqw/1 var(--f-cap);letter-spacing:.24em;color:var(--ink)}
+.h3-date i{display:block;width:10cqw;height:1px;background:var(--line)}
+.h3-arch{position:relative;width:64cqw;margin:8cqw auto 0}
+.h3-arch::before{content:"";position:absolute;inset:-2.6cqw;border:1px solid rgba(118,128,95,.65);border-radius:34.6cqw 34.6cqw 0 0;pointer-events:none}
+.h3-ph{position:relative;z-index:2;aspect-ratio:3/4;overflow:hidden;border-radius:32cqw 32cqw 0 0;background:#223224;
+  box-shadow:0 2px 3px rgba(40,46,28,.15),0 22px 34px -18px rgba(40,46,28,.55)}
+.h3-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 58%}
+html body .h3-bouq{left:-17cqw;bottom:-12cqw;width:34cqw;z-index:1;transform:rotate(-8deg)}
+html body .h3-pea{right:-10cqw;bottom:-4cqw;width:13cqw;z-index:1;transform:rotate(14deg)}
+.h3-names{margin-top:12cqw}
+html body .h3-names .cap{display:flex;flex-direction:column;align-items:center;font-size:13cqw;line-height:.92;letter-spacing:.04em;color:var(--ink)}
+html body .h3-amp{position:static;display:block;font-size:14cqw;line-height:.5;margin:1cqw 0 3.6cqw;color:var(--sage-d)}
+html body .h3-sub{position:static;display:block;margin:4.6cqw 0 0;font-size:9cqw;color:var(--sage)}
+html body .h3-garland{position:relative;display:block;width:56cqw;margin:6cqw auto 0;left:auto;top:auto;opacity:.9}
+html body .h3 .b-hero{right:4cqw;top:16cqw;width:26cqw}
+/* ===== line-art flowers: sizes for the new drawings ===== */
+html body .f-rose{width:13cqw;left:13cqw;top:-3cqw}
+html body .t-peony{width:17cqw;filter:none}
 html body .d-pea{width:8cqw}
-html body .w-lis{width:15cqw;left:-2cqw;top:8cqw}
-html body .s-bl{width:11cqw}
-</style><style>
-html body .hero2{position:relative;padding:0 0 12cqw;text-align:center}
-.h2-photo{position:relative;height:128cqw;overflow:hidden;background:#223224}
-.h2-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 44%;filter:saturate(.92) contrast(.98)}
-.h2-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,24,14,.18),rgba(20,24,14,0) 22%,rgba(20,24,14,0) 70%,rgba(20,24,14,.22))}
-.h2-card{position:relative;z-index:2;margin:-16cqw 7cqw 0;padding:13cqw 6cqw 11cqw;
-  background:#f8f5ee url(embedded/paper-grain.webp) 0 0/160px;background-blend-mode:multiply;
-  box-shadow:0 1px 1px rgba(40,32,20,.12),0 4px 8px -3px rgba(40,32,20,.2),0 26px 40px -20px rgba(40,32,20,.55)}
-.h2-card::before{content:"";position:absolute;inset:2.6cqw;border:1px solid rgba(118,128,95,.45);pointer-events:none}
-.h2-card::after{content:"";position:absolute;left:0;right:0;top:-2.4cqw;height:3cqw;background:inherit;background-blend-mode:multiply;
-  clip-path:polygon(0 100%,0 62%,3% 48%,6% 66%,9% 44%,12% 60%,15% 40%,19% 58%,22% 46%,26% 64%,29% 42%,33% 56%,36% 38%,40% 60%,43% 46%,47% 62%,50% 40%,54% 58%,57% 44%,61% 64%,64% 42%,68% 56%,71% 40%,75% 60%,78% 46%,82% 62%,85% 42%,89% 58%,92% 46%,96% 62%,100% 48%,100% 100%)}
-.h2-kick{margin:0;font:400 2.4cqw/1 var(--f-txt);letter-spacing:.42em;text-transform:uppercase;color:var(--ink-2)}
-html body .h2-names{display:flex;flex-direction:column;align-items:center;margin:5cqw 0 0;font-size:13.5cqw;line-height:.9;letter-spacing:.03em;color:var(--ink)}
-html body .h2-amp{position:static;display:block;font-size:13cqw;line-height:.55;margin:1.5cqw 0 3cqw;color:var(--sage-d)}
-html body .h2-sub{position:static;display:block;margin:5cqw 0 0;font-size:8.4cqw;color:var(--sage)}
-.h2-date{display:flex;align-items:center;justify-content:center;gap:3cqw;margin-top:6cqw;font:400 2.3cqw/1 var(--f-txt);letter-spacing:.3em;text-transform:uppercase;color:var(--ink-2)}
-.h2-date b{font:400 5.4cqw/1 var(--f-cap);letter-spacing:.08em;color:var(--ink);padding:2cqw 3.4cqw;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-html body .h2-ivy{left:50%;top:-8.5cqw;width:72cqw;transform:translateX(-50%);z-index:4}
-html body .h2-bouq{left:-10cqw;bottom:-22cqw;width:27cqw;transform:rotate(-10deg);z-index:4}
-html body .h2-rose{right:-5cqw;bottom:-12cqw;width:13cqw;transform:rotate(18deg);z-index:4}
-html body .hero2 .b-hero{right:2cqw;top:92cqw;width:26cqw}
+html body .w-lis{width:13cqw;left:0;top:10cqw}
+html body .s-bl{width:12cqw}
+/* ===== real paper: deckle-edged cotton cards ===== */
+html body .env1 .note,html body .env2 .card,html body .tray .card{
+  background:url(embedded/sage-card.webp) center/100% 100% no-repeat;box-shadow:none;
+  filter:drop-shadow(0 2px 2px rgba(40,32,20,.18)) drop-shadow(0 14px 16px rgba(40,32,20,.22))}
+html body .env1 .note{padding:9cqw 8cqw}
+html body .tray .card{padding:8cqw 6cqw 7cqw}
+/* ===== envelopes in real sage paper ===== */
+html body .env1 .back{background:url(embedded/sage-env.webp) center/100% 100% no-repeat;box-shadow:none;filter:drop-shadow(0 12px 14px rgba(30,36,20,.3))}
+html body .env1 .back::before,html body .env1 .back::after{display:none}
+html body .env2 .flap{background:#8e9a72 url(embedded/sage-sagetex.webp) 50% 0/90cqw auto;filter:drop-shadow(0 -1px 1px rgba(30,36,20,.15))}
+html body .env2 .flap::after{background:#dcdfcf url(embedded/sage-creamtex.webp) 50% 0/90cqw auto;background-blend-mode:multiply}
+html body .env2 .body{background:#7f8a63 url(embedded/sage-sagetex.webp) 50% 50%/90cqw auto;background-blend-mode:multiply;
+  box-shadow:inset 0 3cqw 4cqw -2cqw rgba(30,36,20,.35),0 2px 3px rgba(30,36,20,.2),0 24px 34px -18px rgba(30,36,20,.55)}
+html body .env2 .pocket{background:#9aa57f url(embedded/sage-sagetex.webp) 50% 100%/90cqw auto;
+  filter:drop-shadow(0 -2px 2px rgba(30,36,20,.28))}
+html body .env2 .pocket::before{background:linear-gradient(to bottom,rgba(255,255,255,.12),transparent 30%),linear-gradient(to top right,transparent calc(50% - .7px),rgba(40,46,28,.22) 50%,rgba(255,255,255,.18) calc(50% + .7px),transparent calc(50% + 1.6px)),linear-gradient(to top left,transparent calc(50% - .7px),rgba(40,46,28,.18) 50%,rgba(255,255,255,.14) calc(50% + .7px),transparent calc(50% + 1.6px))}
+/* ===== wax seals ===== */
+html body img.seal{object-fit:contain;filter:drop-shadow(0 2px 2px rgba(60,30,25,.25))}
 </style></head><body>
 <title>Sage · Bijou</title><link rel="icon" type="image/svg+xml" href="/favicon.svg?v=6"><link rel="icon" type="image/png" sizes="32x32" href="/img/bijou-icon-32.png?v=6"><link rel="icon" type="image/png" sizes="16x16" href="/img/bijou-icon-16.png?v=6"><link rel="icon" type="image/png" sizes="192x192" href="/img/bijou-icon-192.png?v=6"><link rel="shortcut icon" href="/favicon.ico?v=6"><link rel="apple-touch-icon" sizes="180x180" href="/img/bijou-apple-180.png?v=6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -252,17 +246,18 @@ section{position:relative}
 <main class="inv" id="inv">
 
   <!-- 1 · hero -->
-  <section class="hero hero2">
-    <div class="h2-photo"><img src="embedded/b3e5768636.jpg" alt="Artem and Vlada on a stone terrace in front of a castle"></div>
-    <div class="h2-card rv">
-      <img class="deco h2-ivy" src="embedded/sage-ivy-top.webp" alt="">
-      <p class="h2-kick">the wedding of</p>
-      <h1 class="cap h2-names"><span>Artem</span><span class="scr h2-amp" aria-hidden="true">&amp;</span><span>Vlada</span></h1>
-      <p class="scr h2-sub">Our wedding day!</p>
-      <div class="h2-date" aria-label="Saturday, 11 September 2027"><span>Saturday</span><b>11 · 09 · 2027</b><span>Kent</span></div>
-      <img class="deco h2-bouq" src="embedded/sage-bouq.webp" alt="">
-      <img class="deco h2-rose" src="embedded/sage-blossom.webp" alt="">
+  <section class="hero h3">
+    <div class="h3-date" aria-label="11 September 2027"><i></i><span>11 · 09 · 2027</span><i></i></div>
+    <div class="h3-arch rv">
+      <div class="h3-ph"><img src="embedded/b3e5768636.jpg" alt="Artem and Vlada on a stone terrace in front of a castle"></div>
+      <img class="deco h3-bouq" src="embedded/sage-l-bouq.webp" alt="">
+      <img class="deco h3-pea" src="embedded/sage-l-pea.webp" alt="">
     </div>
+    <div class="h3-names">
+      <h1 class="cap"><span>Artem</span><span class="scr h3-amp" aria-hidden="true">&amp;</span><span>Vlada</span></h1>
+      <p class="scr h3-sub">Our wedding day!</p>
+    </div>
+    <img class="deco h3-garland" src="embedded/sage-l-garland.webp" alt="">
     <button class="bird b-hero flip" type="button" aria-label="Hummingbird"></button>
   </section>
 
@@ -270,9 +265,9 @@ section{position:relative}
   <section class="friends">
     <div class="title rv"><h2 class="cap">Dear<br>friends!</h2></div>
     <div class="env1 rv">
-      <img class="deco f-rose" src="embedded/sage-rose.webp" alt="" loading="lazy">
+      <img class="deco f-rose" src="embedded/sage-l-rose.webp" alt="" loading="lazy">
       <div class="back"></div>
-      <svg class="seal" data-seal viewBox="-24 -24 48 48" aria-hidden="true"></svg>
+      <img class="seal" src="embedded/sage-seal.webp" alt="" aria-hidden="true">
       <div class="note">
         <svg class="clip" viewBox="0 0 20 60" fill="none" stroke="#9A9EA3" stroke-width="1.6" stroke-linecap="round"><path d="M6 44V10a4 4 0 0 1 8 0v42a6.5 6.5 0 0 1-13 0V16"/></svg>
         <p class="txt">This is the official invitation to our wedding! If it has reached you, it means we would truly love to have you by our side on this day.</p>
@@ -299,7 +294,7 @@ section{position:relative}
     <div class="title rv"><h2 class="cap">Venue</h2><span class="scr">Save the place!</span></div>
     <div class="tray rv">
       <img class="plate" src="embedded/db3bff3012.webp" alt="" loading="lazy">
-      <img class="deco t-peony" src="embedded/sage-peony.webp" alt="" loading="lazy">
+      <img class="deco t-peony" src="embedded/sage-l-peony.webp" alt="" loading="lazy">
       <div class="card">
         <h3 class="cap">Apple Hill</h3>
         <p class="txt">1 Orchard Lane, Sevenoaks, Kent</p>
@@ -334,7 +329,7 @@ section{position:relative}
       <li><button type="button" style="--c:#1D1D1B" data-n="Black" aria-label="Black"></button></li>
     </ul>
     <div class="swname" id="swname" aria-live="polite"></div>
-    <img class="deco d-pea" src="embedded/sage-pea.webp" alt="" loading="lazy">
+    <img class="deco d-pea" src="embedded/sage-l-pea.webp" alt="" loading="lazy">
     <a class="lnk" href="https://www.pinterest.com/search/pins/?q=sage%20olive%20wedding%20guest%20outfit" target="_blank" rel="noopener">See outfit ideas</a>
   </section>
 
@@ -342,14 +337,14 @@ section{position:relative}
   <section class="wish">
     <div class="env2">
       <div class="flap"></div>
-      <img class="deco w-lis" src="embedded/sage-lis.webp" alt="" loading="lazy">
+      <img class="deco w-lis" src="embedded/sage-l-lis.webp" alt="" loading="lazy">
       <div class="body"></div>
       <div class="card">
         <div class="ttl"><h2 class="cap">Wishes</h2><span class="scr">Wishes</span></div>
         <p class="txt">Please, no flowers. Let your envelope be a little heavier instead, so you can help us make our family dreams come true a little sooner.</p>
       </div>
       <div class="pocket"></div>
-      <svg class="seal" data-seal viewBox="-24 -24 48 48" aria-hidden="true"></svg>
+      <img class="seal" src="embedded/sage-seal.webp" alt="" aria-hidden="true">
     </div>
     <button class="bird b-wish flip" type="button" aria-label="Hummingbird"></button>
   </section>
@@ -363,7 +358,7 @@ section{position:relative}
       <div><b id="cd-m">00</b><span>minutes</span></div><i>:</i>
       <div><b id="cd-s">00</b><span>seconds</span></div>
     </div>
-    <img class="deco s-bl" src="embedded/sage-blossom.webp" alt="" loading="lazy">
+    <img class="deco s-bl" src="embedded/sage-l-blossom.webp" alt="" loading="lazy">
     <button class="bird b-soon flip" type="button" aria-label="Hummingbird"></button>
     <p class="sign">Invitation by <a href="https://www.instagram.com/" target="_blank" rel="noopener">Bijou</a></p>
   </section>
