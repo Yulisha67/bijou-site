@@ -51,16 +51,32 @@ window.bijouAutoscroll = function (box, { speed = 70 } = {}) {
       fr.style.opacity = '1';
       setTimeout(() => { img.style.visibility = 'hidden'; }, 600);
     });
+    // Живе запрошення тримаємо лише біля екрана: далеко прогорнуте вивантажуємо й показуємо знімок,
+    // інакше на телефоні десятки запрошень разом переповнюють пам'ять і сторінка падає
+    let live = false, prepared = false;
     const io = new IntersectionObserver((es) => {
-      if (!es.some((e) => e.isIntersecting)) return;
-      io.disconnect();
-      box.style.position = 'relative'; box.style.overflow = 'hidden'; box.scrollTop = 0;
-      fit(); new ResizeObserver(fit).observe(box);
-      fr.src = m[1] + 'demo/' + m[2] + '.html?v=c6';
-      box.appendChild(fr);
-      // на картці кейсу живе запрошення прокручується, а відкрити кейс можна кнопкою
-      window.bijouOpenBtn(box);
-    }, { rootMargin: '300px 0px' });
+      const near = es[es.length - 1].isIntersecting;
+      if (near && !live) {
+        live = true;
+        if (!prepared) {
+          prepared = true;
+          box.style.position = 'relative'; box.style.overflow = 'hidden'; box.scrollTop = 0;
+          new ResizeObserver(fit).observe(box);
+          // на картці кейсу живе запрошення прокручується, а відкрити кейс можна кнопкою
+          window.bijouOpenBtn(box);
+        }
+        fit();
+        fr.style.opacity = '0';
+        fr.src = m[1] + 'demo/' + m[2] + '.html?v=c6';
+        box.appendChild(fr);
+      } else if (!near && live) {
+        live = false; doc = null;
+        img.style.visibility = '';
+        fr.style.opacity = '0';
+        fr.src = 'about:blank';
+        fr.remove();
+      }
+    }, { rootMargin: '400px 0px' });
     io.observe(box);
     // коли відвідувач відійшов від запрошення, воно повертається на початок
     const back = () => { try { fr.contentDocument.scrollingElement.scrollTop = 0; } catch (e) {} };
