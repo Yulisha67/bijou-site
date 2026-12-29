@@ -1,0 +1,204 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Digital Invitations Online – Weddings, Birthdays, Christenings | Bijou</title><link rel="icon" type="image/svg+xml" href="/favicon.svg?v=6"><link rel="icon" type="image/png" sizes="32x32" href="/img/bijou-icon-32.png?v=6"><link rel="icon" type="image/png" sizes="16x16" href="/img/bijou-icon-16.png?v=6"><link rel="icon" type="image/png" sizes="192x192" href="/img/bijou-icon-192.png?v=6"><link rel="shortcut icon" href="/favicon.ico?v=6"><link rel="apple-touch-icon" sizes="180x180" href="/img/bijou-apple-180.png?v=6"><link rel="manifest" href="/site.webmanifest?v=2"><meta name="description" content="Digital invitations online by Bijou: designer invitation websites for weddings, birthdays, christenings, gender reveals and corporate events. RSVP, map, schedule. From $150."><meta property="og:type" content="website"><meta property="og:site_name" content="Bijou"><meta property="og:locale" content="en_US"><meta property="og:title" content="Digital Invitations Online | Bijou"><meta property="og:description" content="Digital invitations online by Bijou: designer invitation websites for weddings, birthdays, christenings, gender reveals and corporate events. RSVP, map, schedule. From $150."><meta property="og:url" content="https://www.bijou-invitations.com/en/elektronni-zaproshennia/"><meta property="og:image" content="https://www.bijou-invitations.com/img/bijou-og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Bijou", "item": "https://www.bijou-invitations.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Digital invitations", "item": "https://www.bijou-invitations.com/en/elektronni-zaproshennia/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Digital invitations online", "serviceType": "Digital online invitation", "provider": {"@id": "https://www.bijou-invitations.com/#org"}, "url": "https://www.bijou-invitations.com/en/elektronni-zaproshennia/", "offers": [{"@type": "Offer", "priceCurrency": "USD", "price": "150", "name": "PDF invitation"}, {"@type": "Offer", "priceCurrency": "USD", "price": "390", "name": "Event website"}, {"@type": "Offer", "priceCurrency": "USD", "price": "190", "name": "Wedding template"}, {"@type": "Offer", "priceCurrency": "USD", "price": "490", "name": "Bespoke wedding invitation"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is a digital invitation different from a picture in a messenger?", "acceptedAnswer": {"@type": "Answer", "text": "A picture shows only the date and place. A Bijou digital invitation is a web page with a map, schedule, dress code, countdown and a button guests use to reply right away."}}, {"@type": "Question", "name": "Do guests need to install anything?", "acceptedAnswer": {"@type": "Answer", "text": "No. The invitation opens from a link in any browser on a phone or computer, with no sign-up."}}, {"@type": "Question", "name": "How much does a digital invitation cost?", "acceptedAnswer": {"@type": "Answer", "text": "A PDF invitation for a celebration is $150 and a bespoke event website is $390. Wedding invitation websites: a ready-made template is $190, a bespoke design is $490. The price does not depend on the number of guests."}}, {"@type": "Question", "name": "How long does it take?", "acceptedAnswer": {"@type": "Answer", "text": "A wedding template takes 3 working days, a PDF 3–5, an event website 5–7 and a bespoke wedding design from 10. Express in 48 hours is available."}}, {"@type": "Question", "name": "How will I see guest replies?", "acceptedAnswer": {"@type": "Answer", "text": "All replies are collected in one place: who is coming, how many people, menu choices and allergies."}}, {"@type": "Question", "name": "What if the date or address changes?", "acceptedAnswer": {"@type": "Answer", "text": "We update the invitation for free and your guests keep the same link."}}]}</script><link rel="canonical" href="https://www.bijou-invitations.com/en/elektronni-zaproshennia/"><link rel="alternate" hreflang="uk" href="https://www.bijou-invitations.com/en/elektronni-zaproshennia/"><link rel="alternate" hreflang="en" href="https://www.bijou-invitations.com/en/elektronni-zaproshennia/"><link rel="alternate" hreflang="x-default" href="https://www.bijou-invitations.com/en/elektronni-zaproshennia/"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Nunito+Sans:opsz,wght@6..12,300;6..12,400;6..12,600&family=Great+Vibes&display=swap" rel="stylesheet"><script>
+// Шаблон у екрані телефона гортається лише тоді, коли на нього навели мишку (повільно вниз,
+// в кінці – назад угору) або коли людина гортає його сама. Без наведення він стоїть на місці.
+window.bijouOpenBtn = function (box) {
+  // кнопка «Відкрити» під кожним телефоном у картці (одна на картку)
+  const card = box.closest('a'); const ph = box.closest('.phone');
+  if (!card || !ph || card.dataset.openBtn) return; card.dataset.openBtn = '1';
+  const bt = document.createElement('button'); bt.type = 'button';
+  bt.textContent = document.documentElement.lang === 'en' ? 'Open' : 'Відкрити';
+  bt.style.cssText = 'display:block;margin:14px auto 0;position:relative;transform:none;z-index:3;font:500 16px/1 var(--serif);letter-spacing:.06em;padding:15px 30px;min-height:48px;border:1px solid rgba(255,255,255,.6);border-radius:99px;background:var(--wine);color:#fff;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);white-space:nowrap';
+  bt.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); if (card.target === '_blank') window.open(card.href, '_blank', 'noopener'); else location.href = card.href; });
+  ph.insertAdjacentElement('afterend', bt);
+};
+// натискання на телефон із запрошенням відкриває сторінку цього запрошення
+window.bijouGo = function (box) {
+  const a = box.closest('a');
+  let href = a && a.href, blank = a && a.target === '_blank';
+  if (!href) { const s = box.closest('#choose'); const l = s && s.querySelector('a[href*="shablon/"]'); href = l && l.href; }
+  if (!href && box.closest('.tp2__stage')) { const d = document.querySelector('.tp2__btns a[target="_blank"]'); if (d) { href = d.href; blank = true; } }
+  if (!href) return false;
+  if (blank) window.open(href, '_blank', 'noopener'); else location.href = href;
+  return true;
+};
+window.bijouAutoscroll = function (box, { speed = 70 } = {}) {
+  if (box.dataset.bijouAs) return; // на головній ту саму рамку можуть передати двічі
+  box.dataset.bijouAs = '1';
+  if (!box.closest('a')) box.addEventListener('click', () => window.bijouGo(box));
+  window.bijouOpenBtn(box);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // Замість знімка в телефоні показуємо живе анімоване запрошення (demo/<назва>.html),
+  // а знімок лишається, поки воно вантажиться. Вантажимо, лише коли телефон близько до екрана.
+  const img = box.querySelector('img');
+  let m = img && img.getAttribute('src').match(/^(.*?)covers\/([\w-]+)-full\.jpg/);
+
+  let doc = null; // документ живого запрошення, коли воно завантажилось
+  if (m) {
+    const W = 390, inLink = !!box.closest('a');
+    const fr = document.createElement('iframe');
+    fr.setAttribute('aria-label', img.alt); fr.tabIndex = -1; fr.setAttribute('scrolling', 'yes');
+    fr.style.cssText = `position:absolute;top:0;left:0;width:${W}px;border:0;transform-origin:0 0;opacity:0;transition:opacity .6s;pointer-events:auto`;
+    const fit = () => { const w = box.clientWidth, h = box.clientHeight; if (!w) return; const k = w / W; fr.style.height = h / k + 'px'; fr.style.transform = `scale(${k})`; };
+    fr.addEventListener('load', () => {
+      try {
+        doc = fr.contentDocument;
+        doc.addEventListener('click', (e) => { if (window.bijouGo(box)) { e.preventDefault(); e.stopPropagation(); } }, true);
+        const st = doc.createElement('style');
+        st.textContent = '.bijou-back{display:none!important}html{scrollbar-width:none;scroll-behavior:auto!important}::-webkit-scrollbar{display:none}';
+        doc.head.appendChild(st);
+      } catch (e) { doc = null; }
+      fr.style.opacity = '1';
+      setTimeout(() => { img.style.visibility = 'hidden'; }, 600);
+    });
+    // Живе запрошення тримаємо лише біля екрана: далеко прогорнуте вивантажуємо й показуємо знімок,
+    // інакше на телефоні десятки запрошень разом переповнюють пам'ять і сторінка падає
+    let live = false, prepared = false;
+    const io = new IntersectionObserver((es) => {
+      const near = es[es.length - 1].isIntersecting;
+      if (near && !live) {
+        live = true;
+        if (!prepared) {
+          prepared = true;
+          box.style.position = 'relative'; box.style.overflow = 'hidden'; box.scrollTop = 0;
+          new ResizeObserver(fit).observe(box);
+          // на картці кейсу живе запрошення прокручується, а відкрити кейс можна кнопкою
+          window.bijouOpenBtn(box);
+        }
+        fit();
+        fr.style.opacity = '0';
+        fr.src = m[1] + 'demo/' + m[2] + (/^(noir|riviera|blacktie|chateau|rouge|fiesta|khmarynka|newyear|lumiere|edelweiss|marko|branddiary|softpower|genderparty|tisto|twentyfive|vypusknyi|vyshyvanka|weddingday|mr|lily\-bohdan|roman\-ivanna)$/.test(m[2]) ? '-en' : '') + '.html?v=c8';
+        box.appendChild(fr);
+      } else if (!near && live) {
+        live = false; doc = null;
+        img.style.visibility = '';
+        fr.style.opacity = '0';
+        fr.src = 'about:blank';
+        fr.remove();
+      }
+    }, { rootMargin: '400px 0px' });
+    io.observe(box);
+    // коли відвідувач відійшов від запрошення, воно повертається на початок
+    const back = () => { try { fr.contentDocument.scrollingElement.scrollTop = 0; } catch (e) {} };
+    box.addEventListener('pointerleave', back);
+    new IntersectionObserver((es) => { if (es.some((e) => !e.isIntersecting)) back(); }).observe(box);
+  }
+  // запрошення стоїть на початку і гортається лише від руки відвідувача (колесо, палець)
+};
+// Каруселі (колекція, кейси) можна гортати вбік, перетягуючи мишкою – як свайп пальцем на телефоні
+window.bijouDrag = function (rail) {
+  let down = false, moved = false, x0 = 0, s0 = 0;
+  rail.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || e.button !== 0) return; down = true; moved = false; x0 = e.clientX; s0 = rail.scrollLeft; });
+  addEventListener('pointermove', (e) => {
+    if (!down) return;
+    const dx = e.clientX - x0;
+    if (!moved && Math.abs(dx) > 6) { moved = true; rail.style.scrollSnapType = 'none'; rail.style.cursor = 'grabbing'; }
+    if (moved) { rail.scrollLeft = s0 - dx; e.preventDefault(); }
+  });
+  addEventListener('pointerup', () => {
+    if (!down) return; down = false; rail.style.cursor = '';
+    if (!moved) return;
+    rail.style.scrollSnapType = '';
+    // доводимо до найближчої картки
+    const c = rail.children, step = c.length > 1 ? c[1].offsetLeft - c[0].offsetLeft : rail.clientWidth;
+    rail.scrollTo({ left: Math.round(rail.scrollLeft / step) * step, behavior: 'smooth' });
+  });
+  // після перетягування клік по картці не відкриває посилання
+  rail.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  rail.addEventListener('dragstart', (e) => e.preventDefault());
+};
+    </script><link rel="stylesheet" href="../../css/Base.CXxfULg5.css?v=1108b"><link rel="stylesheet" href="../../css/ftr-mobile.css?v=1"><style>
+.post{padding-top:var(--s6,32px)}
+.post__in{max-width:760px;margin:0 auto}
+.post .h{margin-bottom:28px}
+.post__meta{font:400 14px/1.4 var(--body);color:var(--wine);letter-spacing:.06em;margin:0 0 28px}
+.post__in p,.post__in li{font:300 18px/1.65 var(--body);color:var(--ink)}
+.post__lead{font-size:20px!important}
+.post__in h2{font:400 clamp(30px,3.6vw,42px)/1.1 var(--serif);color:var(--wine);margin:56px 0 16px;scroll-margin-top:90px}
+.post__in h3{font:500 24px/1.2 var(--serif);color:var(--wine);margin:32px 0 10px}
+.post__in ul{padding-left:1.2em}
+.post__in li{margin:6px 0}
+.post__in a{color:var(--wine)}
+.post__toc{border:1px solid var(--rule);padding:20px 26px;margin:32px 0}
+.post__toc-t{font:500 13px/1 var(--body)!important;letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px;color:var(--wine)!important}
+.post__toc ol{margin:0;padding-left:1.2em}.post__toc li{font-size:16px!important;margin:4px 0}
+.ex{position:relative;background:var(--paper);border-left:2px solid var(--wine);padding:18px 22px 18px;margin:14px 0}
+.ex p{font:italic 400 21px/1.45 var(--serif)!important;margin:0 0 8px}.ex p:last-of-type{margin:0}
+.ex__copy{position:absolute;top:10px;right:10px;font:500 11px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--wine);background:var(--bg);border:1px solid var(--rule);padding:7px 10px;cursor:pointer;opacity:.75}
+.ex__copy:hover{opacity:1}
+.ex:has(.ex__copy) p:first-child{padding-right:96px}
+.post__cta{background:var(--wine);color:#fff;padding:32px;margin:64px 0 0}
+.post__cta p{color:#fff!important}
+.post__cta-t{font:400 32px/1.1 var(--serif)!important;margin:0 0 12px}
+.post__cta-b{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 0}
+.post__cta .btn{border-color:#fff;color:#fff}.post__cta .btn--solid{background:#fff;color:var(--wine)}
+.bl{list-style:none;padding:0}.bl li{border-top:1px solid var(--rule);padding:22px 0}
+.bl a{font:400 30px/1.15 var(--serif);color:var(--wine);text-decoration:none}
+.bl p{margin:8px 0 0}
+@media(max-width:600px){.post__in p,.post__in li{font-size:17px}.ex p{font-size:19px!important}.ex:has(.ex__copy) p:first-child{padding-right:0;padding-top:26px}.post__cta{padding:24px}}
+</style><style>
+.post__cta-b--top{margin:8px 0 8px}.post__in .post__cta-b--top .btn--solid{color:#fff}
+.cmp{overflow-x:auto;margin:16px 0}
+.cmp table{width:100%;border-collapse:collapse;font:300 16px/1.45 var(--body);color:var(--ink)}
+.cmp th{font:500 13px/1.2 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--wine);text-align:left;padding:12px 10px;border-bottom:1px solid var(--wine)}
+.cmp td{padding:12px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+.cmp td:first-child{font-weight:500}
+.cmp td:nth-child(2){background:var(--paper)}
+.qa{border-top:1px solid var(--rule);padding:14px 0}
+.qa summary{font:400 22px/1.3 var(--serif);color:var(--wine);cursor:pointer}
+.qa p{margin:10px 0 0}
+.post__in ol li{margin:8px 0}
+</style><link rel="stylesheet" href="../../css/menu.css"><link rel="stylesheet" href="../../css/tap.css?v=6"></head><body><div class="page"><header class="hdr" data-astro-cid-nen7h5rs><div class="hdr__in" data-astro-cid-nen7h5rs><a href="../" class="logo" aria-label="Bijou – home" data-astro-cid-nen7h5rs></a><nav class="nav" data-astro-cid-nen7h5rs><a href="../katalog/" data-astro-cid-nen7h5rs>Collection</a><a href="../#how" data-astro-cid-nen7h5rs>How it works</a><a href="../tsiny/" data-astro-cid-nen7h5rs>Pricing</a><a href="../#faq" data-astro-cid-nen7h5rs>FAQ</a></nav><div class="hdr__r" data-astro-cid-nen7h5rs><nav class="lang" aria-label="Language" data-astro-cid-nen7h5rs><a href="../../elektronni-zaproshennia/" hreflang="uk" data-astro-cid-nen7h5rs>UA</a><span aria-hidden="true" data-astro-cid-nen7h5rs>·</span><a href="./" hreflang="en" aria-current="true" data-astro-cid-nen7h5rs>EN</a></nav><a href="../zamovlennia/" class="btn btn--solid hdr__cta" data-astro-cid-nen7h5rs>Order</a></div></div></header><main><div class="wrap pageback"><a class="back" href="../" data-back>‹ Back</a></div><article class="sec post"><div class="wrap"><div class="post__in"><h1 class="h"><span class="h__script">digital</span> <span class="h__caps">invitations online</span></h1><p class="post__lead">Bijou digital invitations are designer online invitations for weddings, birthdays, christenings, gender reveals, anniversaries, graduations and corporate events. Guests open them from a link on their phone and reply right away.</p>
+<p class="post__cta-b post__cta-b--top"><a class="btn btn--solid" href="../katalog/">See the collection</a><a class="btn" href="../tsiny/">Prices</a></p>
+<h2 id="shcho-tse">What is a digital invitation</h2>
+<p>It’s a dedicated page for your celebration with its own design: your names, the invitation text, date, venue, programme and everything guests need to know. You send the link via Telegram, Viber, Instagram or email, and guests don’t need to install anything.</p>
+<p>Unlike template builders, every Bijou invitation is designed by a designer: typography, illustrations, animation and colours are chosen to match the event.</p>
+<h2 id="podii">For which events</h2>
+<ul>
+<li><b>Weddings</b> – an invitation website with RSVP, map, schedule and dress code. More on the <a href="../elektronne-zaproshennia-na-vesillia/">digital wedding invitations</a> page.</li>
+<li><b>Birthdays</b> – for example, the bright <a href="../../demo/fiesta-en.html" target="_blank">Birthday Fiesta</a>.</li>
+<li><b>Christenings</b> – the gentle <a href="../../demo/marko-en.html" target="_blank">christening invitation for Marko</a>.</li>
+<li><b>Gender reveals</b> – the watercolour <a href="../../demo/genderparty-en.html" target="_blank">“Boy or girl?”</a> with pick-a-team voting and a countdown to the reveal.</li>
+<li><b>Graduations</b> – <a href="../../demo/vypusknyi-en.html" target="_blank">Graduation</a>.</li>
+<li><b>Parties and corporate events</b> – a <a href="../../demo/newyear-en.html" target="_blank">New Year party</a>.</li>
+<li><b>Conferences and brand events</b> – <a href="../../demo/softpower-en.html" target="_blank">Soft Power</a> and <a href="../../demo/branddiary-en.html" target="_blank">Brand Diary</a>.</li>
+</ul>
+<p>All examples are in our <a href="../keisy/">cases</a> and <a href="../katalog/">collection</a>.</p>
+<h2 id="shcho-vseredyni">What can be inside</h2>
+<ul>
+<li><b>One-tap RSVP</b> – who is coming, with whom, menu choice and allergies.</li>
+<li><b>Map and directions</b> to every venue, linked to Google Maps.</li>
+<li><b>Programme by the hour</b> and a countdown to the day.</li>
+<li><b>Dress code</b> with a colour palette.</li>
+<li><b>Personal links</b> addressing each guest by name.</li>
+<li><b>Two languages</b> for guests from abroad.</li>
+<li><b>A wishlist</b>, music on opening, your story and photos.</li>
+</ul>
+<h2 id="formaty">Formats and prices</h2>
+<div class="cmp"><table><thead><tr><th>Format</th><th>What it is</th><th>Price</th></tr></thead><tbody>
+<tr><td>PDF invitation</td><td>A designer card for smartphones with clickable links, 3–5 working days</td><td>$150</td></tr>
+<tr><td>Event website</td><td>A bespoke page for your celebration with RSVP, map and animation, 5–7 working days</td><td>$390</td></tr>
+<tr><td>Wedding: template</td><td>A design from the Bijou collection tailored to your story, 3 working days</td><td>$190</td></tr>
+<tr><td>Wedding: bespoke</td><td>A unique concept from scratch, from 10 working days</td><td>$490</td></tr>
+</tbody></table></div>
+<p>The price does not depend on the number of guests. Video invitations, save-the-dates, a second language and other extras are on the <a href="../tsiny/">prices</a> page.</p>
+<h2 id="yak-zamovyty">How to order</h2>
+<ol>
+<li><b>Choose a design</b> in the <a href="../katalog/">collection</a> or order a bespoke one.</li>
+<li><b>Send the details</b>: names, date, venues, text and photos.</li>
+<li><b>Get your invitation</b> and review it with us.</li>
+<li><b>Send the link to guests</b> and follow the replies.</li>
+</ol>
+<h2 id="pytannia">FAQ</h2>
+<details class="qa"><summary>How is a digital invitation different from a picture in a messenger?</summary><p>A picture shows only the date and place. A Bijou digital invitation is a web page with a map, schedule, dress code, countdown and a button guests use to reply right away.</p></details>
+<details class="qa"><summary>Do guests need to install anything?</summary><p>No. The invitation opens from a link in any browser on a phone or computer, with no sign-up.</p></details>
+<details class="qa"><summary>How much does a digital invitation cost?</summary><p>A PDF invitation for a celebration is $150 and a bespoke event website is $390. Wedding invitation websites: a ready-made template is $190, a bespoke design is $490. The price does not depend on the number of guests.</p></details>
+<details class="qa"><summary>How long does it take?</summary><p>A wedding template takes 3 working days, a PDF 3–5, an event website 5–7 and a bespoke wedding design from 10. Express in 48 hours is available.</p></details>
+<details class="qa"><summary>How will I see guest replies?</summary><p>All replies are collected in one place: who is coming, how many people, menu choices and allergies.</p></details>
+<details class="qa"><summary>What if the date or address changes?</summary><p>We update the invitation for free and your guests keep the same link.</p></details>
+
+<div class="post__cta">
+<p class="post__cta-t">Ready to invite your guests?</p>
+<p>Choose a design, and in a few days your digital invitation will be with your guests.</p>
+<p class="post__cta-b"><a class="btn btn--solid" href="../katalog/">See the collection</a><a class="btn" href="../zamovlennia/">Order</a></p>
+</div>
+</div></div></article></main><footer class="ftr" data-astro-cid-jo6i4kqk><div class="ftr__logo" aria-hidden="true" data-astro-cid-jo6i4kqk></div><div class="ftr__in" data-astro-cid-jo6i4kqk><p class="ftr__merci" data-astro-cid-jo6i4kqk>merci <span data-astro-cid-jo6i4kqk>♥</span></p><nav data-astro-cid-jo6i4kqk><a href="../katalog/" data-astro-cid-jo6i4kqk>Collection</a><a href="../#how" data-astro-cid-jo6i4kqk>How it works</a><a href="../tsiny/" data-astro-cid-jo6i4kqk>Pricing</a><a href="../#faq" data-astro-cid-jo6i4kqk>FAQ</a><a href="./" data-astro-cid-jo6i4kqk>Digital invitation</a><a href="../blog/" data-astro-cid-jo6i4kqk>Articles</a></nav><p class="ftr__soc" data-astro-cid-jo6i4kqk><a href="https://www.instagram.com/bijou_agency/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram" data-astro-cid-jo6i4kqk><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></a><a href="https://www.facebook.com/share/1DtRrD6snh/" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook" data-astro-cid-jo6i4kqk><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3.5h-2.2A3.8 3.8 0 0 0 9 7.3V10H6.5v3.5H9V21h3.5v-7.5H15l.6-3.5h-3.1V7.6c0-.6.5-1 1-1H15z"/></svg></a><a href="https://www.threads.com/@bijou_agency" target="_blank" rel="noopener" aria-label="Threads" title="Threads" data-astro-cid-jo6i4kqk><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.2 8.3C16.2 5.9 14.300 4.5 11.7 4.5 7.6 4.5 5 7.4 5 12s2.6 7.5 6.8 7.5c3.700 0 6.200-2.100 6.200-5 0-2.800-2.300-4.100-5.300-4.100-2.200 0-3.600 1-3.600 2.400 0 1.300 1.100 2.200 2.600 2.200 2.400 0 3.700-2 3.700-5"/></svg></a></p><p class="ftr__copy" data-astro-cid-jo6i4kqk>© Bijou 2026 · <a href="mailto:bijou.invitations@gmail.com" data-astro-cid-jo6i4kqk>bijou.invitations@gmail.com</a></p></div></footer><div class="ftr__after"><p class="ftr__soc" data-astro-cid-jo6i4kqk><a href="https://www.instagram.com/bijou_agency/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram" data-astro-cid-jo6i4kqk><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></a><a href="https://www.facebook.com/share/1DtRrD6snh/" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook" data-astro-cid-jo6i4kqk><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3.5h-2.2A3.8 3.8 0 0 0 9 7.3V10H6.5v3.5H9V21h3.5v-7.5H15l.6-3.5h-3.1V7.6c0-.6.5-1 1-1H15z"/></svg></a><a href="https://www.threads.com/@bijou_agency" target="_blank" rel="noopener" aria-label="Threads" title="Threads" data-astro-cid-jo6i4kqk><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.2 8.3C16.2 5.9 14.300 4.5 11.7 4.5 7.6 4.5 5 7.4 5 12s2.6 7.5 6.8 7.5c3.700 0 6.200-2.100 6.200-5 0-2.800-2.300-4.100-5.300-4.100-2.200 0-3.600 1-3.600 2.400 0 1.300 1.100 2.200 2.600 2.200 2.400 0 3.700-2 3.700-5"/></svg></a></p><p>© Bijou 2026 · <a href="mailto:bijou.invitations@gmail.com" data-astro-cid-jo6i4kqk>bijou.invitations@gmail.com</a></p></div></div><script type="module">var e=new IntersectionObserver(t=>t.forEach(t=>{t.isIntersecting&&(t.target.classList.add(`is-in`),e.unobserve(t.target))}),{threshold:.15});document.querySelectorAll(`.reveal`).forEach(t=>e.observe(t)),document.querySelectorAll(`[data-back]`).forEach(e=>e.addEventListener(`click`,e=>{history.length>1&&document.referrer&&new URL(document.referrer).host===location.host&&(e.preventDefault(),history.back())}));</script><script src="../../js/menu.js" defer></script><script src="../../js/promo.js?v=3" defer></script><script src="../../js/snow.js?v=5" defer></script></body></html>

@@ -390,4 +390,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.bijou-invitations.com/en/shablon/lily-bohdan/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bijou-invitations.com/shablon/lily-bohdan/"/>
   </url>
+  <url>
+    <loc>https://www.bijou-invitations.com/elektronni-zaproshennia/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.bijou-invitations.com/elektronni-zaproshennia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bijou-invitations.com/en/elektronni-zaproshennia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bijou-invitations.com/elektronni-zaproshennia/"/>
+  </url>
+  <url>
+    <loc>https://www.bijou-invitations.com/en/elektronni-zaproshennia/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.bijou-invitations.com/elektronni-zaproshennia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bijou-invitations.com/en/elektronni-zaproshennia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bijou-invitations.com/elektronni-zaproshennia/"/>
+  </url>
 </urlset>
