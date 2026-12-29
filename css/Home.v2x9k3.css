@@ -73,3 +73,5 @@
 .coll__more{margin:40px 0 0}
 .coll__more+.coll__all{margin-top:16px}
 .coll__more-btn{background:transparent}
+
+#designs .coll__all{position:relative;z-index:3}
