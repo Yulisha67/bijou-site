@@ -59,7 +59,9 @@ function langChoice(request, url) {
 const GONE = /^\/(en\/)?(shablon\/(cupid|fiesta|sage|olive)\/?(index\.html)?|demo\/?)$/;
 function canonicalRedirect(url) {
   let host = url.hostname, path = url.pathname, changed = false;
-  if (host === 'bijou-invitations.com') { host = 'www.bijou-invitations.com'; changed = true; }
+  // The apex domain and the *.workers.dev copy both move to the one public address, so Google sees a single site.
+  if (host === 'bijou-invitations.com' || host.endsWith('.workers.dev')) { host = 'www.bijou-invitations.com'; changed = true; }
+  if (url.protocol === 'http:' && host.endsWith('bijou-invitations.com')) changed = true;
   const gone = path.match(GONE);
   if (gone) { path = (gone[1] ? '/en' : '') + '/katalog/'; changed = true; }
   else if (/\/index\.html$/.test(path)) { path = path.replace(/index\.html$/, ''); changed = true; }
