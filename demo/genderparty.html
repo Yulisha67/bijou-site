@@ -74,12 +74,12 @@ img{display:block;max-width:none}
 .status{top:695px;font:500 14px/1.2 'CI';color:var(--mute);transition:color .3s}
 
 /* when */
-.when{height:932px;background:linear-gradient(180deg,#fbf7f2,#fff);border-radius:50px 50px 0 0;box-shadow:0 -2px 10px rgba(229,224,222,.6)}
+.when{height:894px;background:linear-gradient(180deg,#fbf7f2,#fff);border-radius:50px 50px 0 0;box-shadow:0 -2px 10px rgba(229,224,222,.6)}
 .mobile-w{left:85px;top:96px;width:221px;height:310px}
 .mobile{width:221px;height:310px;object-fit:cover;transform-origin:50% 0;animation:swing 6s ease-in-out infinite}
 @keyframes swing{0%,100%{transform:rotate(2.2deg)}50%{transform:rotate(-2.2deg)}}
-.big21{top:470px;font-size:100px;line-height:88px;padding:0 10px}
-.cd{top:662px;left:63px;display:flex;gap:12px}
+.big21{top:466px;font-size:100px;line-height:88px;padding:0 10px}
+.cd{top:644px;left:63px;display:flex;gap:12px}
 .cd div{width:57px;height:71px;background:#fff;border-radius:30px 30px 8px 8px;box-shadow:0 0 0 1px #e5e0de;text-align:center;padding-top:15px}
 .cd b{display:block;font:600 27.4px/1 'CI'}
 .cd div:nth-child(odd) b{color:var(--blue)}.cd div:nth-child(even) b{color:var(--pink)}
@@ -88,11 +88,11 @@ img{display:block;max-width:none}
 @keyframes tick{0%{transform:translateY(-4px);opacity:.3}100%{transform:none;opacity:1}}
 
 /* venue */
-.venue{height:693px;background:#fff}
+.venue{height:693px;background:#fff;z-index:2}
 .balloon{left:0;top:3px;width:250px;animation:float 7s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-14px) rotate(1.2deg)}}
 .cl-r{left:242px;top:68px;width:148px;animation:drift 11s ease-in-out infinite}
-.cl-b{left:-10px;top:496px;width:410px;animation:drift2 14s ease-in-out infinite}
+.cl-b{left:-10px;top:496px;width:410px;bottom:auto;animation:drift2 14s ease-in-out infinite}
 @keyframes drift{0%,100%{transform:translateX(0)}50%{transform:translateX(-12px)}}
 @keyframes drift2{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
 
@@ -143,7 +143,7 @@ img{display:block;max-width:none}
 .mobile{object-fit:contain;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 6%,#000 78%,transparent 99%);mask-image:linear-gradient(180deg,transparent 0,#000 6%,#000 78%,transparent 99%)}
 .horse,.carousel{object-fit:contain;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%)}
 .carousel{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10%,#000 80%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 10%,#000 80%,transparent 100%)}
-.cl-b{-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,#000 62%,transparent 100%)}
+.cl-b{-webkit-mask-image:linear-gradient(180deg,#000 50%,transparent 94%);mask-image:linear-gradient(180deg,#000 50%,transparent 94%)}
 .clothes{object-fit:contain;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%)}
 .frame{object-fit:contain}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv,.js .stork-w,.js .dot,.js .sw i{opacity:1!important;transform:none!important}.line{transform:none}}
@@ -194,14 +194,14 @@ img{display:block;max-width:none}
 
 <section class="s when">
   <div class="a mobile-w rv"><img class="mobile mul" src="genderparty-files/mobile.webp" alt="Дитячий мобіль"></div>
-  <p class="a c kick rv" style="top:462px;letter-spacing:2.6px">коли</p>
+  <p class="a c kick rv" style="top:436px;letter-spacing:2.6px">коли</p>
   <p class="a c scr gt big21 rv z d1">21</p>
-  <p class="a c it rv d2" style="top:574px;font-size:16px">субота, о 15:00</p>
-  <p class="a c kick rv" style="top:626px">до моменту правди</p>
+  <p class="a c it rv d2" style="top:552px;font-size:16px">субота, о 15:00</p>
+  <p class="a c kick rv" style="top:614px">до моменту правди</p>
   <div class="a cd rv d1" id="cd">
     <div><b>00</b><span>днів</span></div><div><b>00</b><span>годин</span></div><div><b>00</b><span>хвилин</span></div><div><b>00</b><span>секунд</span></div>
   </div>
-  <a class="btn rv d2" id="cal" target="_blank" rel="noopener" style="left:89px;top:789px;width:213px">Додати в календар</a>
+  <a class="btn rv d2" id="cal" target="_blank" rel="noopener" style="left:89px;top:751px;width:213px">Додати в календар</a>
 </section>
 
 <section class="s venue">
