@@ -26,6 +26,20 @@ async function englishFor(request, url, env) {
   return res.status < 400 ? target.toString() : null;
 }
 
+// In Ukraine the Ukrainian version opens first: an English page reached from outside (search, a shared
+// link) goes to its Ukrainian twin, unless the visitor picked English with the switch.
+async function ukrainianFor(request, url, env) {
+  const country = request.cf && request.cf.country;
+  if (country !== 'UA') return null;
+  if (BOTS.test(request.headers.get('User-Agent') || '')) return null;
+  if (/(?:^|;\s*)bijou_lang=en/.test(request.headers.get('Cookie') || '')) return null;
+  const p = url.pathname;
+  if (!/^\/en(\/|$)/.test(p) || (/\.[a-z0-9]+$/i.test(p) && !p.endsWith('.html'))) return null;
+  const target = new URL((p.replace(/^\/en/, '') || '/') + url.search, url.origin);
+  const res = await env.ASSETS.fetch(new Request(target.toString(), { method: 'HEAD' }));
+  return res.status < 400 ? target.toString() : null;
+}
+
 // What the visitor chose with the language switch. A click from one of our pages to the other
 // language is a choice: it is remembered in a cookie. Returns null when there is no choice yet.
 function langChoice(request, url) {
@@ -67,12 +81,14 @@ export default {
       const moved = canonicalRedirect(url);
       if (moved) return Response.redirect(moved, 301);
     }
-    // Outside Ukraine the English version opens by default; the UA/EN switch still works and is remembered.
+    // Outside Ukraine the English version opens by default, in Ukraine the Ukrainian one; the UA/EN switch still works and is remembered.
     if (request.method === 'GET' || request.method === 'HEAD') {
       const choice = langChoice(request, url);
       if (!choice) {
         const en = await englishFor(request, url, env);
         if (en) return new Response(null, { status: 302, headers: { Location: en, 'Cache-Control': 'no-store' } });
+        const uk = await ukrainianFor(request, url, env);
+        if (uk) return new Response(null, { status: 302, headers: { Location: uk, 'Cache-Control': 'no-store' } });
       } else if (choice.set) {
         const res = await env.ASSETS.fetch(request);
         const out = new Response(res.body, res);

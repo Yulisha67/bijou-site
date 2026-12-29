@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, follow"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marko’s christening, invitation</title>
+<style>
+@font-face{font-family:'Bad Script';font-display:swap;src:url(marko-files/files/bad-script-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}@font-face{font-family:'Bad Script';font-display:swap;src:url(marko-files/files/bad-script-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1EFF}@font-face{font-family:'Bad Script';font-display:swap;src:url(marko-files/files/bad-script-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:'Alice';font-display:swap;src:url(marko-files/files/alice-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}@font-face{font-family:'Alice';font-display:swap;src:url(marko-files/files/alice-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1EFF}@font-face{font-family:'Alice';font-display:swap;src:url(marko-files/files/alice-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:'Alice';font-display:swap;src:url(marko-files/files/alice-cyrillic-ext-400-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+2DE0-2DFF,U+A640-A69F}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--k:calc(min(100vw,430px) / 402);--blue:#3e5f8e;--gold:#9d7f55;--line:#c8ae8a;--cream:#f8f4ee;--ink:#586374;--dark:#3e5f8e}
+body{background:#cfdbe8;font:calc(17*var(--k))/1.55 'Alice',serif;color:var(--ink);text-align:center;-webkit-font-smoothing:antialiased}
+.inv{width:calc(402*var(--k));margin:0 auto;overflow:hidden;background:var(--cream)}
+.scr{position:relative;min-height:calc(874*var(--k));padding:calc(96*var(--k)) calc(24*var(--k));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(36*var(--k));overflow:hidden;background:var(--cream) url(marko-files/a/paper.webp) 0 0/calc(52*var(--k))}
+.scr>*{position:relative;z-index:2;flex:none}
+.scr>.abs{position:absolute;z-index:1;pointer-events:none}
+.g3,.g8,.g16,.g36{display:flex;flex-direction:column;align-items:center}
+.g3{gap:calc(3*var(--k))}.g8{gap:calc(8*var(--k))}.g16{gap:calc(16*var(--k))}.g36{gap:calc(36*var(--k))}
+.wc{display:block;max-width:none;height:auto}
+.m{display:block;mix-blend-mode:multiply;height:auto}
+.scr>div:has(>.m):not(.card),.scr>.med{mix-blend-mode:multiply}
+#s8,#s9{background:url(marko-files/a/stripes.webp) center top/100% auto repeat-y}
+#s9{background:url(marko-files/a/animals.webp) center bottom/100% auto no-repeat,url(marko-files/a/stripes.webp) center top/100% auto repeat-y}
+.hd{font-family:'Bad Script',cursive;font-weight:400;color:var(--blue);line-height:1.35;font-size:calc(42*var(--k))}
+.eb{display:block;font-size:calc(12*var(--k));line-height:1.5;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.nm{font-size:calc(24*var(--k));line-height:1.4;color:var(--dark)}
+.hr{display:block;width:calc(72*var(--k));height:1px;background:var(--line)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:calc(46*var(--k));padding:calc(16*var(--k)) calc(24*var(--k));border:1px solid var(--blue);border-radius:99px;font:calc(12*var(--k))/1 'Alice',serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--blue);background:#fdfaf5;cursor:pointer}
+.btn.fill{background:var(--blue);color:var(--cream)}
+.med{position:relative;width:calc(354*var(--k));height:calc(573*var(--k))}
+.med>img{position:absolute;left:calc(-10*var(--k));top:0}
+.med>.g16{mix-blend-mode:multiply;position:absolute;left:0;right:0;top:47%;translate:0 -50%}
+.big{font-size:calc(38*var(--k));line-height:1.2;letter-spacing:.14em;color:var(--blue)}
+/* save the date */
+#s3{justify-content:flex-start;padding-bottom:0;gap:calc(36*var(--k))}
+#s3 .date{align-self:stretch;padding-left:calc(172*var(--k));min-height:calc(416*var(--k));justify-content:center}
+.num{font-size:calc(96*var(--k));line-height:1;color:var(--blue)}
+.timer{display:flex;gap:calc(8*var(--k))}
+.cell{width:calc(82*var(--k));padding:calc(16*var(--k)) 0;display:flex;flex-direction:column;align-items:center;gap:calc(3*var(--k));background:rgba(253,250,245,.92);border:1px solid rgba(200,174,138,.5);border-radius:calc(12*var(--k))}
+.cell b{font-weight:400;font-size:calc(32*var(--k));line-height:1.1;color:var(--blue)}.cell .eb{font-size:calc(10*var(--k))}
+.ground{-webkit-mask:linear-gradient(#000 65%,transparent);mask:linear-gradient(#000 65%,transparent);margin-top:auto;mix-blend-mode:multiply;position:relative;width:calc(402*var(--k));height:calc(240*var(--k));overflow:hidden}
+.ground>.sky{position:absolute;left:0;top:calc(-475*var(--k));width:100%}
+.ground>.horse{position:absolute;left:calc(126*var(--k));top:calc(24*var(--k));width:calc(150*var(--k))}
+/* cards */
+.card{position:relative;width:calc(354*var(--k));padding:calc(36*var(--k)) calc(24*var(--k));display:flex;flex-direction:column;align-items:center;gap:calc(36*var(--k));background:var(--cream);border:1px solid rgba(200,174,138,.55);box-shadow:0 10px 30px rgba(62,95,142,.16)}
+.card::after{content:"";position:absolute;inset:calc(8*var(--k));border:1px solid rgba(200,174,138,.6);border-radius:inherit;pointer-events:none}
+.arch{border-radius:calc(155*var(--k)) calc(155*var(--k)) calc(16*var(--k)) calc(16*var(--k))}
+.dots{display:flex;gap:calc(8*var(--k))}.dots i{width:calc(46*var(--k));height:calc(46*var(--k));border-radius:50%;border:1px solid rgba(200,174,138,.5);background:var(--c)}
+/* rsvp */
+.st{position:absolute;top:0;bottom:0;background:#bfd1e5;z-index:0}
+form{width:100%;display:flex;flex-direction:column;gap:calc(24*var(--k));text-align:left}
+.f{display:flex;flex-direction:column;gap:calc(8*var(--k))}.f .eb{font-size:calc(11*var(--k))}
+.inp{width:100%;height:calc(48*var(--k));padding:calc(16*var(--k));border:1px solid rgba(200,174,138,.6);border-radius:calc(8*var(--k));background:#fefcf7;font:calc(16*var(--k))/1.3 'Alice',serif;color:var(--dark)}
+textarea.inp{height:calc(96*var(--k));resize:vertical}
+.row{display:flex;align-items:center;gap:calc(8*var(--k))}
+.pill,.circ{font:calc(14*var(--k))/1.2 'Alice',serif;border:1px solid rgba(62,95,142,.7);background:#fefcf7;color:var(--blue);border-radius:99px;cursor:pointer;height:calc(44*var(--k));transition:background .25s,color .25s}
+.pill{flex:1}.circ{width:calc(44*var(--k));font-size:calc(18*var(--k))}
+.pill.sel,.send{background:var(--blue);color:var(--cream)}
+.send{height:calc(52*var(--k));border:0;border-radius:99px;font:calc(12*var(--k))/1 'Alice',serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.qty{min-width:calc(20*var(--k));text-align:center;font-size:calc(26*var(--k));color:var(--blue)}
+.note{font-size:calc(14*var(--k))}
+.small{font-size:calc(14*var(--k))}
+input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.strip{position:relative;z-index:3;display:block;padding:16px 24px;background:#f8f6f0;color:#262626;text-align:center;font-size:10px;line-height:16px;letter-spacing:2px;text-transform:uppercase;text-decoration:none}
+#s8 .card{background:#edf2f8;border-color:rgba(127,156,194,.45)}
+#s8 .card::after{border-color:rgba(127,156,194,.4)}
+#s8 .f .eb{color:#56729a}
+#s8 .inp{background:#fdfaf5;border-color:#c3d2e5}
+#s8 .pill,#s8 .circ{background:#fdfaf5;border-color:#a9c1db}
+#s8 .pill.sel{background:#c3d5ea;border-color:#7f9cc2;color:#2c486f}
+#s8 .send{background:#5a79a6}
+/* motion */
+.car{position:relative;width:calc(290*var(--k));aspect-ratio:1120/1484;mix-blend-mode:multiply}
+.car img{position:absolute;display:block}
+.cb{left:0;top:73.11%;width:100%;z-index:1}.cc{left:35.71%;top:38.41%;width:28.57%;height:41.1%;z-index:3}.cr{left:0;top:0;width:100%;z-index:6}
+.hs{position:absolute;inset:0;pointer-events:none}.hs .pl{width:3.04%;left:0;top:37.74%}.hs .h{width:54.64%;left:0;top:0;transform-origin:0 0;will-change:transform}
+.spark{position:absolute;z-index:1;color:var(--line);font-size:calc(14*var(--k));animation:twinkle 2.6s ease-in-out infinite}
+@media (prefers-reduced-motion:no-preference){
+.js .rv{opacity:0;transform:translateY(calc(24*var(--k)));transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.float{animation:float 6s ease-in-out infinite alternate}
+.sway{animation:sway 5s ease-in-out infinite alternate;transform-origin:50% 0}
+.rock{animation:rock 3.4s ease-in-out infinite alternate;transform-origin:50% 95%}
+.breathe{animation:breathe 6s ease-in-out infinite alternate}
+}
+@keyframes float{from{translate:0 0}to{translate:0 calc(-10*var(--k))}}
+@keyframes sway{from{rotate:-1.6deg}to{rotate:1.6deg}}
+@keyframes rock{from{rotate:-4deg}to{rotate:4deg}}
+@keyframes breathe{from{scale:1}to{scale:1.025}}
+@keyframes twinkle{0%,100%{opacity:.25;scale:.7}50%{opacity:1;scale:1.15}}
+@media (prefers-reduced-motion:reduce){.spark{animation:none}}
+.ttl-en{display:block;font-family:'Alice',serif;color:var(--blue);text-transform:uppercase;font-size:calc(34*var(--k));line-height:1.08;letter-spacing:.04em}.mk-en{display:block;font-family:'Alice',serif;color:#c9d8e6;font-size:calc(92*var(--k));line-height:1;letter-spacing:.06em}</style></head><body><main class="inv">
+
+<section class="scr" id="s1" style="gap:calc(36*var(--k))">
+ <div class="med rv"><img class="m breathe" src="marko-files/a/oval.webp" alt="Blue oval frame with a bow and a rocking horse" style="width:calc(375*var(--k));">
+  <div class="g16"><div class="g16"><p class="eb">you are invited to</p><h1 class="g16"><span class="ttl-en">Marko’s<br>christening</span></h1></div><i class="hr"></i><p class="small" style="color:var(--blue);letter-spacing:.14em">16 · 05 · 2027</p></div></div>
+ <div class="g8 rv" style="--d:.3s"><p>with love, Anna &amp; Oleksii</p><p class="eb">scroll down ↓</p></div>
+ <span class="spark" style="left:calc(40*var(--k));top:calc(96*var(--k))">✦</span><span class="spark" style="right:calc(34*var(--k));top:calc(150*var(--k));animation-delay:-1.1s">✦</span><span class="spark" style="right:calc(60*var(--k));bottom:calc(110*var(--k));animation-delay:-1.8s">✦</span>
+</section>
+
+<section class="scr" id="s2">
+ <div class="g16 rv" style="gap:calc(24*var(--k))"><h2><span class="hd" style="display:block;font-size:calc(38*var(--k))">Dear family and friends!</span></h2><p style="max-width:calc(320*var(--k))">Please share with us a bright and joyful day: the Holy Baptism of our son</p></div>
+ <div class="rv"><span class="mk-en breathe">MARKO</span></div>
+ <div class="rv"><img class="m float" src="marko-files/a/whale.webp" alt="Whale with a baby elephant and a giraffe" style="width:calc(320*var(--k));"></div>
+ <p class="rv">with love, Anna &amp; Oleksii</p>
+</section>
+
+<section class="scr" id="s3">
+ <img class="abs m float" src="marko-files/a/sky_top.webp" alt="" style="left:0;top:0;width:calc(402*var(--k));-webkit-mask:linear-gradient(transparent,#000 14%);mask:linear-gradient(transparent,#000 14%)">
+ <div class="date g16 rv"><h2><span class="hd" style="display:block;font-size:calc(38*var(--k))">Save the date</span></h2><div class="g8"><p class="num">16</p><p class="eb" style="color:var(--blue)">May · 2027</p><p>Sunday</p></div></div>
+ <div class="g16 rv"><p class="eb">time until the celebration</p><div class="timer"><div class="cell"><b data-u="d">00</b><span class="eb">days</span></div><div class="cell"><b data-u="h">00</b><span class="eb">hours</span></div><div class="cell"><b data-u="m">00</b><span class="eb">minutes</span></div><div class="cell"><b data-u="s">00</b><span class="eb">seconds</span></div></div><button type="button" class="btn" id="cal">+ add to calendar</button></div>
+ <div class="ground"><img class="sky m" src="marko-files/a/sky.webp" alt=""></div>
+</section>
+
+<section class="scr" id="s4">
+ <img class="abs m" src="marko-files/a/doodle.webp" alt="" style="left:calc(-45*var(--k));top:50%;translate:0 -50%;width:calc(492*var(--k));opacity:.55">
+ <div class="card arch rv"><img class="m float" src="marko-files/a/stork.webp" alt="Stork carrying a baby" style="width:calc(230*var(--k));">
+  <div class="g8"><p class="eb">at 12 pm</p><h2><span class="hd" style="display:block;font-size:calc(38*var(--k))">Holy Baptism</span></h2></div>
+  <div class="g16"><p class="nm">Pokrova Church</p><p>12 Sadova St<br>Lviv</p></div>
+  <a class="btn fill" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%9B%D1%8C%D0%B2%D1%96%D0%B2%2C+%D0%A1%D0%B0%D0%B4%D0%BE%D0%B2%D0%B0+12">open the map</a></div>
+</section>
+
+<section class="scr" id="s5">
+ <div class="rv car" role="img" aria-label="Carousel with spinning horses"><img class="cb" src="marko-files/a/c_base.webp" alt=""><img class="cc" src="marko-files/a/c_curtain.webp" alt=""><span class="hs"><img class="pl" src="marko-files/a/c_pole.webp" alt=""><img class="h" src="marko-files/a/c_white.webp" alt=""></span><span class="hs"><img class="pl" src="marko-files/a/c_pole.webp" alt=""><img class="h" src="marko-files/a/c_brown.webp" alt=""></span><span class="hs"><img class="pl" src="marko-files/a/c_pole.webp" alt=""><img class="h" src="marko-files/a/c_white.webp" alt=""></span><span class="hs"><img class="pl" src="marko-files/a/c_pole.webp" alt=""><img class="h" src="marko-files/a/c_grey.webp" alt=""></span><img class="cr" src="marko-files/a/c_roof.webp" alt=""></div>
+ <div class="g8 rv"><p class="eb">at 2 pm</p><h2><span class="hd" style="display:block;font-size:calc(38*var(--k))">Festive lunch</span></h2></div>
+ <div class="g16 rv"><p class="nm">“Bila Altanka”</p><p>5 Parkova St<br>Lviv</p></div>
+ <a class="btn rv" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%9B%D1%8C%D0%B2%D1%96%D0%B2%2C+%D0%9F%D0%B0%D1%80%D0%BA%D0%BE%D0%B2%D0%B0+5">open the map</a>
+ <img class="abs m float" src="marko-files/a/balloons.webp" alt="" style="left:calc(16*var(--k));bottom:calc(24*var(--k));width:calc(72*var(--k))"><img class="abs m" src="marko-files/a/cubes2.webp" alt="" style="right:calc(16*var(--k));bottom:calc(24*var(--k));width:calc(68*var(--k))">
+</section>
+
+<section class="scr" id="s6" style="padding-top:0;justify-content:flex-start">
+ <div><img class="m sway" src="marko-files/a/stars.webp" alt="Stars on strings" style="width:calc(325*var(--k));"></div>
+ <h2><span class="hd" style="display:block;font-size:calc(38*var(--k))">Godparents</span></h2>
+ <div class="g16 rv"><div class="g8"><p class="eb">godmother</p><p class="nm">Mariia Kovalenko</p></div><p style="color:var(--blue);font-size:calc(14*var(--k))">✦</p><div class="g8"><p class="eb">godfather</p><p class="nm">Andrii Bondar</p></div></div>
+ <div class="rv"><img class="m rock" src="marko-files/a/rock.webp" alt="Rocking horse with a little mouse" style="width:calc(190*var(--k));"></div>
+</section>
+
+<section class="scr" id="s7" style="gap:calc(36*var(--k))">
+ <div class="rv"><img class="m sway" src="marko-files/a/clothes.webp" alt="Baby clothes on a line" style="width:calc(325*var(--k));"></div>
+ <div class="g8 rv"><h2><span class="hd" style="display:block;font-size:calc(38*var(--k))">Dress code</span></h2><p style="max-width:calc(300*var(--k))">We’d love light, soft shades in your outfits</p></div>
+ <div class="dots rv" role="img" aria-label="Palette: blue, light blue, white, ivory, sand"><i style="--c:#a9c1db"></i><i style="--c:#dce6f1"></i><i style="--c:#fdfaf5"></i><i style="--c:#efe6d8"></i><i style="--c:#c8ae8a"></i></div>
+ <i class="hr rv"></i>
+ <div class="g8 rv"><p class="eb">wishes</p><p style="max-width:calc(300*var(--k))">Instead of flowers, we’d love a children’s book signed by you</p></div>
+</section>
+
+<section class="scr" id="s8">
+  <img class="abs m float" src="marko-files/a/cubes.webp" alt="" style="right:calc(8*var(--k));top:calc(72*var(--k));width:calc(54*var(--k));z-index:3">
+ <div class="card rv" style="border-radius:calc(16*var(--k));gap:calc(36*var(--k))">
+  <div class="g8"><h2><span class="hd" style="display:block;font-size:calc(38*var(--k))">RSVP</span></h2><p class="small">Please reply by May 1</p></div>
+  <form id="rsvp">
+   <label class="f"><span class="eb">your full name</span><input class="inp" required autocomplete="name" placeholder="Full name"></label>
+   <div class="f"><span class="eb">will you join us?</span><div class="row"><button type="button" class="pill sel" data-g="a">Yes, happily</button><button type="button" class="pill" data-g="a">Sadly, no</button></div></div>
+   <div class="f"><span class="eb">how many of you?</span><div class="row"><button type="button" class="circ" data-k="adults" data-d="-1" aria-label="Fewer">−</button><span class="qty" data-u="adults">1</span><button type="button" class="circ" data-k="adults" data-d="1" aria-label="More">+</button><span class="note">adults, including you</span></div></div>
+   <div class="f"><span class="eb">bringing children?</span><div class="row"><button type="button" class="circ" data-k="kids" data-d="-1" aria-label="Fewer">−</button><span class="qty" data-u="kids">0</span><button type="button" class="circ" data-k="kids" data-d="1" aria-label="More">+</button><span class="note">children</span></div></div>
+   <div class="f"><span class="eb">will you attend the church service?</span><div class="row"><button type="button" class="pill sel" data-g="b">Yes</button><button type="button" class="pill" data-g="b">Lunch only</button></div></div>
+   <label class="f"><span class="eb">wishes, allergies</span><textarea class="inp" placeholder="Tell us if anything matters"></textarea></label>
+   <button type="submit" class="send">send reply</button>
+  </form>
+  <div class="g16"><p style="font-size:calc(12*var(--k))" id="note">Only Marko’s parents will see your reply</p><p style="color:var(--blue)">✦</p></div>
+ </div>
+</section>
+
+<section class="scr" id="s9" style="justify-content:flex-start">
+ <div class="card arch rv" style="width:calc(354*var(--k));min-height:calc(464*var(--k));padding:calc(96*var(--k)) calc(24*var(--k)) calc(36*var(--k));justify-content:center;gap:calc(36*var(--k));border-radius:calc(177*var(--k)) calc(177*var(--k)) calc(16*var(--k)) calc(16*var(--k))">
+  <div class="g8"><p class="eb">see you at the christening</p><h2><span class="hd" style="display:block;font-size:calc(38*var(--k))">See you soon!</span></h2></div>
+  <p style="font-size:calc(21*var(--k));line-height:1.6">Anna, Oleksii<br>and little Marko</p><p class="eb">16 · 05 · 2027</p></div>
+</section>
+<a class="strip" href="https://www.bijou-invitations.com/" target="_blank" rel="noopener">Bijou · invitation agency</a>
+</main>
+<script>
+(function(){
+ var root=document.documentElement;
+ if('IntersectionObserver' in window){root.classList.add('js');var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll('.rv').forEach(function(el){io.observe(el)})}
+ var T=new Date('2027-05-16T12:00:00+03:00').getTime();
+ function tick(){var s=Math.max(0,Math.floor((T-Date.now())/1000)),v={d:Math.floor(s/86400),h:Math.floor(s/3600)%24,m:Math.floor(s/60)%60,s:s%60};for(var k in v)document.querySelector('[data-u="'+k+'"]').textContent=String(v[k]).padStart(2,'0')}
+ tick();setInterval(tick,1000);
+ var car=document.querySelector('.car'),hs=car.querySelectorAll('.hs'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,seen=true;
+ function ride(t){if(seen){var a=still?0:t/30000*Math.PI*2,u=car.clientWidth/1120;hs.forEach(function(el,i){var th=a+i*Math.PI/2,c=Math.cos(th),x=557+Math.sin(th)*335,sc=.64+.15*c,
+  e=Math.min(1,Math.abs(c)/.34),face=(c<0?-1:1)*(.6+.4*Math.min(1,Math.abs(c)*1.4)),bob=still?0:Math.sin(a*8+i*Math.PI)*17,floor=1128+74*c,h=el.querySelector('.h'),pl=el.querySelector('.pl');
+  h.style.transform='translate3d('+(x-612*sc*face/2)*u+'px,'+(floor-574*sc+bob)*u+'px,0) scale('+sc*face+','+sc+')';h.style.opacity=e*e*(3-2*e);
+  pl.style.transform='translate3d('+(x-17)*u+'px,0,0)';pl.style.height=(floor+8-560)/14.84+'%';
+  el.style.zIndex=c>=0?4:2;el.style.filter=c<0?'saturate(.75) opacity('+(1+c*.25)+')':'none'})}if(!still)requestAnimationFrame(ride)}
+ if('IntersectionObserver' in window)new IntersectionObserver(function(e){seen=e[0].isIntersecting||still}).observe(car);
+ ride(0);
+ document.getElementById('cal').addEventListener('click',function(){var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Bijou//UK','BEGIN:VEVENT','UID:hrestyny-marka@bijou','DTSTAMP:20261229T000000Z','DTSTART:20270516T090000Z','DTEND:20270516T140000Z','SUMMARY:Marko’s christening','LOCATION:Pokrova Church, 12 Sadova St, Lviv','END:VEVENT','END:VCALENDAR'].join('\r\n');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='hrestyny-marka.ics';a.click()});
+ document.addEventListener('click',function(e){var p=e.target.closest('.pill');if(p){document.querySelectorAll('.pill[data-g="'+p.dataset.g+'"]').forEach(function(x){x.classList.toggle('sel',x===p)})}var c=e.target.closest('.circ');if(c){var k=c.dataset.k,q=document.querySelector('[data-u="'+k+'"]');q.textContent=Math.min(10,Math.max(k==='adults'?1:0,+q.textContent+ +c.dataset.d))}});
+ document.getElementById('rsvp').addEventListener('submit',function(e){e.preventDefault();document.getElementById('note').textContent='Thank you! (demo: the reply is not sent anywhere)';this.querySelector('.send').textContent='sent'});
+})();
+</script></body></html>
