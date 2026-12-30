@@ -15,3 +15,6 @@ html.menu-open .menu-panel{pointer-events:auto}
 html.menu-open .menu-panel__bg{opacity:1}
 html.menu-open .menu-panel__box{transform:none}
 @media (width<=820px){.nav-burger{display:flex}.hdr-order{display:none!important}}
+
+/* header fits very narrow or zoomed screens */
+@media (max-width:330px){.hdr__in{padding-left:14px!important;padding-right:14px!important;gap:10px!important}.hdr__r{gap:4px!important}.lang{gap:4px!important;letter-spacing:.04em!important}.hdr__cta{display:none!important}}

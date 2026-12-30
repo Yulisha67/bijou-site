@@ -13,4 +13,3 @@
 .phone__screen[data-astro-cid-ykln7coe]{padding-top:0!important}
 /* names and tags never run past a narrow or zoomed screen */
 .card__name,.card__tag,.case__name,.case__meta,.design__name,.design__tag{max-width:100%;white-space:normal;overflow-wrap:anywhere}
-@media (max-width:300px){.hdr__r{gap:10px!important}.hdr__cta{display:none!important}}
